@@ -69,13 +69,14 @@ p { color: var(--secondary); text-wrap: pretty }
 .projects a:last-child { border-bottom: 1px solid var(--line) }
 h3, #contact a { font: 400 clamp(1.6rem,2.1vw,1.95rem)/1.16 var(--serif); letter-spacing: -.025em }
 .projects a::after { content: "GitHub  ↗"; color: var(--bronze); font: 600 .89rem Manrope,sans-serif; margin: 0; white-space: pre }
+.projects a[data-docs]::after { content: "Documentation  ↗" }
 .projects a:hover::after { text-decoration: underline; text-underline-offset: .24em }
 .projects p { max-width: 39rem }
 #association { padding-block: clamp(60px,7vw,96px) }
 .about { display: grid; grid-template-columns: 1.65fr 1fr; gap: 11%; margin-top: 24px }
 .about p { font-size: 1.06rem }
 .about p+p { margin-top: 16px }
-.about p + a { display: inline-block; margin-top: 16px }
+.about p a { color: var(--bronze); text-decoration: underline; text-underline-offset: .24em }
 #contact a { color: var(--bronze) }
 aside { padding-left: 14%; border-left: 1px solid var(--line) }
 dl { font-size: .92rem; font-variant-numeric: tabular-nums; line-height: 1.85; margin: 12px 0 15px }
