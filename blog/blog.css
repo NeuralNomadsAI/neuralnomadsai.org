@@ -146,6 +146,7 @@
   border: 1px solid var(--code-border);
   padding: .08em .34em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .prose pre {
@@ -162,6 +163,7 @@
   border: 0;
   padding: 0;
   font-size: .84rem;
+  white-space: pre;
 }
 
 .prose blockquote {

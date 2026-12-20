@@ -3,16 +3,16 @@
   <channel>
     <title>NeuralNomadsAI Engineering Blog</title>
     <link>https://neuralnomadsai.org/blog/</link>
-    <description>Technical notes on Rust architecture, static analysis, Rune UI engineering, and building CodeNomad for OpenCode V2.</description>
+    <description>Technical notes on Rust architecture, Rune UI engineering, and building CodeNomad for OpenCode V2.</description>
     <language>en</language>
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://neuralnomadsai.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase</title>
-      <link>https://neuralnomadsai.org/blog/zero-cycles-hid-43-three-domain-loops/</link>
-      <guid isPermaLink="true">https://neuralnomadsai.org/blog/zero-cycles-hid-43-three-domain-loops/</guid>
+      <title>Moving CodeNomad from Electron and Tauri to Rust and Rune</title>
+      <link>https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</link>
+      <guid isPermaLink="true">https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <description>My structural check reported zero reciprocal module pairs across CodeNomad's Rust app and server. Extending the same crate:: graph to three-domain triangles surfaced 43 loops, and moving one 15-line URL predicate broke four server cycles in a single PR.</description>
+      <description>How a 22-artifact coexistence release (v1.3.0) let me replace Electron, Tauri, SolidJS, and Node.js with a single Rust desktop, WebAssembly, and mobile stack in CodeNomad v2.0 without breaking open workspaces.</description>
     </item>
   </channel>
 </rss>
