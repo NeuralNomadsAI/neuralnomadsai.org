@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NeuralNomadsAI Engineering Blog</title>
+    <link>https://neuralnomadsai.org/blog/</link>
+    <description>Technical notes on Rust architecture, Rune UI engineering, and building CodeNomad for OpenCode V2.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://neuralnomadsai.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Moving CodeNomad from Electron and Tauri to Rust and Rune</title>
+      <link>https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</link>
+      <guid isPermaLink="true">https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I wanted to know whether a Rust server would make CodeNomad faster. I ended up replacing the interface, too. What would happen to a message I hadn’t sent?</description>
+    </item>
+  </channel>
+</rss>

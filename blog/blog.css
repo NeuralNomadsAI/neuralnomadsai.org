@@ -1,0 +1,253 @@
+:root {
+  --code-bg: #f1ede3;
+  --code-border: #dcd5c6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.blog-head {
+  display: block;
+  padding: clamp(54px, 6vw, 84px) 0 clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-head h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(2.1rem, 4.1vw, 3.4rem);
+  line-height: 1.09;
+  max-width: 24ch;
+}
+
+.blog-lead {
+  font-size: clamp(1.04rem, 1.3vw, 1.18rem);
+  max-width: 62ch;
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 22px;
+  font-size: .88rem;
+  color: var(--secondary);
+}
+
+.blog-meta a {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.post-card {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr auto;
+  gap: 12px 32px;
+  align-items: baseline;
+  padding-block: 30px;
+}
+
+.post-card time {
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+.post-card h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+
+.post-card p {
+  max-width: 60ch;
+}
+
+.post-card .read-more {
+  color: var(--bronze);
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.post-card:hover .read-more {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.article-body {
+  padding-block: clamp(36px, 5vw, 56px) clamp(56px, 7vw, 88px);
+}
+
+.prose {
+  max-width: 72ch;
+}
+
+.prose h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  margin: 2.3em 0 .65em;
+  color: var(--ink);
+}
+
+.prose h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  margin: 1.8em 0 .5em;
+  color: var(--ink);
+}
+
+.prose p + p,
+.prose ul + p,
+.prose ol + p,
+.prose pre + p,
+.prose figure + p,
+.prose table + p,
+.prose blockquote + p {
+  margin-top: 1.1em;
+}
+
+.prose ul,
+.prose ol {
+  margin: 1em 0;
+  padding-left: 1.35em;
+  color: var(--secondary);
+}
+
+.prose li + li {
+  margin-top: .45em;
+}
+
+.prose a {
+  color: var(--bronze);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: .87em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  padding: .08em .34em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.prose pre {
+  margin: 1.35em 0;
+  padding: 18px 20px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  overflow-x: auto;
+  line-height: 1.52;
+}
+
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: .84rem;
+  white-space: pre;
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--bronze);
+  color: var(--secondary);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.prose th {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+
+.prose td {
+  color: var(--secondary);
+}
+
+.diagram {
+  margin: 1.75em 0;
+  padding: 20px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram figcaption {
+  margin-top: 12px;
+  font-size: .86rem;
+  color: var(--secondary);
+}
+
+.article-foot {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 28px;
+  font-size: .92rem;
+}
+
+.article-foot a {
+  color: var(--bronze);
+  font-weight: 600;
+}
+
+.article-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+@media (max-width: 760px) {
+  .post-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .prose pre {
+    padding: 14px 15px;
+  }
+  .diagram {
+    padding: 14px;
+  }
+}
