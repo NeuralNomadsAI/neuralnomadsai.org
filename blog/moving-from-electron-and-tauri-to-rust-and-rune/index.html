@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moving CodeNomad from Electron and Tauri to Rust and Rune | NeuralNomadsAI</title>
-  <meta name="description" content="How swapping CodeNomad's Node.js server for Rust turned into a Rune UI prototype that kept working, leading to a two-step cutover off Electron and Tauri without breaking open workspaces.">
+  <meta name="description" content="I replaced CodeNomad's Node.js server first, then its Electron and Tauri interface. Here's how I tested each change and protected unsent drafts.">
   <link rel="canonical" href="https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/">
   <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
   <meta property="og:type" content="article">
@@ -23,7 +23,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Moving CodeNomad from Electron and Tauri to Rust and Rune",
-    "description": "How a 22-artifact coexistence release (v1.3.0) let me replace Electron, Tauri, SolidJS, and Node.js with a single Rust desktop, WebAssembly, and mobile stack in CodeNomad v2.0 without losing active workspaces.",
+    "description": "How I shipped both versions of CodeNomad side by side, moved the interface to Rune and tested what happens to an unsent draft when saves finish out of order.",
     "datePublished": "2026-12-20",
     "dateModified": "2026-12-20",
     "mainEntityOfPage": "https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/",
@@ -57,7 +57,7 @@
       <div class="blog-head">
         <p class="label">Architecture · CodeNomad</p>
         <h1>Moving CodeNomad from Electron and Tauri to Rust and Rune</h1>
-        <p class="blog-lead">How a curiosity-driven Rust server swap turned into a Rune UI prototype that kept working, leading to a two-step cutover off Electron, Tauri, and Node.js without breaking open workspaces.</p>
+        <p class="blog-lead">I wanted to know whether a Rust server would make CodeNomad faster. I ended up replacing the entire interface, too. Along the way, one of the most useful tests turned out to be about a message I hadn’t sent.</p>
         <div class="blog-meta">
           <time datetime="2026-12-20">December 20, 2026</time>
           <span>7 min read</span>
@@ -77,18 +77,18 @@
 
           <p>Moving the entire TypeScript and SolidJS interface over to Rune was still a long haul. Instead of cloning the old UI pixel for pixel, I treated the move as an opportunity to rethink layouts, tighten state ownership, and leave behind the constant friction of maintaining parallel host bridges across Chromium, WebView2, WebKit, and Node.js.</p>
 
-          <h2>Step one: ship both worlds together, then cut over</h2>
+          <h2>Why I shipped both versions together</h2>
 
-          <p>Flag-day migrations are where desktop tools lose user trust. Instead of dropping Electron, Tauri, and Node.js in one leap, I shipped <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0">v1.3.0</a> on December 5, 2026 as a coexistence release. That single GitHub release carried <strong>22 platform binaries</strong>:</p>
+          <p>I wanted people to be able to try the Rust client on a real project and go back to the familiar interface if they hit a problem. So on December 5, 2026, I shipped both stacks in <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0">v1.3.0</a>. That meant publishing <strong>22 application and server packages</strong> in one release:</p>
 
           <ul>
             <li>4 Electron desktop packages (Windows, macOS arm64/x64, Linux)</li>
-            <li>6 Tauri desktop packages (Windows, macOS arm64/x64, Linux AppImage)</li>
+            <li>6 Tauri desktop packages (Windows, Linux AppImage, and two archive formats for each Mac architecture)</li>
             <li>7 native Rust + Rune client builds (Windows, macOS arm64/x64, Linux x64/arm64, signed Android APK, unsigned iOS preview IPA)</li>
             <li>5 standalone <code>codenomad-rs</code> server archives</li>
           </ul>
 
-          <p>Running both stacks against the exact same OpenCode daemon and configuration file let me catch real-world packaging, protocol, and recovery edge cases while users could still fall back to Electron or Tauri at any time. Twelve days later, <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.0">v2.0.0</a> made the native Rust client and <code>codenomad-rs</code> the sole distribution, cutting the release matrix from 22 platform binaries down to 12 while expanding reach to Linux arm64, WebAssembly, Android, and iOS with no Node.js or npm runtime required.</p>
+          <p>Running both versions against the same OpenCode service and configuration gave me a way to compare how they handled the same work. Twelve days later, I shipped <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.0">v2.0.0</a> with just the seven native client packages and five server archives. The browser workspace ships inside the desktop and server packages. CodeNomad runs without Node.js or npm.</p>
 
           <table>
             <thead>
@@ -120,17 +120,17 @@
               </tr>
               <tr>
                 <td>Standalone server</td>
-                <td colspan="2">Node.js package (<code>@neuralnomadsai/codenomad</code>)</td>
+                <td colspan="2">Node.js package (<code>@neuralnomads/codenomad</code>)</td>
                 <td>29.6 to 32.3 MiB (<code>codenomad-rs</code>)</td>
               </tr>
             </tbody>
           </table>
 
-          <p>Scope note: those numbers are the exact compressed asset sizes published on GitHub Releases for <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0">v1.3.0</a> and <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.3">v2.0.3</a>. The native desktop bundles include the GUI binary, embedded fonts, and the local <code>codenomad-rs</code> server; they are download sizes, not runtime memory benchmarks.</p>
+          <p>I took these download sizes from the <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0">v1.3.0</a> and <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.3">v2.0.3</a> releases and rounded them to the nearest 0.1 MiB. The native desktop packages include the interface, fonts and local server. Archive formats affect the comparison, and measuring RAM requires a separate benchmark.</p>
 
-          <h2>The three-tier boundary that kept conversations untouched</h2>
+          <h2>Where does a conversation live?</h2>
 
-          <p>Swapping out both a UI and an intermediate server without forcing a database migration only worked because CodeNomad sits in a strict three-tier pipeline (documented in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/packages/server-rs/README.md">packages/server-rs/README.md</a>):</p>
+          <p>I could open a conversation in the old client, switch to the new one and pick up the same thread. Neither client had to import a chat database. Both asked the same OpenCode service for the messages, through the <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/packages/server-rs/README.md">CodeNomad server</a>.</p>
 
           <figure class="diagram">
             <svg viewBox="0 0 720 220" role="img" aria-labelledby="arch-diagram-title">
@@ -175,21 +175,22 @@
               <text x="607" y="132" text-anchor="middle" fill="#524f48" font-family="Manrope, sans-serif" font-size="11.5">model turns, tool calls,</text>
               <text x="607" y="150" text-anchor="middle" fill="#524f48" font-family="Manrope, sans-serif" font-size="11.5">permission authority</text>
             </svg>
-            <figcaption>OpenCode remains the source of truth for conversations. <code>codenomad-rs</code> manages workspaces, Git, settings, and remote relays, so replacing the UI never touched chat history.</figcaption>
+            <figcaption>OpenCode stores the conversation. The client owns the text still in the editor.</figcaption>
           </figure>
 
-          <p>One detail that saved weeks during the transition lives in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/packages/server-rs/src/host/ui.rs">packages/server-rs/src/host/ui.rs</a>. When serving the browser workspace from <code>public/</code> or <code>--ui-dir</code>, <code>codenomad-rs</code> inspects whether the directory holds a Rune WebAssembly bundle (<code>index.html</code>, <code>boot.js</code>, and the <code>.wasm</code> asset) or a legacy SolidJS bundle. That let me qualify the Rust server independently from the Rust UI, rather than debugging both halves at once.</p>
+          <p>One small feature made it possible to test the two changes separately. The <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/packages/server-rs/src/host/ui.rs">Rust server</a> can serve either the SolidJS interface or the Rune WebAssembly bundle. I could keep the interface I knew, change the server underneath it, and check the result before changing the interface too.</p>
 
-          <h2>What actually has to survive a UI swap</h2>
+          <h2>What about the message I hadn’t sent?</h2>
 
-          <p>Once OpenCode owns the conversations, the real migration risk shifts to everything around them: open windows, project tabs, unsent file edits, favorites, and live streams that are mid-generation when a window restarts or reconnects. That contract is documented in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/dev-docs/SESSION_RECOVERY.md">dev-docs/SESSION_RECOVERY.md</a> and turned into four concrete invariants in the Rust client:</p>
+          <p>OpenCode could give me back every message I’d sent. It had never seen the paragraph I was still typing or the file I’d just attached. If I reopened the right conversation and found an empty editor, the migration would still feel like a failure.</p>
 
-          <ul>
-            <li><strong>Multi-window lock and generation discipline</strong>: each desktop window acquires OS locks (<code>windows*.lock</code>, <code>state.lock</code>) and publishes verified <code>windows-v1.json</code> snapshots. Clearing session restore rotates a registry generation so both live and offline windows retire cleanly instead of letting a closing window overwrite newer disk state.</li>
-            <li><strong>Atomic draft persistence</strong>: local file drafts go through a serialized <code>FileDraftQueue</code> (<a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/packages/rune-app/src/platform/storage/native/file_drafts.rs">file_drafts.rs</a>) with a 5-second deadline and compare-and-swap publishing (<code>DRAFT_ACTIVE -&gt; DRAFT_PUBLISHING</code>) around <code>fs::rename</code>. The worker explicitly drops its lock handle before waking the caller so an immediate reopen never hits <code>WouldBlock</code>, and failed writes stay dirty and surface recovery on exit instead of silently dropping edits.</li>
-            <li><strong>Live stream vs snapshot deduplication</strong>: reconnecting to an active agent run returns both persisted message parts and live SSE deltas. <code>OverlapSnapshot</code> (<a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/crates/codenomad-client/src/recovery/reader/sync.rs">sync.rs</a>) fences non-empty persisted text and reasoning parts at <code>overlap_fence</code> so replay never duplicates streamed output while post-fence deltas keep flowing.</li>
-            <li><strong>Fail-closed blank-session cleanup</strong>: automatic cleanup protects sessions with local drafts, attachments, pending permissions, favorites (and their ancestors), or active proxy writes. If the protection store is unreadable or changes mid-check, cleanup refuses to delete.</li>
-          </ul>
+          <p>Here’s the <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs#L139-L239">regression test</a> I’d show anyone planning a similar move. Start saving a draft with <code>old.txt</code> attached. While that save is pending, edit the text and replace the attachment with <code>fresh.txt</code>. Now let the old save finish. Close the window, reopen it and look at the draft.</p>
+
+          <p>The important assertion comes <em>before</em> the restart. The first save must return <code>Ok(false)</code>. That means a newer version is waiting to be saved, so the older one has lost the right to publish. The client then saves the newer version on exit. On reopening, the test checks both the text and the contents of <code>fresh.txt</code>. Getting the right words back with the wrong attachment would be a particularly easy mistake to miss.</p>
+
+          <p>That distinction between finishing work and still having permission to apply it comes up all over CodeNomad. When a connection returns mid-reply, for example, the client can receive the same text through stored history and the live event stream. The <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/crates/codenomad-client/src/recovery/reader/sync.rs">reader</a> tracks which parts already contained text when the two streams overlapped. An empty part still needs its first live characters.</p>
+
+          <p>I keep the details of window ownership, file saves and recovery after an uncertain send in the <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/dev-docs/SESSION_RECOVERY.md">session recovery guide</a>.</p>
 
           <h2>One Rust codebase across six targets</h2>
 
@@ -198,7 +199,7 @@
           <ul>
             <li><code>packages/rune-app</code>: a single Rust crate that compiles the native desktop executable (<code>codenomad-rune</code>), the Android library target, and the <code>wasm32</code> browser bundle.</li>
             <li><code>packages/server-rs</code>: the standalone <code>codenomad-rs</code> server with its own <code>Cargo.toml</code>, bounded SSE event queues (4 MiB per subscriber, 32 MiB shared), and built-in OpenCode installation and updates without Node.js or npm (<a href="https://github.com/NeuralNomadsAI/CodeNomad/tree/144bd2b1fb/packages/server-rs/src/opencode/install">src/opencode/install</a>).</li>
-            <li>12 focused shared crates under <code>crates/</code> (protocol client, host process supervision, signed desktop updater, TLS pinning, embedded webview bridges, PsychoScript panel extensions, theme, and static style linter) plus one patched GLib crate under <code>vendor/</code>, making 13 root workspace members in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/Cargo.toml">Cargo.toml</a>.</li>
+            <li>The <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/Cargo.toml">root manifest</a> lists 13 workspace members. Run <code>cargo metadata --no-deps</code> and you’ll find 14: the app, 12 crates under <code>crates/</code> and a GLib regression fixture under <code>vendor/</code>. Cargo picks up <code>codenomad-tls-pin</code> through the <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/crates/codenomad-client/Cargo.toml#L13">client’s local path dependency</a>.</li>
           </ul>
 
           <p>Sharing one crate between native desktop and WebAssembly also surfaced a pragmatic Cargo trick in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/Cargo.toml">Cargo.toml</a>:</p>
@@ -212,9 +213,9 @@ opt-level = "s"</code></pre>
 
           <p>Compiling the top-level application crate for size (<code>-Os</code>) trims the downloaded WASM payload, while keeping the hot text, layout, rendering, and protocol dependencies at <code>-O3</code> so scrolling and streaming stay snappy in the browser.</p>
 
-          <h2>The honest trade-offs of leaving webviews</h2>
+          <h2>What I had to take on with a native UI</h2>
 
-          <p>Dropping Electron and Tauri removes a whole class of browser-engine quirks, but it is not free lunch. Three real costs show up immediately once you own the full native stack:</p>
+          <p>Once Rune drew the interface, I could stop chasing differences between browser engines in the main window. Three jobs still needed my attention:</p>
 
           <ul>
             <li><strong>Embedded web previews are no longer free</strong>: CodeNomad includes an in-app browser preview for local dev servers. Without an outer browser shell, embedding native webviews requires dedicated platform crates (<code>codenomad-desktop-webview</code> and <code>codenomad-windows-webview</code>).</li>
