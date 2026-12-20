@@ -9,12 +9,12 @@
   <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Moving CodeNomad from Electron and Tauri to Rust and Rune">
-  <meta property="og:description" content="How a curiosity-driven Rust server swap turned into a Rune UI prototype that kept working, and how a two-step cutover retired Electron, Tauri, and Node.js.">
+  <meta property="og:description" content="I wanted to know whether a Rust server would make CodeNomad faster. I ended up replacing the interface, too. What would happen to a message I hadn’t sent?">
   <meta property="og:url" content="https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/">
   <meta property="article:published_time" content="2026-12-20T00:00:00Z">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Moving CodeNomad from Electron and Tauri to Rust and Rune">
-  <meta name="twitter:description" content="It started by swapping the Node.js server for Rust with the same HTTP/SSE contract. Then the Rune UI prototype kept working.">
+  <meta name="twitter:description" content="I wanted to know whether a Rust server would make CodeNomad faster. I ended up replacing the interface, too. What would happen to a message I hadn’t sent?">
   <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../blog.css">
@@ -24,6 +24,10 @@
     "@type": "TechArticle",
     "headline": "Moving CodeNomad from Electron and Tauri to Rust and Rune",
     "description": "How I shipped both versions of CodeNomad side by side, moved the interface to Rune and tested what happens to an unsent draft when saves finish out of order.",
+    "author": {
+      "@type": "Person",
+      "name": "Pascal André"
+    },
     "datePublished": "2026-12-20",
     "dateModified": "2026-12-20",
     "mainEntityOfPage": "https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/",
@@ -60,6 +64,7 @@
         <p class="blog-lead">I wanted to know whether a Rust server would make CodeNomad faster. I ended up replacing the entire interface, too. Along the way, one of the most useful tests turned out to be about a message I hadn’t sent.</p>
         <div class="blog-meta">
           <time datetime="2026-12-20">December 20, 2026</time>
+          <span>Pascal André</span>
           <span>7 min read</span>
           <span>Releases: <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0">v1.3.0</a>, <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.0">v2.0.0</a>, <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.3">v2.0.3</a></span>
         </div>
