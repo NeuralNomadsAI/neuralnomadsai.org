@@ -12,7 +12,7 @@
       <link>https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</link>
       <guid isPermaLink="true">https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How a 22-artifact coexistence release (v1.3.0) let me replace Electron, Tauri, SolidJS, and Node.js with a single Rust desktop, WebAssembly, and mobile stack in CodeNomad v2.0 without breaking open workspaces.</description>
+      <description>It started by swapping CodeNomad's Node.js server for Rust with the exact same HTTP/SSE contract. Then a Rune UI prototype kept working, leading to a two-step cutover off Electron and Tauri without breaking open workspaces.</description>
     </item>
   </channel>
 </rss>

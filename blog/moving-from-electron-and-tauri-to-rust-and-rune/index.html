@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moving CodeNomad from Electron and Tauri to Rust and Rune | NeuralNomadsAI</title>
-  <meta name="description" content="How a 22-artifact coexistence release (v1.3.0) let me replace Electron, Tauri, SolidJS, and Node.js with a single Rust desktop, WebAssembly, and mobile stack in CodeNomad v2.0 without losing active workspaces.">
+  <meta name="description" content="How swapping CodeNomad's Node.js server for Rust turned into a Rune UI prototype that kept working, leading to a two-step cutover off Electron and Tauri without breaking open workspaces.">
   <link rel="canonical" href="https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/">
   <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Moving CodeNomad from Electron and Tauri to Rust and Rune">
-  <meta property="og:description" content="Why I moved CodeNomad off Electron, Tauri, and Node.js onto one Rust and Rune codebase across desktop, WebAssembly, and mobile, and what had to survive the switch.">
+  <meta property="og:description" content="How a curiosity-driven Rust server swap turned into a Rune UI prototype that kept working, and how a two-step cutover retired Electron, Tauri, and Node.js.">
   <meta property="og:url" content="https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/">
   <meta property="article:published_time" content="2026-12-20T00:00:00Z">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Moving CodeNomad from Electron and Tauri to Rust and Rune">
-  <meta name="twitter:description" content="From 22 release binaries across Electron, Tauri, and Node.js to 12 native Rust builds covering desktop, WASM, Android, and iOS without breaking open workspaces.">
+  <meta name="twitter:description" content="It started by swapping the Node.js server for Rust with the same HTTP/SSE contract. Then the Rune UI prototype kept working.">
   <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../blog.css">
@@ -57,7 +57,7 @@
       <div class="blog-head">
         <p class="label">Architecture · CodeNomad</p>
         <h1>Moving CodeNomad from Electron and Tauri to Rust and Rune</h1>
-        <p class="blog-lead">How a 22-artifact coexistence release let me replace Electron, Tauri, SolidJS, and Node.js with a single Rust stack across desktop, WebAssembly, and mobile without breaking open workspaces.</p>
+        <p class="blog-lead">How a curiosity-driven Rust server swap turned into a Rune UI prototype that kept working, leading to a two-step cutover off Electron, Tauri, and Node.js without breaking open workspaces.</p>
         <div class="blog-meta">
           <time datetime="2026-12-20">December 20, 2026</time>
           <span>7 min read</span>
@@ -67,11 +67,15 @@
 
       <div class="article-body">
         <div class="prose">
-          <p>For most of its <code>1.x</code> life, <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad</a> shipped as two separate desktop shells around the same SolidJS frontend and Node.js backend: <code>packages/electron-app</code>, <code>packages/tauri-app</code>, <code>packages/ui</code>, and <code>packages/server</code>. On paper, supporting both Electron and Tauri gave users a choice between predictable Chromium rendering and smaller system-webview installers.</p>
+          <p>I did not start with a grand migration manifesto. For most of its <code>1.x</code> life, <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad</a> shipped as two desktop shells (Electron and Tauri) around a SolidJS frontend and a Node.js backend: <code>packages/electron-app</code>, <code>packages/tauri-app</code>, <code>packages/ui</code>, and <code>packages/server</code>. One day, simply because I enjoy writing Rust and wanted to see if the backend could be faster, I decided to rebuild the server in Rust while keeping the exact same HTTP and SSE inputs and outputs.</p>
 
-          <p>In practice, running a multi-project, multi-agent client for OpenCode V2 exposed every seam of that setup. Keeping dozens of long streaming agent transcripts responsive across Chromium, Windows WebView2, and macOS/Linux WebKit meant maintaining parallel host bridges, tracking subtle webview rendering differences, and carrying a Node.js backend alongside every desktop install.</p>
+          <p>That first swap went surprisingly smoothly. I replaced the internals with Rust (<code>codenomad-rs</code>), plugged it back into the existing Electron, Tauri, and SolidJS interface, and it worked right away. Early side-by-side responsiveness checks against the OpenCode TUI made it obvious how much headroom a native stack had.</p>
 
-          <p>In December 2026, I moved CodeNomad onto a single Rust codebase built with <a href="https://github.com/anomalyco/rune">Rune</a> (the native Rust UI framework from the OpenCode team) and a standalone Rust backend (<code>codenomad-rs</code>). The part worth sharing is not just the destination, but how the transition happened in two deliberate steps and which state contracts actually had to hold when swapping out the entire client and server.</p>
+          <p>Right around the same time, <a href="https://github.com/anomalyco/rune">Rune</a> (the native Rust UI framework from the OpenCode team) started gaining traction. I had also looked at Zed's GPUI, but decided to spin up a small proof of concept in Rune just to see what would happen. The catch with a good prototype is that when it keeps working, you keep going.</p>
+
+          <p>Whenever I ran into a missing primitive or a platform wall, I opened an upstream issue on <code>anomalyco/rune</code> with a concrete code proposal. <a href="https://github.com/Hona">Luke Parker</a> consistently responded fast and integrated fixes quickly, keeping the feedback loop tight enough to build a real multi-platform application.</p>
+
+          <p>Moving the entire TypeScript and SolidJS interface over to Rune was still a long haul. Instead of cloning the old UI pixel for pixel, I treated the move as an opportunity to rethink layouts, tighten state ownership, and leave behind the constant friction of maintaining parallel host bridges across Chromium, WebView2, WebKit, and Node.js.</p>
 
           <h2>Step one: ship both worlds together, then cut over</h2>
 
