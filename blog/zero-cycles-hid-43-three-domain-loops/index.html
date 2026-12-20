@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase | NeuralNomadsAI</title>
+  <meta name="description" content="How a structural ratchet reporting zero reciprocal module pairs in CodeNomad missed 43 three-domain Rust crate:: triangles, and how moving one 15-line route predicate cut four server cycles in a single PR.">
+  <link rel="canonical" href="https://neuralnomadsai.org/blog/zero-cycles-hid-43-three-domain-loops/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase">
+  <meta property="og:description" content="My structural ratchet reported zero reciprocal module pairs across CodeNomad's Rust app and server. Checking three-domain crate:: triangles surfaced 43 loops, and relocating one 15-line URL predicate broke four at once.">
+  <meta property="og:url" content="https://neuralnomadsai.org/blog/zero-cycles-hid-43-three-domain-loops/">
+  <meta property="article:published_time" content="2026-12-20T00:00:00Z">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase">
+  <meta name="twitter:description" content="Checking three-domain crate:: module triangles in CodeNomad surfaced 43 loops behind a zero-pair dashboard. One 15-line predicate move broke four of them.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase",
+    "description": "How a structural ratchet reporting zero reciprocal module pairs in CodeNomad missed 43 three-domain Rust crate:: triangles, and how moving one 15-line route predicate cut four server cycles in a single PR.",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "url": "https://neuralnomadsai.org/blog/zero-cycles-hid-43-three-domain-loops/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "about": [
+      "Rust",
+      "Static Analysis",
+      "Software Architecture",
+      "CodeNomad"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#association">About</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <div class="blog-head">
+        <p class="label">Rust Architecture · CodeNomad</p>
+        <h1>Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase</h1>
+        <p class="blog-lead">My structural check reported zero mutual dependencies between top-level Rust modules. Extending the same graph to three-node loops surfaced 43 triangles, and relocating one 15-line path predicate removed four server cycles at once.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-20">December 20, 2026</time>
+          <span>6 min read</span>
+          <span>Revisions: <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/cb5104be73">cb5104be73</a>, <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/3dd80e1509">3dd80e1509</a>, <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/144bd2b1fb">144bd2b1fb</a></span>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <div class="prose">
+          <p>In <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad</a>, a native Rust and Rune client for OpenCode V2, Cargo already prevents dependency cycles between crates. At revision <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/Cargo.toml"><code>144bd2b1fb</code></a>, the root workspace lists 13 members (including one crate under <code>vendor/</code>), while the Rust backend in <code>packages/server-rs</code> keeps its own <code>Cargo.toml</code> (<code>codenomad-rs</code>).</p>
+
+          <p>Inside a single large Rust crate, however, the compiler allows arbitrary cross-module references through <code>crate::</code>. Over time, feature modules inside <code>packages/rune-app/src</code> and <code>packages/server-rs/src</code> can quietly tangle into a ball of mud without ever triggering a Cargo error.</p>
+
+          <p>To keep module boundaries clean, I maintain a lightweight structural ratchet in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/scripts/check-structure.mjs"><code>scripts/check-structure.mjs</code></a>. It checks line limits and blocks new bidirectional cycles between top-level domains. On December 19, 2026, the baseline in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/scripts/structure-baseline.json"><code>scripts/structure-baseline.json</code></a> looked spotless:</p>
+
+<pre><code>"cycles": {
+  "packages/rune-app/src": [],
+  "packages/server-rs/src": []
+}</code></pre>
+
+          <p>Zero reciprocal pairs in the client. Zero reciprocal pairs in the server. The check was green because it answered the exact question I had asked it: do any two domains <code>a</code> and <code>b</code> reference each other directly?</p>
+
+          <p>It never asked whether <code>a</code> calls <code>b</code>, <code>b</code> calls <code>c</code>, and <code>c</code> calls back into <code>a</code>.</p>
+
+          <h2>Extending the same graph to three-domain triangles</h2>
+
+          <p>In <a href="https://github.com/NeuralNomadsAI/CodeNomad/pull/3075">PR #3075</a> (commit <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/cb5104be73"><code>cb5104be73</code></a>), I added an optional <code>--triangles</code> mode to <code>scripts/check-structure.mjs</code> without changing any CI threshold or baseline. The script already scans tracked Rust source files, strips comments and string literals, resolves external <code>#[cfg(test)]</code> modules so test-only imports do not pollute production edges, and maps each top-level domain to the other domains it imports via explicit <code>crate::</code> references.</p>
+
+          <p>All it took was one extra loop over the existing adjacency map, starting from the lexicographically smallest domain so each directed triangle prints once, along with one witness file per edge:</p>
+
+<pre><code>for (const [a, outgoing] of edges) {
+  for (const [b, ab] of outgoing) {
+    if (b &lt;= a) continue
+    if (edges.get(b).has(a)) pairs.push(`${a} &lt;-&gt; ${b}`)
+    if (!triangles) continue
+    for (const [c, bc] of edges.get(b)) {
+      if (c &lt;= a) continue
+      const ca = edges.get(c).get(a)
+      if (ca) {
+        triangles.push(`${root}: ${a} -&gt; ${b} -&gt; ${c} -&gt; ${a}\n  ${ab}\n  ${bc}\n  ${ca}`)
+      }
+    }
+  }
+}</code></pre>
+
+          <p>Running <code>bun run check:structure --triangles</code> on commit <code>cb5104be73</code> gave an immediate reality check:</p>
+
+          <ul>
+            <li><strong>0</strong> bidirectional pairs in <code>packages/rune-app/src</code> and <code>packages/server-rs/src</code></li>
+            <li><strong>21</strong> three-domain triangles in <code>packages/rune-app/src</code> (for example <code>agent -&gt; screen -&gt; workspace -&gt; agent</code> via <code>agent/form_view.rs</code>, <code>screen.rs</code>, and <code>workspace/cache.rs</code>)</li>
+            <li><strong>22</strong> three-domain triangles in <code>packages/server-rs/src</code></li>
+            <li><strong>43</strong> three-domain triangles in total behind a "zero cycles" baseline</li>
+          </ul>
+
+          <h2>One routing predicate closed four server loops</h2>
+
+          <p>Printing one witness file per edge makes the worst coupling jump off the screen. Four of the 22 server triangles shared the exact same opening edge, <code>auth -&gt; integrations</code>, with <code>packages/server-rs/src/auth/mod.rs</code> as the first file:</p>
+
+<pre><code>packages/server-rs/src: auth -&gt; integrations -&gt; extensions -&gt; auth
+  packages/server-rs/src/auth/mod.rs
+  packages/server-rs/src/integrations/mod.rs
+  packages/server-rs/src/extensions/mod.rs
+packages/server-rs/src: auth -&gt; integrations -&gt; opencode_settings -&gt; auth
+  packages/server-rs/src/auth/mod.rs
+  packages/server-rs/src/integrations/attachments.rs
+  packages/server-rs/src/opencode_settings/images.rs
+packages/server-rs/src: auth -&gt; integrations -&gt; plugin_controls -&gt; auth
+  packages/server-rs/src/auth/mod.rs
+  packages/server-rs/src/integrations/attachments.rs
+  packages/server-rs/src/plugin_controls/mod.rs
+packages/server-rs/src: auth -&gt; integrations -&gt; worktrees -&gt; auth
+  packages/server-rs/src/auth/mod.rs
+  packages/server-rs/src/integrations/mod.rs
+  packages/server-rs/src/worktrees/linked/placement.rs</code></pre>
+
+          <p>Why did the authentication layer depend on the integrations feature module at all?</p>
+
+          <p>The reason was completely reasonable on its own. CodeNomad enforces <code>Cache-Control: no-store</code> on every response touching an integration route (<code>/api/workspaces/:id/integrations...</code>), including rejected requests, percent-encoded path segments, and semicolon parameter suffixes. Both local admission (<code>auth/mod.rs</code>) and remote admission (<code>auth/remote/gate.rs</code>), plus local preview isolation (<code>previews/mod.rs</code>), needed to answer one pure question: does this request path target integrations?</p>
+
+          <p>Because the helper <code>is_integrations_path(&amp;str) -&gt; bool</code> lived inside <code>packages/server-rs/src/integrations/mod.rs</code>, the request gates imported <code>crate::integrations::is_integrations_path</code>. Meanwhile, <code>integrations</code> already depended on <code>extensions</code>, <code>opencode_settings</code>, <code>plugin_controls</code>, and <code>worktrees</code>, and those four modules depend on <code>auth::Principal</code> to identify the caller.</p>
+
+          <p><code>integrations</code> itself never imported <code>crate::auth</code> directly (it already used <code>crate::auth_types::unauthorized()</code>), so the bidirectional pair check never blinked. Every one of the four loops had length three.</p>
+
+          <figure class="diagram">
+            <svg viewBox="0 0 720 276" role="img" aria-labelledby="cycle-diagram-title">
+              <title id="cycle-diagram-title">Before and after moving is_integrations_path from integrations to auth_types</title>
+              <defs>
+                <marker id="arrow-bronze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#925022"/>
+                </marker>
+                <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#524f48"/>
+                </marker>
+              </defs>
+
+              <text x="20" y="24" fill="#925022" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">BEFORE (cb5104be73): 4 THREE-DOMAIN LOOPS</text>
+              <line x1="360" y1="12" x2="360" y2="262" stroke="#d7d1c5" stroke-width="1"/>
+              <text x="384" y="24" fill="#925022" font-family="Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">AFTER (3dd80e1509): SHARED PREDICATE</text>
+
+              <!-- Left: Before -->
+              <rect x="24" y="64" width="108" height="36" fill="#f9f7f1" stroke="#292820" stroke-width="1.2"/>
+              <text x="78" y="86" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="12">auth</text>
+
+              <rect x="212" y="64" width="124" height="36" fill="#f9f7f1" stroke="#292820" stroke-width="1.2"/>
+              <text x="274" y="86" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="12">integrations</text>
+
+              <rect x="44" y="182" width="272" height="58" fill="#f9f7f1" stroke="#524f48" stroke-width="1.1"/>
+              <text x="180" y="205" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="11">extensions · worktrees</text>
+              <text x="180" y="225" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="11">opencode_settings · plugin_controls</text>
+
+              <text x="172" y="54" text-anchor="middle" fill="#925022" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">is_integrations_path</text>
+              <line x1="132" y1="82" x2="207" y2="82" stroke="#925022" stroke-width="1.8" marker-end="url(#arrow-bronze)"/>
+
+              <line x1="264" y1="100" x2="232" y2="178" stroke="#524f48" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+              <line x1="126" y1="182" x2="88" y2="104" stroke="#524f48" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+              <text x="34" y="148" fill="#524f48" font-family="ui-monospace, monospace" font-size="10">Principal</text>
+
+              <!-- Right: After -->
+              <rect x="386" y="64" width="108" height="36" fill="#f9f7f1" stroke="#292820" stroke-width="1.2"/>
+              <text x="440" y="86" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="12">auth</text>
+
+              <rect x="572" y="64" width="124" height="36" fill="#f9f7f1" stroke="#292820" stroke-width="1.2"/>
+              <text x="634" y="86" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="12">integrations</text>
+
+              <rect x="466" y="126" width="152" height="40" fill="#f9f7f1" stroke="#925022" stroke-width="1.6"/>
+              <text x="542" y="144" text-anchor="middle" fill="#925022" font-family="ui-monospace, monospace" font-size="12" font-weight="700">auth_types</text>
+              <text x="542" y="159" text-anchor="middle" fill="#524f48" font-family="ui-monospace, monospace" font-size="9.5">is_integrations_path</text>
+
+              <rect x="406" y="198" width="272" height="48" fill="#f9f7f1" stroke="#524f48" stroke-width="1.1"/>
+              <text x="542" y="218" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="11">extensions · worktrees</text>
+              <text x="542" y="236" text-anchor="middle" fill="#292820" font-family="ui-monospace, monospace" font-size="11">opencode_settings · plugin_controls</text>
+
+              <line x1="464" y1="100" x2="500" y2="123" stroke="#925022" stroke-width="1.6" marker-end="url(#arrow-bronze)"/>
+              <line x1="636" y1="100" x2="606" y2="194" stroke="#524f48" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+              <line x1="468" y1="198" x2="432" y2="104" stroke="#524f48" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+              <line x1="604" y1="100" x2="574" y2="123" stroke="#524f48" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow-ink)"/>
+            </svg>
+            <figcaption>Moving one pure URL predicate into <code>auth_types</code> removed the <code>auth -&gt; integrations</code> edge and eliminated four three-domain loops in <code>packages/server-rs/src</code>.</figcaption>
+          </figure>
+
+          <h2>The fix: 37 insertions, 42 deletions, four cycles gone</h2>
+
+          <p>In <a href="https://github.com/NeuralNomadsAI/CodeNomad/pull/3076">PR #3076</a> (commit <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/3dd80e1509"><code>3dd80e1509</code></a>), I moved <code>is_integrations_path</code> alongside the other shared request types and predicates in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/3dd80e1509/packages/server-rs/src/auth_types/mod.rs"><code>packages/server-rs/src/auth_types/mod.rs</code></a>:</p>
+
+<pre><code>/// Apply no-store even to refused integration requests with encoded segments or a `;` suffix.
+pub(crate) fn is_integrations_path(path: &amp;str) -&gt; bool {
+    let path = path.split_once(';').map_or(path, |(head, _)| head);
+    let Some(rest) = path.strip_prefix('/') else {
+        return false;
+    };
+    let mut parts = rest.split('/');
+    let (Some(api), Some(workspaces), Some(ws), Some(integrations)) =
+        (parts.next(), parts.next(), parts.next(), parts.next())
+    else {
+        return false;
+    };
+    let matches = |part: &amp;str, name: &amp;str| {
+        percent_encoding::percent_decode_str(part)
+            .decode_utf8()
+            .is_ok_and(|s| s == name)
+    };
+    !ws.is_empty()
+        &amp;&amp; matches(api, "api")
+        &amp;&amp; matches(workspaces, "workspaces")
+        &amp;&amp; matches(integrations, "integrations")
+}</code></pre>
+
+          <p>At the same time, <code>previews::admit_local</code> was simplified to reject integration paths once up front with <code>Cache-Control: no-store</code> instead of repeating the check across two refusal branches. The entire change touched 7 files (37 insertions, 42 deletions) and kept the existing HTTP contract tests for percent-encoded paths and semicolon delimiters intact.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Revision</th>
+                <th>Bidirectional pairs</th>
+                <th>App triangles</th>
+                <th>Server triangles</th>
+                <th>Total triangles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/cb5104be73"><code>cb5104be73</code></a> (#3075)</td>
+                <td>0</td>
+                <td>21</td>
+                <td>22</td>
+                <td>43</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/3dd80e1509"><code>3dd80e1509</code></a> (#3076)</td>
+                <td>0</td>
+                <td>21</td>
+                <td>18</td>
+                <td>39</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/144bd2b1fb"><code>144bd2b1fb</code></a> (#3080)</td>
+                <td>0</td>
+                <td>21</td>
+                <td>18</td>
+                <td>39</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>How to reproduce these numbers</h2>
+
+          <p>Everything above can be reproduced directly from the public <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad repository</a>:</p>
+
+<pre><code>git checkout cb5104be73
+bun run check:structure --triangles
+
+git checkout 144bd2b1fb
+bun run check:structure --triangles</code></pre>
+
+          <h2>What this metric does and does not measure</h2>
+
+          <p>Static graph metrics are easy to misread if they are stripped of their boundaries. As documented in <a href="https://github.com/NeuralNomadsAI/CodeNomad/blob/144bd2b1fb/dev-docs/QUALITY.md"><code>dev-docs/QUALITY.md</code></a>:</p>
+
+          <ul>
+            <li><strong>Module references, not Cargo cycles</strong>: the report counts explicit production <code>crate::</code> references between top-level modules inside <code>packages/rune-app/src</code> and <code>packages/server-rs/src</code>. Cargo itself enforces an acyclic crate graph.</li>
+            <li><strong>Neither bugs nor performance</strong>: 43 triangles is not 43 bugs, and dropping to 39 does not make the server faster at runtime. It simply narrows the blast radius when changing a request gate or refactoring a domain.</li>
+            <li><strong>Known blind spots</strong>: re-exports, macro-generated paths, target-specific compilation, references routed through a crate root, and cycles of length four or more require separate inspection.</li>
+            <li><strong>Do not game the counter</strong>: hiding an import behind a re-export can drop the triangle count while leaving the architectural coupling untouched. The real question before moving a symbol is which module owns the decision and which one performs the effect.</li>
+          </ul>
+
+          <p>In this case, recognizing an integration URL for cache headers belonged with request admission predicates in <code>auth_types</code>, not inside the integrations feature handlers. Asking one sharper question of an existing static check paid for itself in a single diff.</p>
+        </div>
+
+        <div class="article-foot" role="navigation" aria-label="Article links">
+          <a href="../">← All articles</a>
+          <a href="https://github.com/NeuralNomadsAI/CodeNomad">Explore CodeNomad on GitHub ↗</a>
+          <a href="https://codenomad.neuralnomadsai.org/en/">Read CodeNomad docs ↗</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> · <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> · <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Blog | NeuralNomadsAI</title>
+  <meta name="description" content="Technical notes on Rust architecture, static analysis, Rune UI engineering, and building CodeNomad for OpenCode V2.">
+  <link rel="canonical" href="https://neuralnomadsai.org/blog/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering Blog | NeuralNomadsAI">
+  <meta property="og:description" content="Technical notes on Rust architecture, static analysis, Rune UI engineering, and building CodeNomad for OpenCode V2.">
+  <meta property="og:url" content="https://neuralnomadsai.org/blog/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Engineering Blog | NeuralNomadsAI">
+  <meta name="twitter:description" content="Technical notes on Rust architecture, static analysis, Rune UI engineering, and building CodeNomad for OpenCode V2.">
+  <link rel="icon" href="../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../"><img src="../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../#projects">Projects</a>
+      <a href="./" aria-current="page">Blog</a>
+      <a href="../#association">About</a>
+      <a class="contact-link" href="../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="blog-head">
+      <p class="label">Engineering notes</p>
+      <h1>Behind CodeNomad<br>in <i>Rust and Rune.</i></h1>
+      <p class="blog-lead">Architecture decisions, structural checks, and reproducible numbers from building CodeNomad, an open-source native client for OpenCode V2.</p>
+      <div class="blog-meta">
+        <span>RSS: <a href="feed.xml">feed.xml</a></span>
+        <span>Source: <a href="https://github.com/NeuralNomadsAI/CodeNomad">NeuralNomadsAI/CodeNomad</a></span>
+      </div>
+    </section>
+    <section aria-label="Articles">
+      <ul class="post-list">
+        <li>
+          <a class="post-card" href="zero-cycles-hid-43-three-domain-loops/">
+            <time datetime="2026-12-20">2026-12-20</time>
+            <div>
+              <h2>Zero bidirectional cycles hid 43 three-domain loops in my Rust codebase</h2>
+              <p>My structural linter reported zero reciprocal module pairs across the CodeNomad Rust app and server. Extending the same crate:: graph to three-domain triangles surfaced 43 loops, and moving one 15-line URL predicate broke four of them at once.</p>
+            </div>
+            <span class="read-more">Read article ↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../assets/codenomad-license.txt">CodeNomad (MIT)</a> · <a href="../assets/newsreader-license.txt">Newsreader (OFL)</a> · <a href="../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
