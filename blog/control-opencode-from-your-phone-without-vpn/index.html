@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN | NeuralNomadsAI</title>
+  <meta name="description" content="How CodeNomad pairs your phone with your local OpenCode desktop or server over end-to-end TLS, with one-use links, instant revocation, and no port forwarding.">
+  <link rel="canonical" href="https://neuralnomadsai.org/blog/control-opencode-from-your-phone-without-vpn/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN">
+  <meta property="og:description" content="How CodeNomad pairs your phone with your local OpenCode desktop or server over end-to-end TLS, with one-use links, instant revocation, and no port forwarding.">
+  <meta property="og:url" content="https://neuralnomadsai.org/blog/control-opencode-from-your-phone-without-vpn/">
+  <meta property="article:published_time" content="2026-12-22T00:00:00Z">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN">
+  <meta name="twitter:description" content="How CodeNomad pairs your phone with your local OpenCode desktop or server over end-to-end TLS, with one-use links, instant revocation, and no port forwarding.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN",
+    "description": "How CodeNomad pairs your phone with your local OpenCode desktop or server over end-to-end TLS, with one-use links, instant revocation, and no port forwarding.",
+    "author": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "mainEntityOfPage": "https://neuralnomadsai.org/blog/control-opencode-from-your-phone-without-vpn/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "about": ["OpenCode", "CodeNomad", "Remote Control", "Mobile", "TLS", "OpenTunnel"]
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#association">About</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="blog-head">
+        <p class="label">Guide · CodeNomad</p>
+        <h1>How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN</h1>
+        <p class="blog-lead">I kick off a long coding task, step away from my desk, and five minutes later the agent pauses for a permission check. Configuring router port forwarding or a VPN just to tap Approve from my phone felt backwards, so I built Remote Control straight into CodeNomad.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-22">December 22, 2026</time>
+          <span>4 min read</span>
+          <span>Release: <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.4">v2.0.4</a></span>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <div class="prose">
+          <p>When you run coding agents locally with OpenCode, your code, your Git worktrees, and your credentials live on your workstation or home server. Reaching that session from a phone usually forces an uncomfortable choice: expose a port through your router, maintain a reverse proxy with dynamic DNS, or install and manage a VPN across every device you own.</p>
+
+          <p>I wanted something you can turn on in seconds, use from any mobile browser or the native Android and iOS <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad</a> apps, and shut off cleanly when you are done. That is what Remote Control does in CodeNomad 2.0.</p>
+
+          <h2>Pair your phone in under a minute</h2>
+
+          <p>On the desktop app, the whole setup takes three steps:</p>
+
+          <ol>
+            <li>Open <strong>Settings &rarr; Remote Access</strong> on the host machine.</li>
+            <li>Select <strong>Start Remote Control</strong> and wait for <strong>Ready for remote connections</strong> (the first run provisions a tunnel identity and certificate).</li>
+            <li>Under <strong>Connect another device</strong>, scan the QR code or click <strong>Copy link</strong>, then open that link on your phone.</li>
+          </ol>
+
+          <p>Once paired, your phone opens the same workspace you left on your desk: running sessions across projects and Git worktrees, file diffs, permission prompts, questions, web previews of your local dev server, and live voice conversations. Because the session stays on your host backend, locking your phone or closing the mobile browser never interrupts the agent.</p>
+
+          <h3>Running OpenCode on a headless Linux box or VM?</h3>
+
+          <p>If your agent runs on a server without a desktop interface, start the standalone Rust backend with Remote Control enabled:</p>
+
+          <pre><code>codenomad-rs serve --remote-control</code></pre>
+
+          <p>When attached to a terminal, startup prints a one-use pairing link and a QR code right in your shell. To add another phone or laptop later, run <code>codenomad-rs pair</code> on the server. If you want to grant temporary access to a teammate on a shared project, you can issue a named invitation (valid 7 days by default, configurable from 1 to 30 days) and revoke it together with its paired device at any time:</p>
+
+          <pre><code>codenomad-rs pair --invite --name Ada
+codenomad-rs pair --revoke-invite Ada --with-devices</code></pre>
+
+          <h3>Adding a second device without walking back to the host</h3>
+
+          <p>If you already have one paired phone and want to add a tablet or laptop on the same Remote Control address, open the address on the new device and select <strong>Request access</strong>. It displays a short <strong>Approval code</strong> valid for three minutes. Enter that code under <strong>Settings &rarr; Remote Access &rarr; Paired devices</strong> on the host or on your already-paired device, then select <strong>Approve</strong>.</p>
+
+          <h2>How I designed the security model</h2>
+
+          <p>Remote access to a coding agent is powerful access, not a read-only share link. A paired phone can send prompts, inspect files, and approve commands, so I treated pairing credentials with the same strictness as SSH keys:</p>
+
+          <ul>
+            <li><strong>End-to-end TLS to your machine</strong>: Remote Control connects outbound through <a href="https://github.com/anomalyco/opentunnel">OpenTunnel</a> on a random route. TLS terminates inside your CodeNomad backend, and the tunnel certificate and private key stay on your host. The relay forwards ciphertext and cannot read your prompts or code, though it can still observe hostnames, connection timing, and traffic sizes. If you prefer your own infrastructure, set <code>CODENOMAD_REMOTE_CONTROL_API</code> to point at a self-hosted OpenTunnel server.</li>
+            <li><strong>One-use, five-minute pairing links in the URL fragment</strong>: the pairing code lives after <code>#</code>, never in the query string, so it is not sent to servers or logged in access logs. Each link succeeds once and expires after five minutes. Generating a fresh link immediately invalidates the previous unused one.</li>
+            <li><strong>Hashed credentials and scoped cookies</strong>: the backend stores credential hashes rather than raw tokens, and paired browsers hold a host-scoped <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code> device cookie.</li>
+            <li><strong>Narrower surface than local loopback</strong>: paired traffic never inherits loopback privileges. Host-only operations (changing the local server password, stopping or starting Remote Control, desktop window proxies, and the automation bridge) stay blocked over the tunnel.</li>
+            <li><strong>Instant revocation and automatic expiry</strong>: open <strong>Paired devices</strong> to check each device's <strong>Last seen</strong> timestamp, rename it, or click <strong>Revoke</strong> to terminate its active HTTP and SSE streams immediately. Idle devices expire automatically after 30 days (up to 32 paired devices). Administrators can also hard-disable Remote Control machine-wide with <code>CODENOMAD_REMOTE_CONTROL=disabled</code>.</li>
+          </ul>
+
+          <h2>Already on a LAN or Tailscale? Skip the tunnel</h2>
+
+          <p>If your phone and computer already share a local network or a Tailscale tailnet, you do not need any external relay at all. Under <strong>Settings &rarr; Remote Access &rarr; Remote Control &rarr; Direct HTTPS pairing</strong>, pick your reachable network address and select <strong>Create HTTPS pairing link</strong>. CodeNomad keeps the tunnel stopped, pairs your phone over direct HTTPS, and verifies the generated certificate through the pairing link itself.</p>
+
+          <h2>Which access path fits your setup</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Access path</th>
+                <th>Inbound port</th>
+                <th>What you maintain</th>
+                <th>Best fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Remote Control (tunnel)</strong></td>
+                <td>None</td>
+                <td>Nothing beyond turning it on</td>
+                <td>Cellular, hotel Wi-Fi, fast phone pairing from anywhere</td>
+              </tr>
+              <tr>
+                <td><strong>Direct HTTPS pairing</strong></td>
+                <td>Local / Tailnet only</td>
+                <td>Existing LAN or Tailscale</td>
+                <td>Zero external relay, local network or private mesh</td>
+              </tr>
+              <tr>
+                <td><strong>SSH port forwarding</strong></td>
+                <td>SSH host</td>
+                <td>SSH keys and active tunnel</td>
+                <td>Laptop-to-server workflows where SSH is already open</td>
+              </tr>
+              <tr>
+                <td><strong>Reverse proxy / direct</strong></td>
+                <td>443</td>
+                <td>DNS, TLS cert, firewall, password</td>
+                <td>Permanent self-hosted team deployments</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Every detail of the pairing lifecycle, direct HTTPS pairing, and administrator policy is documented in the <a href="https://codenomad.neuralnomadsai.org/en/remote-control.html">Remote Control reference</a>. CodeNomad is MIT-licensed, runs on Windows, macOS, Linux, Web, Android, and iOS, and needs no Node.js runtime or paid tier to pair your phone.</p>
+        </div>
+
+        <div class="article-foot" role="navigation" aria-label="Article links">
+          <a href="../">&larr; All articles</a>
+          <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.4">Download CodeNomad v2.0.4 &#8599;</a>
+          <a href="https://codenomad.neuralnomadsai.org/en/remote-control.html">Remote Control docs &#8599;</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> · <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> · <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>
