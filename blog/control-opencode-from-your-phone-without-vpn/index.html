@@ -62,10 +62,10 @@
       <div class="blog-head">
         <p class="label">Guide · CodeNomad</p>
         <h1>How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN</h1>
-        <p class="blog-lead">I kick off a long coding task, step away from my desk, and five minutes later the agent pauses for a permission check. Configuring router port forwarding or a VPN just to tap Approve from my phone felt backwards, so I built Remote Control straight into CodeNomad.</p>
+        <p class="blog-lead">I kick off a long coding task, step away from my desk, and five minutes later the agent pauses for a permission check. Configuring router port forwarding or a VPN just to tap Allow Once from my phone felt backwards, so I built Remote Control straight into CodeNomad.</p>
         <div class="blog-meta">
           <time datetime="2026-12-22">December 22, 2026</time>
-          <span>4 min read</span>
+          <span>5 min read</span>
           <span>Release: <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.4">v2.0.4</a></span>
         </div>
       </div>
@@ -74,19 +74,19 @@
         <div class="prose">
           <p>When you run coding agents locally with OpenCode, your code, your Git worktrees, and your credentials live on your workstation or home server. Reaching that session from a phone usually forces an uncomfortable choice: expose a port through your router, maintain a reverse proxy with dynamic DNS, or install and manage a VPN across every device you own.</p>
 
-          <p>I wanted something you can turn on in seconds, use from any mobile browser or the native Android and iOS <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad</a> apps, and shut off cleanly when you are done. That is what Remote Control does in CodeNomad 2.0.</p>
+          <p>I wanted something you can enable from settings, use from a supported mobile browser or the native <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad</a> apps (Android APK, plus an unsigned iOS IPA you can sign and install yourself), and turn off cleanly when you are done. That is what Remote Control does in CodeNomad 2.0.</p>
 
-          <h2>Pair your phone in under a minute</h2>
+          <h2>Pair your phone with Remote Control</h2>
 
-          <p>On the desktop app, the whole setup takes three steps:</p>
+          <p>On the desktop app, setup takes three steps:</p>
 
           <ol>
             <li>Open <strong>Settings &rarr; Remote Access</strong> on the host machine.</li>
-            <li>Select <strong>Start Remote Control</strong> and wait for <strong>Ready for remote connections</strong> (the first run provisions a tunnel identity and certificate).</li>
-            <li>Under <strong>Connect another device</strong>, scan the QR code or click <strong>Copy link</strong>, then open that link on your phone.</li>
+            <li>Select <strong>Start Remote Control</strong> and wait for <strong>Ready for remote connections</strong>. The first run provisions a tunnel identity and certificate and can wait up to five minutes. If Remote Control is already running, select <strong>Create new pairing link</strong>.</li>
+            <li>Under <strong>Connect another device</strong>, scan the QR code or click <strong>Copy link</strong>. Scanning with your phone camera opens the link in your mobile browser; to pair the native Android or iOS app instead, scan inside the app or paste the link into <strong>Server address or link</strong>.</li>
           </ol>
 
-          <p>Once paired, your phone opens the same workspace you left on your desk: running sessions across projects and Git worktrees, file diffs, permission prompts, questions, web previews of your local dev server, and live voice conversations. Because the session stays on your host backend, locking your phone or closing the mobile browser never interrupts the agent.</p>
+          <p>Once paired, you can open the same host projects and running OpenCode sessions: check progress across Git worktrees, inspect file diffs, answer permission prompts and forms, and view web previews when enabled (in supported browsers and on Android; on iOS, use the browser). Live voice conversations are available on desktop and in a configured supported browser. Closing the browser does not stop a running OpenCode session. Keep the host backend running to reconnect.</p>
 
           <h3>Running OpenCode on a headless Linux box or VM?</h3>
 
@@ -94,30 +94,34 @@
 
           <pre><code>codenomad-rs serve --remote-control</code></pre>
 
-          <p>When attached to a terminal, startup prints a one-use pairing link and a QR code right in your shell. To add another phone or laptop later, run <code>codenomad-rs pair</code> on the server. If you want to grant temporary access to a teammate on a shared project, you can issue a named invitation (valid 7 days by default, configurable from 1 to 30 days) and revoke it together with its paired device at any time:</p>
+          <p>When attached to a terminal, startup prints a one-use pairing link and a QR code right in your shell. Once the tunnel is ready, you can pair another phone or laptop by running <code>codenomad-rs pair</code> in a terminal on the server as the same user with the same configuration as <code>serve</code> (including <code>--config</code> if used).</p>
+
+          <p>A named invitation lets one device pair through the tunnel within seven days by default (<code>--days 1</code> to <code>30</code>). Pairing grants access to the host's workspace, potentially across projects, and the paired device stays authorized after the invitation window expires. Revoking the invitation alone leaves the device paired; pass <code>--with-devices</code> to end its access too:</p>
 
           <pre><code>codenomad-rs pair --invite --name Ada
 codenomad-rs pair --revoke-invite Ada --with-devices</code></pre>
 
-          <h3>Adding a second device without walking back to the host</h3>
+          <h3>Adding a second device from an already-paired one</h3>
 
-          <p>If you already have one paired phone and want to add a tablet or laptop on the same Remote Control address, open the address on the new device and select <strong>Request access</strong>. It displays a short <strong>Approval code</strong> valid for three minutes. Enter that code under <strong>Settings &rarr; Remote Access &rarr; Paired devices</strong> on the host or on your already-paired device, then select <strong>Approve</strong>.</p>
+          <p>If you already have a device paired on a tunnel or direct HTTPS address and want to add a tablet or laptop on that same address, open it on the new device and select <strong>Request access</strong>. It shows a six-character <strong>Approval code</strong> valid for three minutes. Enter that code under <strong>Settings &rarr; Remote Access &rarr; Paired devices</strong> on the host or on a device paired to that same tunnel or direct HTTPS address, then select <strong>Approve</strong>.</p>
 
           <h2>How I designed the security model</h2>
 
           <p>Remote access to a coding agent is powerful access, not a read-only share link. A paired phone can send prompts, inspect files, and approve commands, so I treated pairing credentials with the same strictness as SSH keys:</p>
 
           <ul>
-            <li><strong>End-to-end TLS to your machine</strong>: Remote Control connects outbound through <a href="https://github.com/anomalyco/opentunnel">OpenTunnel</a> on a random route. TLS terminates inside your CodeNomad backend, and the tunnel certificate and private key stay on your host. The relay forwards ciphertext and cannot read your prompts or code, though it can still observe hostnames, connection timing, and traffic sizes. If you prefer your own infrastructure, set <code>CODENOMAD_REMOTE_CONTROL_API</code> to point at a self-hosted OpenTunnel server.</li>
-            <li><strong>One-use, five-minute pairing links in the URL fragment</strong>: the pairing code lives after <code>#</code>, never in the query string, so it is not sent to servers or logged in access logs. Each link succeeds once and expires after five minutes. Generating a fresh link immediately invalidates the previous unused one.</li>
-            <li><strong>Hashed credentials and scoped cookies</strong>: the backend stores credential hashes rather than raw tokens, and paired browsers hold a host-scoped <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code> device cookie.</li>
+            <li><strong>End-to-end TLS to your machine</strong>: Remote Control connects outbound through <a href="https://github.com/anomalyco/opentunnel">OpenTunnel</a> on a persisted random route. TLS terminates inside your CodeNomad backend, and the tunnel certificate and private key stay on your host. The relay forwards ciphertext and cannot read your prompts or code, though it can still observe hostnames, connection timing, and traffic sizes. If you prefer your own infrastructure, set <code>CODENOMAD_REMOTE_CONTROL_API</code> to point at a self-hosted OpenTunnel server.</li>
+            <li><strong>Standard pairing links stay out of URL logs</strong>: standard pairing links succeed once and expire after five minutes, with only one active standard link at a time across tunnel and direct HTTPS. The code sits in the URL fragment after <code>#</code>, so it stays out of the initial request URL and ordinary URL logs. The pairing page removes it from browser history, then sends the code to your host in an HTTPS POST body.</li>
+            <li><strong>Hashed credentials and scoped cookies</strong>: the backend stores SHA-256 credential hashes in the device registry rather than raw tokens, and paired browsers hold a host-scoped <code>__Host-codenomad_device</code> cookie (<code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code>).</li>
             <li><strong>Narrower surface than local loopback</strong>: paired traffic never inherits loopback privileges. Host-only operations (changing the local server password, stopping or starting Remote Control, desktop window proxies, and the automation bridge) stay blocked over the tunnel.</li>
-            <li><strong>Instant revocation and automatic expiry</strong>: open <strong>Paired devices</strong> to check each device's <strong>Last seen</strong> timestamp, rename it, or click <strong>Revoke</strong> to terminate its active HTTP and SSE streams immediately. Idle devices expire automatically after 30 days (up to 32 paired devices). Administrators can also hard-disable Remote Control machine-wide with <code>CODENOMAD_REMOTE_CONTROL=disabled</code>.</li>
+            <li><strong>Instant revocation, limits, and admin policy</strong>: open <strong>Paired devices</strong> to check each device's <strong>Last seen</strong> timestamp, rename it, or click <strong>Revoke</strong> to terminate its active HTTP and SSE streams as well as future access. Selecting <strong>Stop Remote Control</strong> disconnects the tunnel while keeping paired devices and leaving direct HTTPS devices connected. Idle devices expire after 30 days. At the 32-device limit, a standard pairing link replaces the least recently seen device, while invitations and approval requests require a free slot. Administrators can disable Remote Control machine-wide by setting <code>CODENOMAD_REMOTE_CONTROL=disabled</code> in the startup environment and restarting CodeNomad; this turns off the tunnel and blocks both new pairings and already-paired devices on both channels while still letting the host revoke them.</li>
           </ul>
 
           <h2>Already on a LAN or Tailscale? Skip the tunnel</h2>
 
-          <p>If your phone and computer already share a local network or a Tailscale tailnet, you do not need any external relay at all. Under <strong>Settings &rarr; Remote Access &rarr; Remote Control &rarr; Direct HTTPS pairing</strong>, pick your reachable network address and select <strong>Create HTTPS pairing link</strong>. CodeNomad keeps the tunnel stopped, pairs your phone over direct HTTPS, and verifies the generated certificate through the pairing link itself.</p>
+          <p>If your phone and computer already share a local network or a Tailscale tailnet, the tunnel can stay off. Direct HTTPS pairing does not stop an already-running tunnel either. If your host currently listens only on localhost, first open <strong>Settings &rarr; Remote Access &rarr; Direct access (local network, advanced) &rarr; Listening mode</strong>, enable <strong>Allow connections from other IPs</strong>, confirm, quit all windows of the profile and relaunch, and allow the HTTPS port on the target network. Then select your reachable <strong>HTTPS address</strong> under <strong>Direct HTTPS pairing</strong> and click <strong>Create HTTPS pairing link</strong>.</p>
+
+          <p>The native CodeNomad app verifies the generated certificate fingerprint carried in the pairing link. A browser still requires a trusted certificate for that address, because the link does not make an untrusted certificate trusted.</p>
 
           <h2>Which access path fits your setup</h2>
 
@@ -151,9 +155,9 @@ codenomad-rs pair --revoke-invite Ada --with-devices</code></pre>
               </tr>
               <tr>
                 <td><strong>Reverse proxy / direct</strong></td>
-                <td>443</td>
-                <td>DNS, TLS cert, firewall, password</td>
-                <td>Permanent self-hosted team deployments</td>
+                <td>HTTPS (typically 443)</td>
+                <td>DNS, trusted TLS, firewall, and device pairing</td>
+                <td>Permanent self-hosted deployments with an HTTPS reverse proxy preserving <code>Host</code> and <code>Origin</code></td>
               </tr>
             </tbody>
           </table>
