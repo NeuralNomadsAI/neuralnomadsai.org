@@ -251,3 +251,14 @@
     padding: 14px;
   }
 }
+
+.diagram img,
+.diagram video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}

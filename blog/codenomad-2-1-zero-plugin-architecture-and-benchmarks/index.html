@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeNomad 2.1: Zero-Plugin Rust Server Architecture and Published-Binary Benchmarks | NeuralNomadsAI</title>
+  <meta name="description" content="In CodeNomad 2.1, I removed the OpenCode plugin layer completely, moved agent tools and Missions into the Rust server, and benchmarked the published Windows 11 binaries against CodeNomad 2.0.7 and OpenCode 2.6.7.">
+  <link rel="canonical" href="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CodeNomad 2.1: Zero-Plugin Rust Server Architecture and Published-Binary Benchmarks">
+  <meta property="og:description" content="In CodeNomad 2.1, I removed the OpenCode plugin layer completely, moved agent tools and Missions into the Rust server, and benchmarked the published Windows 11 binaries against CodeNomad 2.0.7 and OpenCode 2.6.7.">
+  <meta property="og:url" content="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/">
+  <meta property="og:image" content="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/bench-history-reads.png">
+  <meta property="article:published_time" content="2026-12-26T14:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CodeNomad 2.1: Zero-Plugin Rust Server Architecture and Published-Binary Benchmarks">
+  <meta name="twitter:description" content="In CodeNomad 2.1, I removed the OpenCode plugin layer completely, moved agent tools and Missions into the Rust server, and benchmarked the published Windows 11 binaries against CodeNomad 2.0.7 and OpenCode 2.6.7.">
+  <meta name="twitter:image" content="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/bench-history-reads.png">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "CodeNomad 2.1: Zero-Plugin Rust Server Architecture and Published-Binary Benchmarks",
+    "description": "In CodeNomad 2.1, I removed the OpenCode plugin layer completely, moved agent tools and Missions into the Rust server, and benchmarked the published Windows 11 binaries against CodeNomad 2.0.7 and OpenCode 2.6.7.",
+    "image": "https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/bench-history-reads.png",
+    "author": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "mainEntityOfPage": "https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "about": ["OpenCode", "CodeNomad", "Rust", "Benchmarks", "Missions", "Architecture"]
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#association">About</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Architecture &amp; Benchmarks</p>
+        <h1>CodeNomad 2.1:<br><i>Zero-plugin Rust server</i> and published benchmarks.</h1>
+        <p class="blog-lead">I removed the OpenCode plugin layer completely, moved agent tools and Missions into the CodeNomad Rust server, and measured the published Windows 11 binaries against CodeNomad 2.0.7 and OpenCode 2.6.7.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-26">2026-12-26</time>
+          <span>Benchmarked: CodeNomad 2.1.0 &amp; 2.0.7, OpenCode 2.6.7 (latest patch: <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.1">v2.1.1</a>)</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+          <p>In <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.0">CodeNomad 2.1.0</a> (followed by the <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.1">2.1.1</a> bugfix and live voice dictation patch), I removed the OpenCode plugin layer completely. CodeNomad no longer injects JavaScript plugins into your OpenCode runtime. Agent tools, Mission coordination, and the always-on local background server now run directly inside the Rust server, while older plugin files are cleaned up automatically on upgrade.</p>
+
+          <p>This post explains what changed in the architecture, what I measured on the published Windows 11 binaries against CodeNomad <code>2.0.7</code> and OpenCode <code>2.6.7</code> (TUI and Desktop), and where OpenCode itself is still faster or lighter.</p>
+
+          <figure class="diagram">
+            <video controls playsinline preload="metadata" poster="demo-poster.jpg">
+              <source src="codenomad-2-1-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>Real 2.1 run (32 s, accelerated on graph views): launching an 11-step Mission with 4 parallel agents, closing the window while the Rust server keeps working, approving a command from a mobile screen, catching a review bug with a live fix step, and sending a sketch in Direct.</figcaption>
+          </figure>
+
+          <h2>1. Why I removed the OpenCode plugin in 2.1</h2>
+
+          <p>Before <code>2.1.0</code>, CodeNomad shipped JavaScript plugin files into OpenCode to expose agent tools, coordinate Missions, handle quota recovery, and bridge workspace state. That meant every OpenCode upgrade carried extra moving parts across two runtimes and added lifecycle edge cases when closing or reopening desktop windows.</p>
+
+          <p>In <code>2.1</code>, I moved those responsibilities directly into the CodeNomad Rust server (<code>codenomad-rs</code>):</p>
+
+          <ul>
+            <li><strong>Zero plugin in OpenCode</strong>: agent tools, Mission orchestration, quota recovery, and direct history reads now live in the CodeNomad server. The app and its server are written in Rust.</li>
+            <li><strong>Always-on local server</strong>: closing every CodeNomad desktop window does not stop your running agents or Missions as long as the machine stays powered on.</li>
+            <li><strong>Live Mission Node view</strong>: Missions expose a dependency graph that updates as branches finish and new tasks appear during review.</li>
+            <li><strong>Direct threads and chat apps</strong>: attach files and images in Direct threads, and answer agent questions from Telegram, Discord, or Slack (tool approvals stay in CodeNomad).</li>
+            <li><strong>Prerequisite</strong>: CodeNomad <code>2.1</code> requires <strong>OpenCode 2.6.7 or newer</strong>. You can install or update OpenCode from <strong>Settings &rarr; OpenCode</strong>.</li>
+          </ul>
+
+          <figure class="diagram">
+            <img src="mission-node-view.png" alt="CodeNomad Mission Node view on pocket-notes showing the completed Add offline mode graph with 11 Done tasks across parallel branches and the Honor later remote deletes fix step">
+            <figcaption>Real capture from CodeNomad 2.1: the "Add offline mode" Mission completed in Node view with 11 steps, including the "Honor later remote deletes" fix step added after code review caught a real bug.</figcaption>
+          </figure>
+
+          <p>Upgrade notes if you are moving from <code>2.0.7</code>: update OpenCode to <code>2.6.7+</code>, close older CodeNomad windows before starting <code>2.1</code>, update your other computers if you follow their Missions, and pause or finish active Missions before rolling back to <code>2.0.7</code>.</p>
+
+          <h2>2. Setup and methodology</h2>
+
+          <p>Benchmarks that mix local debug builds, different dates, or different workloads hide more than they show. Every number below comes from one intra-campaign pass on the exact same machine and workload:</p>
+
+          <ul>
+            <li><strong>Machine</strong>: Windows 11, Intel Core i9-14900KF, 64 GiB RAM.</li>
+            <li><strong>Versions tested</strong>: published <strong>CodeNomad 2.1.0</strong>, published <strong>CodeNomad 2.0.7</strong>, and published <strong>OpenCode 2.6.7</strong> (both TUI and Desktop).</li>
+            <li><strong>Workload and runs</strong>: identical workload across every client, with no background builds running. Two full benchmark series were executed per CodeNomad version.</li>
+            <li><strong>Reporting format</strong>: I report both run medians side by side (<code>Run 1 / Run 2</code>) rather than cherry-picking the faster run.</li>
+          </ul>
+
+          <h2>3. Five verified measurements (published binaries)</h2>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Measurement</th>
+                  <th>CodeNomad 2.1.0</th>
+                  <th>CodeNomad 2.0.7</th>
+                  <th>OpenCode 2.6.7</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Summary of a 25,600-message conversation after first read</td>
+                  <td><strong>50 / 50 ms</strong></td>
+                  <td>469 / 471 ms</td>
+                  <td>No equivalent measured</td>
+                </tr>
+                <tr>
+                  <td>2. Latest 200 messages of a 1,200-message conversation</td>
+                  <td><strong>9.0 / 9.3 ms</strong></td>
+                  <td>18.3 / 14.9 ms</td>
+                  <td>5.4 / 5.6 ms (direct API)</td>
+                </tr>
+                <tr>
+                  <td>3. Relay delay added per message at 8 parallel responses</td>
+                  <td><strong>0.4 / 0.4 ms</strong></td>
+                  <td>0.4 / 0.4 ms</td>
+                  <td>Not applicable</td>
+                </tr>
+                <tr>
+                  <td>4. Window open with server already running</td>
+                  <td><strong>33 / 35 ms</strong></td>
+                  <td>31 / 30 ms</td>
+                  <td>Desktop: 38 / 28 ms</td>
+                </tr>
+                <tr>
+                  <td>5. Idle private memory (app + server, excluding shared OpenCode engine)</td>
+                  <td><strong>191 / 196 MiB</strong></td>
+                  <td>197 / 189 MiB</td>
+                  <td>Desktop: 172 / 172 MiB; TUI: 559 / 563 MiB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Dispersion and method</h3>
+
+          <ol>
+            <li><strong>25,600-message summary after first read</strong>: p95 stays under <strong>78 / 72 ms</strong> across <strong>39 reads per run</strong>. The first cold read takes <strong>467 / 478 ms</strong> in <code>2.1.0</code>, compared with <strong>820 / 924 ms</strong> in <code>2.0.7</code>. After that first read, <code>2.1.0</code> is roughly <strong>9x faster</strong> than <code>2.0.7</code>.</li>
+            <li><strong>Latest 200 messages of a 1,200-message conversation</strong>: p95 stays under <strong>12 / 16 ms</strong> across <strong>18 reads per run</strong>. CodeNomad <code>2.1.0</code> reads this slice <strong>40 to 50% faster</strong> than <code>2.0.7</code>.</li>
+            <li><strong>Relay delay at 8 parallel responses</strong>: p99 stays under <strong>3 ms</strong>, with <strong>zero messages lost</strong> across <strong>1,200 messages per run</strong>.</li>
+            <li><strong>Window open (server already running)</strong>: individual launches range from <strong>28 to 50 ms</strong> across <strong>10 launches per run</strong>. The timer stops when Windows sees the window appear, not when every frame finishes painting. Differences between CodeNomad <code>2.1.0</code>, CodeNomad <code>2.0.7</code>, and OpenCode Desktop <code>2.6.7</code> are too small to rank.</li>
+            <li><strong>Idle memory</strong>: averaged over <strong>5 seconds</strong>, <strong>1 sample per run</strong>, excluding the shared OpenCode engine running beside every client. CodeNomad plus its server uses roughly <strong>3x less private memory</strong> than OpenCode TUI (<code>191 / 196 MiB</code> vs <code>559 / 563 MiB</code>). In <strong>physical memory (working set)</strong>, all three clients sit close together: CodeNomad <code>2.1.0</code> at <strong>224 / 226 MiB</strong>, OpenCode Desktop at <strong>207 / 208 MiB</strong>, and OpenCode TUI at <strong>222 / 224 MiB</strong>.</li>
+          </ol>
+
+          <figure class="diagram">
+            <img src="bench-history-reads.png" alt="Intra-campaign Windows 11 bar chart comparing history read latency across two runs on published binaries. Summary of 25,600 messages drops from 469 and 471 ms in CodeNomad 2.0.7 to 50 and 50 ms in 2.1.0. Latest 200 of 1,200 messages drops from 18.3 and 14.9 ms to 9.0 and 9.3 ms, compared with 5.4 and 5.6 ms on OpenCode 2.6.7 direct API.">
+            <figcaption>History read latency across two full benchmark series on published Windows 11 binaries (lower is faster).</figcaption>
+          </figure>
+
+          <figure class="diagram">
+            <img src="bench-idle-memory.png" alt="Intra-campaign Windows 11 bar chart comparing idle memory footprint across two runs on published binaries on a shared 0 to 600 MiB scale, excluding the shared OpenCode engine. Private memory: OpenCode Desktop 172 MiB, CodeNomad 2.1.0 app plus server 191 and 196 MiB, OpenCode TUI 559 and 563 MiB. Physical working set: 207 to 226 MiB across all three.">
+            <figcaption>Idle private memory and physical working set on a shared 0 to 600 MiB scale, excluding the shared OpenCode engine.</figcaption>
+          </figure>
+
+          <h2>4. Where OpenCode 2.6.7 does better</h2>
+
+          <p>A benchmark that only lists wins is marketing copy, not engineering data. On these exact measurements, OpenCode <code>2.6.7</code> beats CodeNomad <code>2.1.0</code> in three places:</p>
+
+          <ul>
+            <li><strong>Idle private memory</strong>: OpenCode Desktop <code>2.6.7</code> uses <strong>19 to 24 MiB less</strong> private memory than CodeNomad plus its always-on server (<code>172 / 172 MiB</code> vs <code>191 / 196 MiB</code>).</li>
+            <li><strong>Direct history read</strong>: OpenCode's direct API returns the latest 200 messages roughly <strong>4 ms faster</strong> than going through the CodeNomad server (<code>5.4 / 5.6 ms</code> vs <code>9.0 / 9.3 ms</code>).</li>
+            <li><strong>Startup conversation readiness</strong>: OpenCode Desktop appears to receive the conversation earlier during startup. Because the two applications do not timestamp that point identically, I do not quote a number for it.</li>
+          </ul>
+
+          <h2>5. Scope, limits, and what the server overhead buys</h2>
+
+          <p>To keep these numbers honest and reproducible, here are the boundaries of this pass:</p>
+
+          <ul>
+            <li><strong>Windows 11 only, one desktop class</strong>: every measurement ran on one high-end desktop (Intel Core i9-14900KF, 64 GiB RAM). Nothing in this post was measured on macOS or Linux.</li>
+            <li><strong>Shared native Rust ground</strong>: both CodeNomad <code>2.1.0</code> and OpenCode Desktop <code>2.6.7</code> are native Rust desktop applications without Electron. That is shared ground, not a differentiator against OpenCode Desktop.</li>
+            <li><strong>Bounded history claims only</strong>: the two history speedups apply strictly to the two workloads in the table above (the 25,600-message summary after first read, and the latest 200 messages of a 1,200-message conversation). First cold reads of a very large summary still take <code>467 / 478 ms</code>, and filtered views hiding tools and reasoning are currently slower in <code>2.1.0</code> while a fix is in progress. I am not claiming a speedup across every possible history query, not claiming lower idle memory in <code>2.1.0</code> (idle private memory stayed in the same band as <code>2.0.7</code>), and not ranking clients on CPU usage or terminal render speed.</li>
+          </ul>
+
+          <p>So why pay roughly <strong>19 to 24 MiB</strong> of extra private memory and roughly <strong>4 ms</strong> on a 200-message history read to keep <code>codenomad-rs</code> in the loop? Because that always-on Rust server turns a single desktop window into a multi-client runtime:</p>
+
+          <ul>
+            <li><strong>Desktop, Web, and mobile (Android and iOS)</strong> connect to the same live sessions and workspaces.</li>
+            <li><strong>Always-on Missions and background agents</strong> keep running after you close the desktop window, and reconnect cleanly when you come back.</li>
+            <li><strong>Paired HTTPS Remote Control</strong> (plus phone alerts in the installed web app or a supported browser, and chat replies from Telegram, Discord, or Slack) works without exposing OpenCode directly or installing plugins into it.</li>
+          </ul>
+
+          <blockquote>
+            <p>If you only want one local desktop window with the lowest possible memory footprint, OpenCode Desktop 2.6.7 is lighter by 19 to 24 MiB. If you want an always-on Rust server for Missions, web/mobile access, and zero plugins inside OpenCode, 2.1 adds 0.4 ms median relay latency and cuts long-conversation summary reads roughly 9x compared with 2.0.7.</p>
+          </blockquote>
+
+          <h2>Install CodeNomad</h2>
+
+          <p>CodeNomad is MIT-licensed and available for Windows, macOS, Linux, Web, and Android on <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/latest">GitHub Releases</a> (iOS is also open source and self-signed outside the App Store). On Windows, you can install or update via WinGet:</p>
+
+          <pre><code>winget install NeuralNomadsAI.CodeNomad</code></pre>
+        </div>
+
+        <div class="article-foot" role="navigation" aria-label="Article links">
+          <a href="../">&larr; All articles</a>
+          <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/latest">Download CodeNomad (v2.1.1) &#8599;</a>
+          <a href="https://codenomad.neuralnomadsai.org/">Documentation &#8599;</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> · <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> · <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>
