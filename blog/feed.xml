@@ -5,8 +5,15 @@
     <link>https://neuralnomadsai.org/blog/</link>
     <description>Technical notes on Rust architecture, Rune UI engineering, and building CodeNomad for OpenCode V2.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 14:00:00 +0000</lastBuildDate>
     <atom:link href="https://neuralnomadsai.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2</title>
+      <link>https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/</link>
+      <guid isPermaLink="true">https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/</guid>
+      <pubDate>Mon, 28 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Factual migration guide for Intel Mac (x86_64) developers ahead of OpenAI&#x27;s January 15, 2027 cutoff: verified macos-x64 builds for OpenCode v2.6.7 and CodeNomad v2.1.2, Gatekeeper steps, and honest tradeoffs.</description>
+    </item>
     <item>
       <title>CodeNomad 2.1: Zero-Plugin Rust Server Architecture and Published-Binary Benchmarks</title>
       <link>https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/</link>

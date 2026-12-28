@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2 | NeuralNomadsAI</title>
+  <meta name="description" content="Factual migration guide for Intel Mac (x86_64) developers ahead of OpenAI&#x27;s January 15, 2027 cutoff: verified macos-x64 builds for OpenCode v2.6.7 and CodeNomad v2.1.2, Gatekeeper steps, and honest tradeoffs.">
+  <link rel="canonical" href="https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2">
+  <meta property="og:description" content="Factual migration guide for Intel Mac (x86_64) developers ahead of OpenAI&#x27;s January 15, 2027 cutoff: verified macos-x64 builds for OpenCode v2.6.7 and CodeNomad v2.1.2, Gatekeeper steps, and honest tradeoffs.">
+  <meta property="og:url" content="https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/">
+  <meta property="article:published_time" content="2026-12-28T14:00:00Z">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2">
+  <meta name="twitter:description" content="Factual migration guide for Intel Mac (x86_64) developers ahead of OpenAI&#x27;s January 15, 2027 cutoff: verified macos-x64 builds for OpenCode v2.6.7 and CodeNomad v2.1.2, Gatekeeper steps, and honest tradeoffs.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2",
+    "description": "Factual migration guide for Intel Mac (x86_64) developers ahead of OpenAI's January 15, 2027 cutoff: verified macos-x64 builds for OpenCode v2.6.7 and CodeNomad v2.1.2, Gatekeeper steps, and honest tradeoffs.",
+    "author": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "mainEntityOfPage": "https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "about": [
+      "Intel Mac",
+      "macos-x64",
+      "OpenCode",
+      "CodeNomad",
+      "Codex",
+      "Rust"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#association">About</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Migration Guide &middot; macOS Intel</p>
+        <h1>Coding Agents on <i>Intel Mac</i> After January 15, 2027.</h1>
+        <p class="blog-lead">Verified <code>macos-x64</code> builds for OpenCode v2.6.7 and CodeNomad v2.1.2, Gatekeeper steps, option comparison, and current macOS limitations.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-28">Published 2026-12-28</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7</span>
+          <span>Source: <a href="https://github.com/NeuralNomadsAI/CodeNomad">NeuralNomadsAI/CodeNomad</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h2 id="tl-dr">TL;DR</h2>
+
+        <p>On <strong>January 15, 2027</strong>, OpenAI ends official support for the ChatGPT desktop app, the Codex CLI (including <code>codex exec</code>), and the Codex IDE extension on Intel-based Macs (<a href="https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex">OpenAI Help Center</a>). OpenAI notes that existing installations are not planned to be disabled immediately, but Intel Macs (<code>x86_64</code>) will stop receiving official updates and support for those tools.</p>
+
+        <p>If you still develop on an Intel Mac and want a supported local coding-agent stack without buying new hardware right away, you have a working path today:</p>
+
+        <ul>
+          <li><strong>OpenCode <code>v2.6.7</code></strong> (published December 22, 2026) ships native Intel Mac (<code>x64</code>) binaries for both the CLI/TUI (<code>opencode-darwin-x64.zip</code>, <code>opencode-darwin-x64-baseline.zip</code>) and OpenCode Desktop (<code>opencode-desktop-mac-x64.dmg</code>, <code>opencode-desktop-mac-x64.zip</code>).</li>
+          <li><strong>CodeNomad <code>v2.1.2</code></strong> (published December 26, 2026, MIT license) ships native Intel Mac (<code>macos-x64</code>) builds for both the desktop workspace (<code>CodeNomad-macos-x64-2.1.2.app.tar.gz</code>) and the standalone Rust server (<code>CodeNomad-Server-macos-x64-2.1.2.tar.gz</code>), built on top of OpenCode <code>v2.6.7+</code>.</li>
+        </ul>
+
+        <p>I maintain CodeNomad. This guide documents what is actually published and verified for Intel Macs (<code>macos-x64</code>), how to install and launch it cleanly past macOS Gatekeeper, how to choose honestly between OpenCode TUI, OpenCode Desktop, and CodeNomad, and which macOS limitations remain today.</p>
+
+        <hr>
+
+        <h2 id="what-is-published-and-verified-for-intel-mac-macos-x64">What Is Published and Verified for Intel Mac (<code>macos-x64</code>)</h2>
+
+        <p>Every filename and size below is checked directly against the official <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad <code>v2.1.2</code> release</a> (published <code>2026-12-26</code>) and the <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">OpenCode <code>v2.6.7</code> release</a> (published <code>2026-12-22</code>).</p>
+
+        <h3 id="codenomad-v2-1-2-intel-mac-artifacts">CodeNomad <code>v2.1.2</code> Intel Mac Artifacts</h3>
+
+        <div class="table-scroll"><table><thead><tr>
+        <th>Artifact</th><th>Target</th><th>Size</th><th>Contents</th>
+        </tr></thead><tbody>
+        <tr><td><code>CodeNomad-macos-x64-2.1.2.app.tar.gz</code></td><td>macOS 14+ (Intel <code>x86_64</code>)</td><td><code>79.35 MiB</code> (<code>83,208,234</code> bytes)</td><td>Native Rust desktop app (<code>CodeNomad.app</code>), bundled <code>codenomad-rs</code> backend, and WebAssembly browser UI</td></tr>
+        <tr><td><code>CodeNomad-Server-macos-x64-2.1.2.tar.gz</code></td><td>macOS 14+ (Intel <code>x86_64</code>)</td><td><code>35.06 MiB</code> (<code>36,767,016</code> bytes)</td><td>Standalone <code>codenomad-rs</code> Rust server and its <code>public/</code> web UI bundle for headless or browser-only use</td></tr>
+        </tbody></table></div>
+
+        <h3 id="core-capabilities-in-codenomad-v2-1-2">Core Capabilities in CodeNomad <code>v2.1.2</code></h3>
+
+        <ul>
+          <li><strong>Native Rust desktop app and standalone server:</strong> CodeNomad bundles a native Rust desktop interface and the <code>codenomad-rs</code> server without Electron, Node.js, or npm.</li>
+          <li><strong>Zero OpenCode plugin:</strong> Starting in <code>2.1.0</code>, CodeNomad installs nothing inside OpenCode. Agent tools, Missions orchestration, quota recovery, and direct SQLite history reads run inside <code>codenomad-rs</code>, with an automatic one-time cleanup of legacy plugin files if you upgrade from an earlier version.</li>
+          <li><strong>Parallel multi-project tabs and Git worktrees:</strong> Open multiple repositories side by side and run separate agent sessions on isolated Git worktrees (Git is installed separately and must be on your <code>PATH</code>).</li>
+          <li><strong>Always-on Missions and background server:</strong> Closing all desktop windows leaves <code>codenomad-rs</code>, running agents, and Missions active while your Intel Mac stays on. To stop the server completely, use <strong>File -&gt; Quit Completely</strong> or <strong>Settings -&gt; Info</strong>. You can also enable <strong>Settings -&gt; OpenCode -&gt; Launch at startup</strong> to run a macOS LaunchAgent automatically at sign-in.</li>
+          <li><strong>Bring your own models (BYOK) via OpenCode:</strong> Connect OpenAI (API keys or Codex/ChatGPT sign-ins), Anthropic, Google, GitHub Copilot, OpenRouter, coding plans, or local models (such as Ollama and OpenAI-compatible endpoints configured in OpenCode). CodeNomad also supports multiple saved accounts per provider with automatic quota switching and reset recovery where supported.</li>
+          <li><strong>Encrypted HTTPS Remote Control without a VPN or open port:</strong> Pair a phone, tablet, or second computer from <strong>Settings -&gt; Remote Access -&gt; Start Remote Control</strong> using a one-use, five-minute pairing link or QR code over OpenTunnel (or direct HTTPS on your own LAN/Tailscale network). Traffic is encrypted end to end up to your Mac, paired devices can be revoked immediately, and optional <strong>Telegram, Discord, and Slack</strong> bridges are built into <strong>Settings -&gt; Chat</strong>.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="step-by-step-installation-on-an-intel-mac">Step-by-Step Installation on an Intel Mac</h2>
+
+        <h3 id="1-check-prerequisites">1. Check Prerequisites</h3>
+
+        <ul>
+          <li><strong>macOS 14 or later</strong> on an Intel (<code>x86_64</code>) Mac (check <strong>Apple menu -&gt; About This Mac</strong>; <strong>Processor</strong> lists Intel).</li>
+          <li><strong>Git</strong> installed and available on your <code>PATH</code> (needed for worktrees, diffs, and commits; conversations still work without Git).</li>
+          <li><strong>OpenCode <code>v2.6.7</code> or later</strong> on the same Mac.</li>
+        </ul>
+
+        <h3 id="2-install-or-update-opencode-2-6-7">2. Install or Update OpenCode (<code>&gt;= 2.6.7</code>)</h3>
+
+        <p>You have two options:</p>
+
+        <ul>
+          <li><strong>Inside CodeNomad on first launch:</strong> Open <strong>Settings -&gt; OpenCode</strong> and choose <strong>Install and start OpenCode</strong> (or update/replace an older OpenCode <code>&lt; 2.6.7</code> directly from that screen).</li>
+          <li><strong>Manually from GitHub Releases:</strong> Download <code>opencode-darwin-x64.zip</code> (<code>108.77 MiB</code>) from <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">OpenCode <code>v2.6.7</code></a>. On older Intel CPUs that lack newer instruction sets such as AVX2, use <code>opencode-darwin-x64-baseline.zip</code> (<code>108.77 MiB</code>) instead.</li>
+        </ul>
+
+        <h3 id="3-download-codenomad-v2-1-2-for-intel-mac">3. Download CodeNomad <code>v2.1.2</code> for Intel Mac</h3>
+
+        <p>Download <code>CodeNomad-macos-x64-2.1.2.app.tar.gz</code> (<code>79.35 MiB</code>) from the <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad <code>v2.1.2</code> GitHub Release</a>, extract <code>CodeNomad.app</code>, and move it to <code>/Applications</code>.</p>
+
+        <p>If you prefer a browser-only or headless setup on an Intel Mac without the desktop app, download <code>CodeNomad-Server-macos-x64-2.1.2.tar.gz</code> (<code>35.06 MiB</code>), or run the official standalone server installer script (requires <code>python3</code>, <code>curl</code>, and <code>tar</code> on <code>PATH</code> and verifies the archive&#x27;s SHA-256 digest):</p>
+
+        <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/main/scripts/install-server.sh | sh</code></pre>
+
+        <p>Then start the standalone server with:</p>
+
+        <pre><code class="language-sh">~/.local/bin/codenomad-rs serve --generate-token</code></pre>
+
+        <p>(Or <code>codenomad-rs serve --remote-control</code> to print a pairing link and QR code in the terminal.)</p>
+
+        <h3 id="4-first-launch-and-macos-gatekeeper-ad-hoc-signing-note">4. First Launch and macOS Gatekeeper (Ad-Hoc Signing Note)</h3>
+
+        <p>CodeNomad macOS builds are currently ad-hoc signed rather than Apple Developer notarized, and there is no official Homebrew cask or tap yet. Because of this, macOS Gatekeeper can block <code>CodeNomad.app</code> on first launch with a <strong>Not Opened</strong> dialog.</p>
+
+        <p>Only allow an archive you downloaded directly from the official <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">CodeNomad releases page</a> or <a href="https://codenomad.neuralnomadsai.org/">codenomad.neuralnomadsai.org</a>. Never bypass Gatekeeper on an untrusted file.</p>
+
+        <p>To open the verified official build:</p>
+
+        <ol>
+          <li>1. After seeing the <strong>Not Opened</strong> message, open <strong>System Settings -&gt; Privacy &amp; Security</strong>.</li>
+          <li>2. Scroll to the security section, choose <strong>Open Anyway</strong> next to CodeNomad, and confirm.</li>
+        </ol>
+
+        <p>If you prefer the terminal after moving <code>CodeNomad.app</code> into <code>/Applications</code>, remove the quarantine attribute explicitly:</p>
+
+        <pre><code class="language-sh">xattr -dr com.apple.quarantine &quot;/Applications/CodeNomad.app&quot;</code></pre>
+
+        <p>This matches the procedure documented in <a href="https://codenomad.neuralnomadsai.org/en/install.md">Install CodeNomad</a> and <a href="https://codenomad.neuralnomadsai.org/en/troubleshooting.md#macos-quarantine">Troubleshooting: macOS quarantine</a>.</p>
+
+        <h3 id="5-connect-model-providers-or-local-models">5. Connect Model Providers or Local Models</h3>
+
+        <ol>
+          <li>1. Open a folder in CodeNomad (<strong>Browse -&gt; This computer</strong>, pick a project directory, choose <strong>Open</strong>).</li>
+          <li>2. Open <strong>Settings -&gt; Providers</strong>.</li>
+          <li>3. Under <strong>Models</strong>, pick a provider (OpenAI, Anthropic, Google, OpenRouter, GitHub Copilot, or others) and choose <strong>Connect</strong> using an API key, OAuth, or command authentication.</li>
+          <li>4. For local models such as Ollama or an OpenAI-compatible server, configure them in OpenCode (<code>opencode.json</code> / <code>opencode.jsonc</code>, editable directly in <strong>Settings -&gt; Config Files</strong>).</li>
+        </ol>
+
+        <p>Sign-ins are stored by the OpenCode service itself, so they work across all your projects and any other OpenCode client on that Mac.</p>
+
+        <h3 id="6-verify-your-first-session">6. Verify Your First Session</h3>
+
+        <ol>
+          <li>1. Open <strong>Settings -&gt; OpenCode</strong> and confirm the running OpenCode version is <code>2.6.7</code> or later.</li>
+          <li>2. If you installed Git or changed <code>PATH</code> after opening the app, choose <strong>File -&gt; Quit Completely</strong> and launch CodeNomad again.</li>
+          <li>3. Click <strong>New session</strong>, pick your model, and run a small read-only prompt in your repository to confirm tool execution and Git status work as expected.</li>
+        </ol>
+
+        <hr>
+
+        <h2 id="honest-comparison-of-opencode-options-on-intel-mac">Honest Comparison of OpenCode Options on Intel Mac</h2>
+
+        <p>OpenCode <code>v2.6.7</code> supports Intel Macs across both its terminal and desktop clients, so CodeNomad is not your only native option. Choose the tool that matches how you actually work.</p>
+
+        <div class="table-scroll"><table><thead><tr>
+        <th>Option</th><th>Verified Intel Mac (<code>x64</code>) Artifact</th><th>Interface &amp; Execution Model</th><th>Best Fit on Intel Mac</th>
+        </tr></thead><tbody>
+        <tr><td><strong>OpenCode TUI (<code>v2.6.7</code>)</strong></td><td><code>opencode-darwin-x64.zip</code> (<code>108.77 MiB</code>) / <code>opencode-darwin-x64-baseline.zip</code> (<code>108.77 MiB</code>)</td><td>Terminal UI directly over OpenCode</td><td>Developers who live in tmux, SSH, or Neovim and want zero GUI layer</td></tr>
+        <tr><td><strong>OpenCode Desktop (<code>v2.6.7</code>)</strong></td><td><code>opencode-desktop-mac-x64.dmg</code> (<code>175.61 MiB</code>) / <code>opencode-desktop-mac-x64.zip</code> (<code>175.93 MiB</code>)</td><td>Official native desktop app from Anomaly</td><td>Developers who want the official single-app OpenCode GUI on Intel Mac without a separate server or remote pairing workflow</td></tr>
+        <tr><td><strong>CodeNomad (<code>v2.1.2</code>)</strong></td><td><code>CodeNomad-macos-x64-2.1.2.app.tar.gz</code> (<code>79.35 MiB</code>) / <code>CodeNomad-Server-macos-x64-2.1.2.tar.gz</code> (<code>35.06 MiB</code>)</td><td>Native Rust desktop app + always-on <code>codenomad-rs</code> Rust server + Web UI</td><td>Developers managing multiple repositories and Git worktrees in parallel, always-on Missions, headless browser access, or encrypted Remote Control from phones and other machines</td></tr>
+        </tbody></table></div>
+
+        <h3 id="when-to-choose-each">When to Choose Each</h3>
+
+        <ul>
+          <li><strong>Choose OpenCode TUI alone</strong> if your workflow stays inside a terminal multiplexer, you already script everything in the shell, and you do not need graphical diffs, web previews, Missions, or mobile access.</li>
+          <li><strong>Choose OpenCode Desktop <code>v2.6.7</code></strong> if you want the official desktop client maintained directly by the OpenCode team on Intel Mac and work mostly from one machine in standard sessions. Like CodeNomad, OpenCode Desktop <code>2.6.7</code> is a native desktop application, not an Electron app.</li>
+          <li><strong>Choose CodeNomad <code>v2.1.2</code></strong> if you want a dedicated multi-project workspace around OpenCode with parallel Git worktrees, always-on Missions that survive closing desktop windows, a standalone <code>codenomad-rs</code> server mode, multi-account quota switching, encrypted HTTPS Remote Control from your phone or another laptop, or Telegram/Discord/Slack bridges.</li>
+        </ul>
+
+        <p>Because CodeNomad installs no plugin inside OpenCode and connects to the same local OpenCode <code>v2.6.7+</code> service, you can also keep OpenCode TUI and CodeNomad side by side on the same Intel Mac.</p>
+
+        <hr>
+
+        <h2 id="known-limitations-on-macos-today">Known Limitations on macOS Today</h2>
+
+        <p>Before switching, know what is not finished on macOS yet:</p>
+
+        <ul>
+          <li><strong>No Apple Developer notarization or official Homebrew tap yet:</strong> You must allow <code>CodeNomad.app</code> once through Gatekeeper (<strong>Open Anyway</strong> or <code>xattr -dr com.apple.quarantine</code>) and download desktop updates from GitHub Releases or via in-app updates rather than <code>brew install</code>.</li>
+          <li><strong>No published macOS benchmarks:</strong> I have not published CPU, memory, or latency benchmarks on macOS (Intel or Apple Silicon). The published-binary measurements in the <a href="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/">CodeNomad 2.1.0 architecture and benchmarks post</a> were recorded on Windows 11 only and should not be assumed to match Intel Mac hardware.</li>
+          <li><strong>Strict OpenCode <code>2.6.7+</code> minimum:</strong> Older OpenCode <code>1.x</code> or <code>&lt; 2.6.7</code> binaries are not supported by CodeNomad <code>2.1.2</code>; update or install <code>2.6.7+</code> first.</li>
+          <li><strong>Embedded web preview limits on macOS:</strong> Desktop builds require macOS 14 or later and use WKWebView for embedded previews. Agents can open and read preview pages on macOS, while automated clicking, typing, and screenshots in embedded previews currently require Windows.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="frequently-asked-questions-faq">Frequently Asked Questions (FAQ)</h2>
+
+        <h3 id="1-does-codenomad-require-apple-silicon-or-does-it-support-intel-macs">1. Does CodeNomad require Apple Silicon, or does it support Intel Macs?</h3>
+
+        <p>CodeNomad does not require Apple Silicon. Stable release <code>v2.1.2</code> publishes dedicated Intel Mac (<code>macos-x64</code>) archives for both the desktop app (<code>CodeNomad-macos-x64-2.1.2.app.tar.gz</code>) and the standalone Rust server (<code>CodeNomad-Server-macos-x64-2.1.2.tar.gz</code>), alongside Apple Silicon (<code>macos-arm64</code>) builds. It requires macOS 14 or later and OpenCode <code>v2.6.7</code> or later.</p>
+
+        <h3 id="2-why-does-macos-gatekeeper-block-codenomad-on-first-launch-and-how-do-i-open-it-safely">2. Why does macOS Gatekeeper block CodeNomad on first launch, and how do I open it safely?</h3>
+
+        <p>CodeNomad macOS builds are currently ad-hoc signed because the project does not yet have an Apple Developer notarization account. Download only from the official <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> page, then after the <strong>Not Opened</strong> dialog open <strong>System Settings -&gt; Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>, or run <code>xattr -dr com.apple.quarantine &quot;/Applications/CodeNomad.app&quot;</code>.</p>
+
+        <h3 id="3-can-i-use-my-existing-openai-anthropic-google-or-local-ollama-models-on-an-intel-mac">3. Can I use my existing OpenAI, Anthropic, Google, or local Ollama models on an Intel Mac?</h3>
+
+        <p>Yes. CodeNomad is bring-your-own-key (BYOK) through OpenCode. You can connect OpenAI, Anthropic, Google, OpenRouter, GitHub Copilot, coding plans, or local models such as Ollama and OpenAI-compatible servers in <strong>Settings -&gt; Providers</strong> or via OpenCode&#x27;s configuration files (<code>opencode.json</code> / <code>opencode.jsonc</code>).</p>
+
+        <h3 id="4-are-my-existing-opencode-sessions-and-settings-compatible-with-codenomad">4. Are my existing OpenCode sessions and settings compatible with CodeNomad?</h3>
+
+        <p>Yes. CodeNomad <code>v2.1.2</code> connects to your local OpenCode <code>v2.6.7+</code> service without installing any plugin inside OpenCode. Your provider sign-ins stay in OpenCode, and your existing conversations remain readable across OpenCode TUI, OpenCode Desktop, and CodeNomad.</p>
+
+        <h3 id="5-can-i-control-my-intel-mac-coding-sessions-remotely-from-my-phone-or-another-computer">5. Can I control my Intel Mac coding sessions remotely from my phone or another computer?</h3>
+
+        <p>Yes. In <strong>Settings -&gt; Remote Access</strong>, enable <strong>Start Remote Control</strong> to generate a one-use, five-minute pairing link and QR code over encrypted HTTPS (OpenTunnel) with no open firewall port and no VPN required. You can also pair over direct HTTPS on your own network or Tailscale, keep agents running after closing desktop windows, and revoke any paired device immediately.</p>
+
+        <hr>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All engineering notes</a>
+        <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad v2.1.2 release &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

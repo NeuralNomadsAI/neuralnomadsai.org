@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://neuralnomadsai.org/blog/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/</loc>
@@ -23,5 +23,9 @@
   <url>
     <loc>https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
