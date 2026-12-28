@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCode Clients Compared (2026): TUI, Desktop, Web, and Mobile Options | NeuralNomadsAI</title>
+  <meta name="description" content="A verified 2026 guide to OpenCode clients: OpenCode TUI, OpenCode Desktop, CodeNomad v2.1.2, OpenChamber, OpenWork, Kettu, OpenCode Manager, and community OpenCode Mobile.">
+  <link rel="canonical" href="https://neuralnomadsai.org/compare/opencode-clients-2026/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpenCode Clients Compared (2026): TUI, Desktop, Web, and Mobile Options">
+  <meta property="og:description" content="A verified 2026 guide to OpenCode clients: OpenCode TUI, OpenCode Desktop, CodeNomad v2.1.2, OpenChamber, OpenWork, Kettu, OpenCode Manager, and community OpenCode Mobile.">
+  <meta property="og:url" content="https://neuralnomadsai.org/compare/opencode-clients-2026/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenCode Clients Compared (2026): TUI, Desktop, Web, and Mobile Options">
+  <meta name="twitter:description" content="A verified 2026 guide to OpenCode clients: OpenCode TUI, OpenCode Desktop, CodeNomad v2.1.2, OpenChamber, OpenWork, Kettu, OpenCode Manager, and community OpenCode Mobile.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "OpenCode Clients Compared (2026): TUI, Desktop, Web, and Mobile Options",
+    "description": "A verified 2026 guide to OpenCode clients: OpenCode TUI, OpenCode Desktop, CodeNomad v2.1.2, OpenChamber, OpenWork, Kettu, OpenCode Manager, and community OpenCode Mobile.",
+    "author": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "mainEntityOfPage": "https://neuralnomadsai.org/compare/opencode-clients-2026/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Ecosystem Guide · Verified 2026-12-27</p>
+        <h1>OpenCode Clients <i>Compared.</i></h1>
+        <p class="blog-lead">TUI, Desktop, Web, and Mobile clients across the OpenCode V2 ecosystem.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-28">Updated 2026-12-28</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7</span>
+          <span>Source: <a href="https://github.com/NeuralNomadsAI/CodeNomad">NeuralNomadsAI/CodeNomad</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <p>Because OpenCode exposes a shared background service and HTTP API, you do not have to settle for a single interface. By late 2026, developers can drive the same OpenCode engine from a terminal, a native Rust desktop app, a VS Code extension, a self-hosted Docker web dashboard, or a native phone client.</p>
+
+        <p>I build <strong>CodeNomad</strong>, so I have a clear point of view on what matters in an OpenCode workspace. Even so, I keep this comparison grounded in verifiable release artifacts, licenses, and repository architectures checked directly on 2026-12-27 (CodeNomad <code>v2.1.2</code>, OpenChamber <code>v2.12.1</code>, and upstream <code>opencode-native 0.1.0-preview.10</code>) and 2026-12-24 (other ecosystem releases): different workflows genuinely call for different clients.</p>
+
+        <hr>
+
+        <h2 id="quick-decision-guide-which-client-should-i-start-with">Quick Decision Guide: Which Client Should I Start With?</h2>
+
+        <ul>
+          <li><strong>If you want pure terminal speed and zero extra processes (including over SSH):</strong> start with <strong>OpenCode TUI</strong> (<code>opencode</code> <code>v2.6.7</code>), or test the upstream Rust terminal preview <strong><code>opencode-native 0.1.0-preview.10</code></strong>.</li>
+          <li><strong>If you want the official native Rust desktop app with built-in terminal tabs and 64 UI locales:</strong> start with <strong>OpenCode Desktop (<code>v2.6.7</code>)</strong> (and check <code>anomalyco/opencode-mobile</code> if you also want the official iOS/Android companion repo).</li>
+          <li><strong>If you want a native Rust desktop + WebAssembly + mobile workspace with an always-on pluginless Rust server, multi-backend tabs (each scoped to its own server), per-tab web previews, Git worktrees, zero-port HTTPS Remote Control, Missions with a live node graph, Direct chat with 10-language Telegram/Discord/Slack bridges and voice (including OpenAI <code>gpt-live-transcribe</code>), and inspectable agent memory:</strong> start with <strong>CodeNomad (<code>v2.1.2</code>)</strong>.</li>
+          <li><strong>If you want an OpenCode-first workspace that also ships a first-class VS Code extension and multi-model Fusion:</strong> start with <strong>OpenChamber (<code>v2.12.1</code>)</strong>.</li>
+          <li><strong>If you want a team-oriented Cowork workspace built on OpenCode to share skills and MCP servers across an organization:</strong> start with <strong>OpenWork (<code>v0.18.83</code>)</strong>.</li>
+          <li><strong>If you want one multi-agent workbench that runs OpenCode side by side with Claude Code, Codex, Pi, and dozens of other CLIs:</strong> start with <strong>Kettu (<code>v0.1.105</code>)</strong>.</li>
+          <li><strong>If you want a self-hosted Docker web command center for OpenCode accessible from desktop and mobile browsers:</strong> start with <strong>OpenCode Manager (<code>v1.2.0</code>)</strong>.</li>
+          <li><strong>If you only want a dedicated open-source Android app (Google Play or F-Droid) connected to your own OpenCode server over Tailscale or a tunnel:</strong> start with <strong>OpenCode Mobile by dzianisv (<code>v0.4.36</code>)</strong>.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="comparative-matrix-verified-2026-12-27">Comparative Matrix (Verified 2026-12-27)</h2>
+
+        <div class="table-scroll"><table><thead><tr>
+        <th>Client</th><th>Platforms</th><th>Architecture</th><th>Multi-project &amp; worktrees</th><th>Mobile / remote access</th><th>License</th><th>Best fit</th>
+        </tr></thead><tbody>
+        <tr><td><strong>OpenCode TUI</strong> (<code>anomalyco/opencode</code> <code>v2.6.7</code>)</td><td>Linux, macOS, Windows</td><td>Official CLI TUI (plus upstream Rust preview <code>opencode-native 0.1.0-preview.10</code>) talking directly to OpenCode service</td><td>Per-directory terminal instances; native OpenCode worktree tools</td><td>Native over SSH / tmux</td><td>MIT</td><td>Terminal-first developers and remote SSH hosts</td></tr>
+        <tr><td><strong>OpenCode Desktop</strong> (<code>anomalyco/opencode</code> <code>v2.6.7</code>)</td><td>macOS, Windows (<code>x64</code>/<code>arm64</code>), Linux (<code>.deb</code>/<code>.rpm</code>/<code>.AppImage</code>), WebGPU browser</td><td>Native Rust GPU-accelerated desktop app (no Electron); direct OpenCode service connection</td><td>Multi-project tabs/windows, SSH/WSL connections, Ghostty-VT terminal</td><td>WebGPU target + pairing plugin; separate official <code>anomalyco/opencode-mobile</code> (SwiftUI/Kotlin)</td><td>MIT</td><td>First-party native Rust desktop with minimal moving parts</td></tr>
+        <tr><td><strong>CodeNomad</strong> (<code>NeuralNomadsAI/CodeNomad</code> <code>v2.1.2</code>)</td><td>Windows (unsigned <code>x64</code> installer + WinGet <code>2.1.2</code>), macOS, Linux (AppImage; AUR <code>codenomad-bin</code> at <code>2.1.1-1</code>), WebAssembly browser, Android signed APK, iOS unsigned IPA, headless Rust server</td><td>Native Rust GPU-accelerated UI + always-on standalone Rust server (<code>codenomad-rs</code>) with zero OpenCode plugin (requires OpenCode <code>v2.6.7+</code>), automatic reconnection, no Electron or Node.js</td><td>Multi-backend tabs (local + multiple remote servers in one window, projects and Settings scoped per tab server), per-tab web previews, Git worktrees, session family moves, subfolder listing, preserved reading place, timeline search</td><td>Built-in E2E-encrypted HTTPS Remote Control (OpenTunnel, no open ports/VPN) + direct LAN/Tailscale HTTPS (certificate renewal keeps devices paired when host updates before expiry) + 10-language Telegram/Discord/Slack bridges (<code>Settings -&gt; Chat</code>) + mobile/desktop voice (including OpenAI <code>gpt-live-transcribe</code>) + Web Push in installed web app/supported browsers (no native push in Android/iOS apps)</td><td>MIT</td><td>Multi-project / worktree power users, Missions node view, inspectable memory, remote mobile/web/chat access</td></tr>
+        <tr><td><strong>OpenChamber</strong> (<code>openchamber/openchamber</code> <code>v2.12.1</code>)</td><td>macOS, Windows, Linux, Web/PWA, VS Code extension, iOS, Android</td><td>Electron desktop + Bun/Node web server + VS Code extension (<code>.vsix</code>) + mobile apps; bundles OpenCode CLI</td><td>Multi-project tracking, Git worktrees for Multi-run comparisons</td><td>Web/PWA + iOS/Android + QR-paired E2E Private Relay, LAN/VPN, SSH, Cloudflare/Ngrok</td><td>MIT</td><td>Developers wanting desktop + VS Code + web/mobile with Multi-run and Leads</td></tr>
+        <tr><td><strong>OpenWork</strong> (<code>different-ai/openwork</code> <code>v0.18.83</code>)</td><td>macOS, Windows, Linux, CLI, self-hosted team control plane</td><td>Electron desktop app built on OpenCode + MCP server + Node.js backend</td><td>Workspace management with shared skills and MCP connections across teams</td><td>Self-hosted Den control plane and remote MCP server (<code>openworklabs.com</code> or self-hosted)</td><td>MIT (core/desktop); EE license under <code>/ee</code></td><td>Teams sharing skills, plugins, and MCP policies across agents</td></tr>
+        <tr><td><strong>Kettu</strong> (<code>KettuAI/Kettu</code> <code>v0.1.105</code>)</td><td>macOS, Windows, Linux, Web, iOS (TestFlight), Android APK, HarmonyOS (community), Docker</td><td>Electron desktop (<code>electron-vite</code>) + web app + native SwiftUI iOS / Kotlin Android + Linux/macOS daemon</td><td>Multi-agent workbench across 50 coding agents (OpenCode, Claude Code, Codex, Pi, etc.) and SSH hosts</td><td>E2E-encrypted web/mobile access + self-hosted daemon/Docker + SSH host management</td><td>AGPL-3.0</td><td>Developers switching constantly among many agent CLIs in one workbench</td></tr>
+        <tr><td><strong>OpenCode Manager</strong> (<code>chriswritescode-dev/opencode-manager</code> <code>v1.2.0</code>)</td><td>Any desktop or mobile browser (hosted via Docker Compose)</td><td>Self-hosted web app: Bun + Hono backend, React + Vite frontend, <code>ocm</code> CLI</td><td>Multi-session web command center with Git, terminal, live Preview, and schedules</td><td>Browser-based desktop and mobile access against your self-hosted Docker instance</td><td>MIT</td><td>Self-hosters who prefer a Docker web UI over installing a desktop app</td></tr>
+        <tr><td><strong>OpenCode Mobile (community)</strong> (<code>dzianisv/opencode-mobile</code> <code>v0.4.36</code>)</td><td>Android 7.0+ (Google Play, self-hosted F-Droid repo, direct signed APK)</td><td>React Native / Expo client talking directly to your self-hosted OpenCode HTTP API</td><td>Browse sessions and stream replies across configured OpenCode servers</td><td>Connects over LAN, Tailscale, Cloudflare Tunnel, or ngrok</td><td>MIT</td><td>Android-only users who want F-Droid / Google Play access to an existing OpenCode server</td></tr>
+        </tbody></table></div>
+
+        <hr>
+
+        <h2 id="client-profiles">Client Profiles</h2>
+
+        <h3 id="1-opencode-tui-official-v2-6-7-opencode-native-0-1-0-preview-10">1. OpenCode TUI (Official, <code>v2.6.7</code> + <code>opencode-native 0.1.0-preview.10</code>)</h3>
+
+        <p>OpenCode TUI is the baseline reference client shipped in <code>anomalyco/opencode</code>. It launches directly in your terminal, connects straight to OpenCode&#x27;s background service, and installs cleanly via <code>curl</code>, npm/bun (<code>@opencode/cli</code>), Homebrew, Arch <code>pacman</code>/AUR, <code>mise</code>, or Nix. Alongside the stable <code>v2.6.7</code> TUI, Anomaly publishes <code>opencode-native</code> (<code>0.1.0-preview.10</code> on 2026-12-26), a dated preview of a Rust terminal client covering 8 Linux (glibc and musl), macOS, and Windows targets while bundling <code>opencode 2.6.7</code>.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Zero GUI overhead, works naturally over SSH and inside tmux, first-day access to every OpenCode flag and command, MIT licensed.</li>
+          <li><strong>Limits:</strong> No graphical multi-project workspace, no embedded browser preview, and no built-in mobile remote pairing UI.</li>
+        </ul>
+
+        <h3 id="2-opencode-desktop-official-v2-6-7">2. OpenCode Desktop (Official, <code>v2.6.7</code>)</h3>
+
+        <p>OpenCode Desktop is Anomaly&#x27;s official native Rust desktop application (no Electron, no Chromium at startup). It talks directly to the shared OpenCode service and includes Ghostty-VT terminal tabs, split diffs, an on-demand CEF browser pane, on-demand Office document previews, local Hex voice dictation, built-in automations, and 64 interface locales with RTL support. Official native iOS (SwiftUI) and Android (Kotlin/Jetpack Compose) companion apps live in the separate MIT-licensed <code>anomalyco/opencode-mobile</code> repository.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Native Rust desktop performance without Electron, broad platform packaging (including <code>.deb</code>, <code>.rpm</code>, Windows ARM64, and Homebrew cask), 64 locales, and direct single-hop architecture.</li>
+          <li><strong>Limits:</strong> No multi-backend remote-server tab mixing in one window, no recursive playbook-driven Missions tree, no built-in inspectable Git-versioned agent memory UI, and no native Telegram/Discord/Slack bridges.</li>
+        </ul>
+
+        <h3 id="3-codenomad-v2-1-2-stable">3. CodeNomad (<code>v2.1.2</code> stable)</h3>
+
+        <p>I built CodeNomad (<code>NeuralNomadsAI/CodeNomad</code>) as a native Rust desktop, WebAssembly web, and mobile workspace for <strong>OpenCode <code>v2.6.7</code> or later</strong>, with <strong>zero plugin installed inside OpenCode</strong>. Agent tools, Missions, quota recovery, and history reads run directly inside its always-on standalone Rust server (<code>codenomad-rs</code>, no Node.js required, with automatic one-time cleanup of older plugin files and automatic window reconnection): agents keep working when all desktop windows close while the host stays on. The same workspace spans Windows (unsigned per-user <code>x64</code> installer on GitHub Releases and <strong>WinGet <code>2.1.2</code></strong>), macOS, Linux (<code>x64</code>/<code>arm64</code> AppImage; Arch AUR <code>codenomad-bin</code> is at <code>2.1.1-1</code>), browsers, Android (signed APK with in-app updates), and iOS (unsigned <code>.ipa</code> for sideloading). Key capabilities in <code>v2.1.2</code> include multi-backend tabs where new projects, clones, temporary tabs, and Settings apply to the active tab&#x27;s own server (with external file links opening in the Files reader; folder links not yet supported), independent per-tab web previews (with remote host preview access and agent active-tab tracking), Git worktrees and session-family moves, <code>.codenomad/design/</code> excluded from Git by default, preserved reading place and editor state across switches and server restarts, end-to-end encrypted HTTPS <strong>Remote Control</strong> via OpenTunnel (no open ports or VPN) plus direct HTTPS certificate renewal without re-pairing when the host updates before expiry (tested on Windows with the desktop connection code, Edge, Chrome, and Firefox, not on a phone or in Safari), server-run <strong>Missions (v3)</strong> with a live <strong>node view</strong> graph and 5 playbooks, opt-in Git-versioned persistent memory, <strong>Direct</strong> upgraded into a full chat (Markdown, file/image attachments, voice calls), native <strong>Telegram, Discord, and Slack</strong> bridges in <strong>Settings -&gt; Chat</strong> with bridge texts localized across all 10 interface languages, mobile and desktop voice (Android, iOS, native macOS audio, live dictation including OpenAI <code>gpt-live-transcribe</code>, system dictation, local Hex, and hands-free mode), Web Push alerts in installed web apps and supported browsers (the native Android and iOS apps do not receive push alerts), sandboxed JS/TS panel extensions, and the product showcase and 10-language public documentation on <code>codenomad.neuralnomadsai.org</code> with <code>Copy page</code>, <code>.md</code> copies, and <code>llms.txt</code>. For the zero-plugin 2.1 architecture walkthrough and Windows 11 measurements on published binaries, see my <a href="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/">CodeNomad 2.1 architecture and benchmark post</a>.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Unified native Rust desktop + WebAssembly + mobile experience, zero-plugin always-on Rust server, zero-port encrypted Remote Control, deep multi-project, per-tab preview, and worktree tooling, Missions node view, Direct chat with 10-language Telegram/Discord/Slack bridges and voice, inspectable agent memory, MIT licensed.</li>
+          <li><strong>Limits:</strong> Adds the <code>codenomad-rs</code> server layer between the UI and OpenCode and requires OpenCode <code>v2.6.7</code> or later; Windows <code>setup.exe</code> and iOS <code>.ipa</code> are unsigned (iOS requires sideloading or using the Safari HTTPS Home Screen web app); native Android and iOS apps do not receive push notifications (use the installed web app or a supported browser for Web Push); no <code>.deb</code>/<code>.rpm</code>, Homebrew cask, or Windows ARM64 desktop packages yet in <code>v2.1.2</code>.</li>
+        </ul>
+
+        <h3 id="4-openchamber-v2-12-1">4. OpenChamber (<code>v2.12.1</code>)</h3>
+
+        <p>OpenChamber (<code>openchamber/openchamber</code>) is an MIT-licensed, OpenCode-first workspace spanning Electron desktop (macOS, Windows, Linux with Homebrew and WinGet packages), Web/PWA, iOS/Android, and a Visual Studio Marketplace VS Code extension (<code>.vsix</code>). It bundles the matching OpenCode CLI and also connects to Claude Code. Notable features include Leads (an agent directing other agents), Session Goals, Multi-run with Fusion across up to five models, guided Changes Walkthroughs, GitHub issue/PR integration, scheduled tasks, and QR-paired E2E-encrypted Private Relay.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Strong cross-surface reach including a dedicated VS Code extension, rich multi-model comparison and Fusion workflows, MIT licensed, active releases.</li>
+          <li><strong>Limits:</strong> Desktop app runs on Electron rather than a native Rust renderer, and it bundles its own Bun/Node web and orchestration layer.</li>
+        </ul>
+
+        <h3 id="5-openwork-v0-18-83">5. OpenWork (<code>v0.18.83</code>)</h3>
+
+        <p>OpenWork (<code>different-ai/openwork</code>) is built on OpenCode and positions itself as an open-source alternative to Anthropic&#x27;s Claude Cowork for individuals and teams. It ships an Electron desktop app for macOS, Windows, and Linux alongside a CLI and an optional self-hosted team control plane (OpenWork Den) for sharing skills, plugins, MCP connections, and model policies across an organization. Teams can also expose their assigned OpenWork capabilities as an MCP server inside Codex, Claude Code, Cursor, or OpenCode.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Purpose-built for sharing skills, MCP servers, and governance across a team; core desktop app is MIT-licensed and requires no OpenWork account for local use.</li>
+          <li><strong>Limits:</strong> Electron desktop architecture; oriented toward shared team cowork workflows rather than solo multi-worktree Git orchestration or mobile remote control; enterprise components under <code>/ee</code> use the OpenWork Enterprise Edition license.</li>
+        </ul>
+
+        <h3 id="6-kettu-v0-1-105">6. Kettu (<code>v0.1.105</code>)</h3>
+
+        <p>Kettu (<code>KettuAI/Kettu</code>) is a multi-agent desktop, web, and mobile workbench licensed under AGPL-3.0. Rather than focusing exclusively on OpenCode, it runs OpenCode alongside Claude Code, Codex, Pi, and dozens of other coding agents side by side in one interface. It distributes an Electron desktop app (<code>electron-vite</code>) for macOS (including Homebrew cask), Windows, and Linux, a web client (<code>app.kettu.sh</code>), native SwiftUI iOS (TestFlight) and Kotlin Android apps, plus a daemon and Docker image for SSH and headless hosts.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Broadest multi-agent coverage in this list if you use several agent harnesses daily, native mobile apps, built-in SSH host management and E2E-encrypted remote access.</li>
+          <li><strong>Limits:</strong> Electron desktop shell; AGPL-3.0 copyleft license (stricter than MIT/Apache-2.0 for some organizations); generalist multi-agent abstraction rather than OpenCode-specific features like OpenCode plugin UI panels.</li>
+        </ul>
+
+        <h3 id="7-opencode-manager-v1-2-0">7. OpenCode Manager (<code>v1.2.0</code>)</h3>
+
+        <p>OpenCode Manager (<code>chriswritescode-dev/opencode-manager</code>) is an MIT-licensed, self-hosted web command center built specifically for OpenCode using Docker Compose, a Bun + Hono backend, a React + Vite frontend, and the <code>ocm</code> CLI. Once deployed on a workstation or server, you access sessions, Git tools, an embedded terminal, a live Preview panel, and scheduled tasks from any desktop or mobile browser.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Clean Docker Compose deployment, works from any browser with zero native app installation, MIT licensed, focused squarely on OpenCode.</li>
+          <li><strong>Limits:</strong> Requires Docker with Compose v2; browser-only interface without a native desktop app or native mobile binary; remote access security and exposure depend on how you host and tunnel your Docker server.</li>
+        </ul>
+
+        <h3 id="8-opencode-mobile-by-dzianisv-v0-4-36">8. OpenCode Mobile by dzianisv (<code>v0.4.36</code>)</h3>
+
+        <p>OpenCode Mobile (<code>dzianisv/opencode-mobile</code>) is an independent, community-built MIT-licensed Android client written with React Native and Expo. It talks directly to a self-hosted OpenCode server over your local network, Tailscale, Cloudflare Tunnel, or ngrok, and stands out for offering three Android distribution paths: Google Play, a self-hosted F-Droid repository, and direct signed APKs, plus an offline demo mode and Android 7.0+ (API 24) support.</p>
+
+        <ul>
+          <li><strong>Strengths:</strong> Available on Google Play and F-Droid, supports older Android devices back to API 24, zero telemetry, simple direct connection to an existing OpenCode server, MIT licensed.</li>
+          <li><strong>Limits:</strong> Android only (no iOS, desktop, or web client); requires you to set up your own network path (LAN, Tailscale, Cloudflare Tunnel, or ngrok) to reach your OpenCode server.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+        <h3 id="do-third-party-opencode-clients-lock-me-into-a-separate-session-format">Do third-party OpenCode clients lock me into a separate session format?</h3>
+
+        <p>Clients that connect directly to OpenCode&#x27;s service (such as OpenCode TUI, OpenCode Desktop, CodeNomad, and <code>dzianisv/opencode-mobile</code>) read and write OpenCode&#x27;s native sessions, so you can switch clients freely. Multi-agent workbenches and wrappers (such as Kettu, OpenWork, or OpenChamber&#x27;s higher-level orchestration features) may add their own metadata or workflows on top of OpenCode sessions.</p>
+
+        <h3 id="which-opencode-desktop-clients-avoid-electron-in-late-2026">Which OpenCode desktop clients avoid Electron in late 2026?</h3>
+
+        <p>As of 2026-12-27, both <strong>OpenCode Desktop (<code>v2.6.7</code>)</strong> and <strong>CodeNomad (<code>v2.1.2</code>)</strong> are native Rust desktop applications without Electron. <strong>OpenCode TUI</strong> (and the upstream Rust <code>opencode-native</code> preview) runs in your terminal, and <strong>OpenCode Manager</strong> runs in your browser. OpenChamber, OpenWork, and Kettu currently use Electron for their desktop shells.</p>
+
+        <h3 id="what-is-the-easiest-way-to-use-opencode-from-a-phone-without-configuring-tailscale-or-opening-firewall-ports">What is the easiest way to use OpenCode from a phone without configuring Tailscale or opening firewall ports?</h3>
+
+        <p>Both <strong>CodeNomad</strong> (via <strong>Remote Control</strong> over OpenTunnel with one-use QR pairing) and <strong>OpenChamber</strong> (via <strong>Private Relay</strong> QR pairing) provide built-in end-to-end encrypted relays that require no inbound ports and no VPN. <strong>Kettu</strong> also offers E2E-encrypted web and mobile access. If you already run Tailscale on your Android phone, <strong>OpenCode Mobile (<code>dzianisv/opencode-mobile</code>)</strong> connects straight to your self-hosted OpenCode server.</p>
+
+        <h3 id="which-opencode-client-works-inside-vs-code">Which OpenCode client works inside VS Code?</h3>
+
+        <p>Among the clients compared here, <strong>OpenChamber</strong> ships an official VS Code extension (<code>openchamber-*.vsix</code> on the Visual Studio Marketplace) alongside its desktop, web, and mobile apps. CodeNomad instead lets you embed an OpenVSCode Server instance as a SideCar tab inside CodeNomad.</p>
+
+        <h3 id="can-i-run-multiple-opencode-clients-against-the-same-local-opencode-daemon">Can I run multiple OpenCode clients against the same local OpenCode daemon?</h3>
+
+        <p>Yes. OpenCode V2 runs as a shared background service. You can keep OpenCode TUI open in a terminal, inspect the same repository in OpenCode Desktop or CodeNomad (<code>v2.1.2</code> requires OpenCode <code>v2.6.7+</code> and installs zero plugin inside OpenCode), and pair a phone through CodeNomad&#x27;s <code>codenomad-rs</code> server against that same underlying OpenCode service.</p>
+
+        <hr>
+
+        <h2 id="verification-method-and-freshness">Verification Method and Freshness</h2>
+
+        <p><strong>Verified on 2026-12-27 (CodeNomad, OpenChamber, and upstream <code>opencode-native</code> preview) and 2026-12-24 (other ecosystem releases) against public releases, package feeds, and repositories:</strong></p>
+
+        <ul>
+          <li><code>NeuralNomadsAI/CodeNomad</code>: release <code>v2.1.2</code> (2026-12-26), WinGet <code>NeuralNomadsAI.CodeNomad</code> <code>2.1.2</code> (merged), Arch AUR <code>codenomad-bin</code> <code>2.1.1-1</code> (checked 2026-12-27), <code>https://codenomad.neuralnomadsai.org/llms.txt</code>, <code>https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/</code>, and <code>docs/help/en/</code> on <code>main</code>.</li>
+          <li><code>anomalyco/opencode</code>: release <code>v2.6.7</code> (2026-12-22), preview <code>opencode-native 0.1.0-preview.10</code> (2026-12-26), <code>packages/desktop/README.md</code>, and <code>anomalyco/opencode-mobile</code> (<code>ios/v0.575.12</code>, <code>android/v0.9.15</code>).</li>
+          <li><code>openchamber/openchamber</code>: release <code>v2.12.1</code> (2026-12-26), <code>README.md</code>, and <code>package.json</code>.</li>
+          <li><code>different-ai/openwork</code>: release <code>v0.18.83</code> (2026-12-23), <code>README.md</code>, <code>LICENSE</code>, and <code>package.json</code>.</li>
+          <li><code>KettuAI/Kettu</code>: release <code>v0.1.105</code> (2026-12-24), <code>README.md</code>, and <code>package.json</code>.</li>
+          <li><code>chriswritescode-dev/opencode-manager</code>: release <code>v1.2.0</code> (2026-12-22) and <code>README.md</code>.</li>
+          <li><code>dzianisv/opencode-mobile</code>: release <code>v0.4.36</code> (2026-12-23) and <code>README.md</code>.</li>
+        </ul>
+
+        <p>Release tags, packaging formats, and capabilities change quickly across this ecosystem; I avoid freezing ephemeral GitHub star counts in this guide and re-verify release artifacts before major updates.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All comparisons</a>
+        <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad v2.1.2 release &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

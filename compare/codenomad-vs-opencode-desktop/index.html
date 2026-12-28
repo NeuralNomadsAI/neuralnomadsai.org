@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeNomad vs OpenCode Desktop (2026): Which OpenCode Client Should You Use? | NeuralNomadsAI</title>
+  <meta name="description" content="A factual, verified comparison of CodeNomad v2.1.2 and OpenCode Desktop v2.6.7 / OpenCode TUI covering pluginless architecture, always-on server, multi-project worktrees, per-tab web previews, HTTPS Remote Control, Missions, voice, chat bridges, and installation.">
+  <link rel="canonical" href="https://neuralnomadsai.org/compare/codenomad-vs-opencode-desktop/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CodeNomad vs OpenCode Desktop (2026): Which OpenCode Client Should You Use?">
+  <meta property="og:description" content="A factual, verified comparison of CodeNomad v2.1.2 and OpenCode Desktop v2.6.7 / OpenCode TUI covering pluginless architecture, always-on server, multi-project worktrees, per-tab web previews, HTTPS Remote Control, Missions, voice, chat bridges, and installation.">
+  <meta property="og:url" content="https://neuralnomadsai.org/compare/codenomad-vs-opencode-desktop/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CodeNomad vs OpenCode Desktop (2026): Which OpenCode Client Should You Use?">
+  <meta name="twitter:description" content="A factual, verified comparison of CodeNomad v2.1.2 and OpenCode Desktop v2.6.7 / OpenCode TUI covering pluginless architecture, always-on server, multi-project worktrees, per-tab web previews, HTTPS Remote Control, Missions, voice, chat bridges, and installation.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "CodeNomad vs OpenCode Desktop (2026): Which OpenCode Client Should You Use?",
+    "description": "A factual, verified comparison of CodeNomad v2.1.2 and OpenCode Desktop v2.6.7 / OpenCode TUI covering pluginless architecture, always-on server, multi-project worktrees, per-tab web previews, HTTPS Remote Control, Missions, voice, chat bridges, and installation.",
+    "author": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "mainEntityOfPage": "https://neuralnomadsai.org/compare/codenomad-vs-opencode-desktop/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Comparison · Verified 2026-12-27</p>
+        <h1>CodeNomad vs <i>OpenCode Desktop.</i></h1>
+        <p class="blog-lead">Side-by-side factual comparison of CodeNomad v2.1.2, OpenCode Desktop v2.6.7, and OpenCode TUI.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-28">Updated 2026-12-28</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7</span>
+          <span>Source: <a href="https://github.com/NeuralNomadsAI/CodeNomad">NeuralNomadsAI/CodeNomad</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <p><strong>Short answer:</strong> Both <strong>CodeNomad <code>v2.1.2</code></strong> and <strong>OpenCode Desktop <code>v2.6.7</code></strong> are open-source (MIT), native Rust desktop apps without Electron that run on top of the exact same OpenCode <code>v2.6.7</code> backend and share the same session history. Pick <strong>OpenCode Desktop</strong> (or <strong>OpenCode TUI</strong>) if you want the official first-party client talking directly to OpenCode with zero extra server layer, 64 interface locales, and built-in Ghostty-VT terminal tabs. Pick <strong>CodeNomad</strong> if you want an always-on Rust server that keeps agents running when windows close (with zero plugin installed inside OpenCode), multi-backend local and remote project tabs (each scoped to its own server), per-tab web previews accessible remotely, end-to-end encrypted HTTPS Remote Control from a browser or phone with no open ports or VPN, Missions with a live node graph, Direct chat with 10-language Telegram/Discord/Slack bridges and voice calls (including OpenAI <code>gpt-live-transcribe</code> live dictation), or inspectable persistent agent memory and right-panel extensions.</p>
+
+        <p>I built CodeNomad because my own daily workflow spans multiple repositories, Git worktrees, long-running agent runs, and checking in from a phone away from my desk. When I compare CodeNomad against OpenCode Desktop and OpenCode TUI, I treat them as complementary clients on a shared engine rather than mutually exclusive ecosystems: you can keep both installed on the same machine and switch between them at any time.</p>
+
+        <hr>
+
+        <h2 id="side-by-side-comparison-verified-2026-12-27">Side-by-Side Comparison (Verified 2026-12-27)</h2>
+
+        <div class="table-scroll"><table><thead><tr>
+        <th>Dimension</th><th>CodeNomad (<code>v2.1.2</code> stable)</th><th>OpenCode Desktop (<code>v2.6.7</code>) / OpenCode TUI</th>
+        </tr></thead><tbody>
+        <tr><td><strong>Architecture &amp; OpenCode integration</strong></td><td>Native Rust GPU-accelerated desktop UI + always-on standalone Rust server (<code>codenomad-rs</code>) + compiled WebAssembly browser client + Android/iOS remote apps. <strong>Zero plugin installed inside OpenCode</strong> (introduced in <code>v2.1.0</code>): agent tools, Missions, quota recovery, and history reads run directly in <code>codenomad-rs</code> (with automatic one-time cleanup of older plugin files). Requires <strong>OpenCode <code>v2.6.7</code> or later</strong>. Windows reconnect automatically after a server restart (preserving commit messages, open files, pickers, drafts, and dialogs), and agents keep working with all windows closed while the host stays on. No Electron, no Node.js at runtime.</td><td>Native Rust GPU-accelerated desktop UI (no Electron, no Chromium at startup; on-demand CEF browser pane) connecting directly to the OpenCode service. Official CLI TUI also available, plus dated Rust TUI preview <code>opencode-native 0.1.0-preview.10</code>.</td></tr>
+        <tr><td><strong>Multi-project &amp; Git worktrees</strong></td><td>Multi-backend tabs in one window (mix local repos with projects on multiple paired remote <code>codenomad-rs</code> servers; new projects, clones, temporary tabs, and Settings apply to the active tab&#x27;s own server, and folders reopen automatically after restarts), per-window profiles and draft restore, create/select Git worktrees, move session families across worktrees, subfolder conversation listing, JSON conversation import/export, preserved reading place across switches and restarts, external file links in the Files reader (folder links not yet supported), <code>.codenomad/design/</code> excluded from Git by default, full-history search with timeline previews, inline and split diffs.</td><td>Supports multiple projects, tabs, windows, SSH/WSL connections, split diffs, and built-in Ghostty-VT terminal tabs against the OpenCode backend.</td></tr>
+        <tr><td><strong>Mobile, Web, Voice &amp; Push alerts</strong></td><td>Bundled WebAssembly web app, signed Android <code>arm64</code> APK (QR scanner + in-app updates), and unsigned iOS <code>arm64</code> IPA (sideloading). Built-in <strong>Remote Control</strong> pairs browsers, desktops, or phones over an end-to-end encrypted OpenTunnel relay (TLS terminates on your host) with zero inbound ports and no VPN, plus direct LAN/Tailscale HTTPS pairing (<code>codenomad-rs pair</code>) with certificate renewal that keeps devices paired when the host is updated to <code>2.1.2</code> before expiry (tested on Windows with desktop connection code, Edge, Chrome, and Firefox, not on a phone or in Safari). Mobile and desktop voice (Android, iOS, native macOS audio): voice calls, spoken replies, live-streaming dictation (including OpenAI <code>gpt-live-transcribe</code>, added in <code>v2.1.1</code>), system dictation (Windows dictation, Android 12+ on-device System dictation, offline local Hex on desktop), and hands-free mode configured once under <strong>Settings -&gt; Providers -&gt; Voice</strong>. Web Push alerts work in the installed web app or a supported browser over HTTPS (without exposing message text); the native Android and iOS apps do not receive push alerts.</td><td>Includes a WebGPU browser target (<code>apps/web</code>) and desktop pairing plugin, plus local Hex voice dictation on desktop; official native SwiftUI (iOS) and Kotlin (Android) apps are developed in the separate <code>anomalyco/opencode-mobile</code> repository with a Cloudflare Worker notification relay.</td></tr>
+        <tr><td><strong>Missions &amp; automations</strong></td><td>Server-run recursive <strong>Missions (v3)</strong> with a live <strong>node view</strong> (graph of tasks and dependencies that updates as work progresses), 5 playbooks (Flexible, Debugging, Exploration, Product delivery, Compare two models with a blind judge), project-wide Mission control from any conversation, failed-turn retry, multiple Missions per conversation, reusable saved configurations, and cron, calendar, or event-driven schedules (including GitHub security alerts).</td><td>Includes built-in automations and <code>/goal</code> autonomous continuation workflows inside OpenCode.</td></tr>
+        <tr><td><strong>Inspectable persistent memory</strong></td><td>Opt-in local Git-versioned memory in <strong>Settings -&gt; General -&gt; Memory</strong> (off by default): up to 60 cross-project <strong>About you</strong> entries and 200 <strong>Project</strong> entries shared across worktrees, editable Title/Type/Text, safety flagging (<strong>Needs review</strong>), and guided <strong>Tidy up</strong> verification.</td><td>No built-in inspectable Git-versioned memory UI in Desktop; relies on project instructions, files, or external plugins/MCP tools.</td></tr>
+        <tr><td><strong>Direct chat &amp; messaging bridges</strong></td><td><strong>Direct</strong> is a full chat surface across desktop, web, and mobile supporting Markdown, file and image attachments (up to 10 files / 20 MiB), talk-to-agent dictation/playback, and live voice calls (Gemini Live or OpenAI Realtime). Native <strong>Telegram, Discord, and Slack</strong> bridges are configured directly in <strong>Settings -&gt; Chat</strong> (OS keychain/DPAPI/<code>0600</code> token storage, code/QR pairing, auto-mirroring, dedicated Telegram topics and Slack threads, bridge texts localized across all 10 interface languages, and answering agent questions from those apps).</td><td>No native Telegram, Discord, or Slack bridges bundled in OpenCode Desktop; requires third-party bots or plugins.</td></tr>
+        <tr><td><strong>Extensions &amp; workspace tools</strong></td><td>Sandboxed JS/TS right-panel extensions (<code>CodeNomad-Panels</code> catalogue or local ZIP, explicit permission review + SHA-256 digest, detachable floating desktop windows), SideCars for trusted web tools, and independent per-tab native WebView previews (WebView2, WKWebView, WebKitGTK 4.1, Android WebView) with remote host preview access and agent active-tab tracking.</td><td>On-demand CEF browser pane, on-demand Office document previews, native GPU vector diagrams and generative UI blocks, local Hex voice dictation, and hot-reloadable desktop JS plugins.</td></tr>
+        <tr><td><strong>Interface languages &amp; public docs</strong></td><td>10 interface languages (English, Spanish, French, Russian, Japanese, Simplified Chinese, Hebrew with RTL layout, German, Nepali, Turkish). Public product site and 10-language documentation at <code>https://codenomad.neuralnomadsai.org/</code> with a <code>Copy page</code> button, <code>.md</code> Markdown copies for every page, and a live <code>llms.txt</code> index.</td><td>64 interface locales with RTL support in OpenCode Desktop.</td></tr>
+        <tr><td><strong>Installation</strong></td><td>Windows (<code>x64</code> unsigned per-user installer <code>setup.exe</code>, <strong>WinGet <code>NeuralNomadsAI.CodeNomad</code> <code>2.1.2</code></strong>), macOS (<code>arm64</code>/<code>x64</code> <code>.app.tar.gz</code>), Linux (<code>x64</code>/<code>arm64</code> <code>.AppImage</code>; Arch AUR <code>codenomad-bin</code> is at <code>2.1.1-1</code> as of 2026-12-27), Android (<code>arm64</code> signed APK), iOS (<code>arm64</code> unsigned IPA), standalone <code>codenomad-rs</code> server archives and 1-line install scripts.</td><td>Windows (<code>x64</code>/<code>arm64</code> <code>.exe</code>), macOS (<code>arm64</code>/<code>x64</code> <code>.dmg</code>/<code>.zip</code>, Homebrew cask <code>opencode-desktop</code>), Linux (<code>x64</code>/<code>arm64</code> <code>.deb</code>, <code>.rpm</code>, <code>.AppImage</code>). CLI via <code>curl</code>, npm/bun (<code>@opencode/cli</code>), Homebrew, Arch <code>pacman</code>/AUR, <code>mise</code>, Nix.</td></tr>
+        <tr><td><strong>License</strong></td><td>MIT (open source)</td><td>MIT (open source)</td></tr>
+        </tbody></table></div>
+
+        <hr>
+
+        <h2 id="what-codenomad-and-opencode-desktop-share">What CodeNomad and OpenCode Desktop Share</h2>
+
+        <p>Before deciding where the two clients diverge, it helps to be clear about what is identical between them:</p>
+
+        <ol>
+          <li>1. <strong>The same OpenCode <code>v2.6.7</code> engine.</strong> CodeNomad <code>v2.1.2</code> connects to OpenCode&#x27;s shared background service (<strong>OpenCode <code>v2.6.7</code> or later</strong> required) with zero plugin installed inside OpenCode. It does not fork OpenCode or lock your conversations inside a proprietary database.</li>
+          <li>2. <strong>Compatible sessions and history.</strong> A conversation started in OpenCode TUI or OpenCode Desktop stays readable in CodeNomad, and vice versa. Closing all CodeNomad windows leaves both the shared OpenCode service and the CodeNomad server running until you choose <strong>Quit Completely</strong> (or stop it from <strong>Settings -&gt; Info</strong>).</li>
+          <li>3. <strong>Native Rust desktop UI without Electron.</strong> Both CodeNomad <code>v2.1.2</code> and OpenCode Desktop <code>v2.6.7</code> are compiled native Rust desktop applications with GPU-accelerated rendering and no Electron shell. If you are moving away from Electron-based agent clients, neither option forces Chromium at startup.</li>
+          <li>4. <strong>MIT open-source licensing.</strong> Both repositories are publicly auditable on GitHub under the MIT license, with no mandatory cloud account required to run against your own providers and local repositories.</li>
+        </ol>
+
+        <hr>
+
+        <h2 id="when-opencode-desktop-or-opencode-tui-is-the-better-choice">When OpenCode Desktop or OpenCode TUI Is the Better Choice</h2>
+
+        <p>I recommend starting with the official OpenCode clients when your workflow looks like this:</p>
+
+        <ul>
+          <li><strong>You want zero extra server layer.</strong> OpenCode Desktop and OpenCode TUI speak straight to OpenCode&#x27;s background service. If you never need a web client, mobile pairing relay, or multi-server tabs, skipping an extra local server keeps your stack minimal.</li>
+          <li><strong>You live in a terminal or over SSH.</strong> OpenCode TUI runs cleanly inside tmux, SSH sessions, and headless remote machines with no graphical environment required. If you want to test Anomaly&#x27;s upcoming native Rust terminal client, <code>opencode-native 0.1.0-preview.10</code> (published 2026-12-26 as an upstream preview bundling <code>opencode 2.6.7</code>) already targets Linux glibc/musl, macOS, and Windows across x64 and arm64.</li>
+          <li><strong>You need native <code>.deb</code> / <code>.rpm</code> Linux packages, Windows ARM64 desktop builds, or 64 UI locales.</strong> OpenCode Desktop <code>v2.6.7</code> ships official <code>.deb</code> and <code>.rpm</code> packages alongside AppImage, offers Windows ARM64 desktop binaries, distributes via Homebrew cask on macOS, and ships 64 localized UI languages.</li>
+          <li><strong>You rely on first-party OpenCode Desktop features.</strong> Built-in Ghostty-VT terminal tabs, on-demand Office document previews, and local Hex voice dictation are integrated directly into OpenCode Desktop.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="when-codenomad-is-the-better-choice">When CodeNomad Is the Better Choice</h2>
+
+        <p>I built CodeNomad for the workflows where a single-host desktop or terminal client starts to feel tight:</p>
+
+        <ul>
+          <li><strong>You want agents to keep running when windows close, with zero OpenCode plugin.</strong> In <code>v2.1.2</code> (introduced in <code>v2.1.0</code>), <code>codenomad-rs</code> runs agent tools, Missions, quota recovery, and history reads directly inside the CodeNomad server with nothing installed inside OpenCode (and cleans up older plugin files once automatically). Close all desktop windows and your agents keep working while the host stays on; reopen a window and it reconnects automatically, keeping commit messages, open files, pickers, drafts, and dialogs in place across server restarts.</li>
+          <li><strong>You juggle multiple projects, remote hosts, per-tab web previews, and Git worktrees in one window.</strong> CodeNomad lets you open local repositories right next to repositories hosted on paired remote <code>codenomad-rs</code> servers in the same tab bar. In <code>v2.1.2</code>, new projects, clones, temporary tabs, and Settings apply directly to the active tab&#x27;s server (and its folder reopens automatically after restarts), links to files outside the project open in the Files reader (links to folders are not supported yet), and each tab keeps its own independent web preview (page, address, and size) that agents follow automatically and remote devices can open from the host. You can also create and switch Git worktrees, move an entire session family to another checkout, keep <code>.codenomad/design/</code> images out of Git by default, list subfolder conversations, import or export conversations as JSON, return to your exact reading place across switches and restarts, and search full stored history across long transcripts using the timeline and previews.</li>
+          <li><strong>You want remote access from a phone or browser without opening ports or configuring a VPN.</strong> With <strong>Remote Control</strong>, you turn on a single switch (or run <code>codenomad-rs serve --remote-control</code> on a headless box) and scan a one-use QR code. Traffic travels through an OpenTunnel relay with TLS terminating on your own host machine, no inbound firewall ports, no Tailscale/VPN setup, and up to 32 revocable paired devices. Direct LAN/Tailscale HTTPS pairing is also built in when you prefer direct routing: in <code>v2.1.2</code>, updating the host computer before its 30-day certificate expires keeps direct-HTTPS devices paired across renewal (I tested renewal on Windows with the desktop app&#x27;s connection code, Edge, Chrome, and Firefox, not on a phone or in Safari), and installed web apps or supported browsers can receive Web Push alerts (without exposing message text; native Android and iOS apps do not receive push alerts).</li>
+          <li><strong>You run structured, recurring, or multi-model agent workflows.</strong> CodeNomad&#x27;s server-run <strong>Missions (v3)</strong> organize long-running objectives into dependency-aware task trees with a live <strong>node view</strong> (graph), specialized playbooks (including <strong>Compare two models</strong> with a blind judge), project-wide Mission control from any conversation, failed-turn retry, multiple Missions per conversation, reusable saved configurations, and cron, one-time, or event-driven triggers such as GitHub security alerts.</li>
+          <li><strong>You want persistent agent memory you can inspect and edit.</strong> Instead of opaque hidden memory or manual Markdown juggling, CodeNomad stores opt-in agent memory locally in Git across <strong>About you</strong> (60 entries) and <strong>Project</strong> (200 entries, shared across worktrees), lets you edit or forget any entry in Settings, flags suspicious entries for review, and provides a guided <strong>Tidy up</strong> pass.</li>
+          <li><strong>You want Direct chat, Telegram/Discord/Slack bridges, voice, panel extensions, or SideCars.</strong> In <code>v2.1.2</code> (building on <code>v2.1.0</code> and <code>v2.1.1</code>), <strong>Direct</strong> works as a real chat with Markdown, image and file attachments (up to 10 files / 20 MiB), and voice calls, while <strong>Settings -&gt; Chat</strong> lets you connect <strong>Telegram, Discord, and Slack</strong> bots to answer agent questions from those apps with bridge texts localized across all 10 interface languages. Voice calls, spoken replies, live dictation (including OpenAI <code>gpt-live-transcribe</code>, added in <code>v2.1.1</code>), system dictation, and hands-free mode work across desktop and mobile (Android and iOS, plus native macOS audio). On desktop and web, you can also install sandboxed JS/TS right-panel extensions with explicit SHA-256 and permission review, detach panels into floating desktop windows, and embed trusted web tools as SideCars.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="deliberate-architectural-trade-offs-in-codenomad">Deliberate Architectural Trade-offs in CodeNomad</h2>
+
+        <p>Every design choice has a cost, and I prefer stating CodeNomad&#x27;s trade-off plainly:</p>
+
+        <ul>
+          <li><strong>One additional local/host Rust server (<code>codenomad-rs</code>).</strong> Unlike OpenCode Desktop, which talks straight to OpenCode&#x27;s service, CodeNomad places <code>codenomad-rs</code> between the UI and OpenCode (with zero plugin installed inside OpenCode). Desktop installs bundle <code>codenomad-rs</code> automatically and run it without Node.js or npm, so there is nothing extra to install, and the server stays on when you close windows until you choose <strong>Quit Completely</strong>, but every UI request crosses that local Rust server layer. For the full zero-plugin 2.1 architecture walkthrough and single-campaign Windows 11 measurements on published binaries (including where OpenCode <code>v2.6.7</code> comes out ahead), see my <a href="https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/">CodeNomad 2.1 zero-plugin architecture and benchmark post</a>.</li>
+          <li><strong>Why I accept that trade-off.</strong> That single Rust server is what keeps agents and Missions running with all windows closed and makes the same workspace reachable simultaneously from native desktop windows, a WebAssembly browser tab, the Android APK, the iOS app, and paired remote machines, while also hosting Remote Control pairing, Direct chat and Telegram/Discord/Slack bridges, voice provider settings, Git/worktree views, and panel extension management. If you only ever sit at one local machine and never touch browser, mobile, chat bridges, or multi-backend workflows, OpenCode Desktop&#x27;s direct architecture is simpler.</li>
+          <li><strong>Packaging and signing gaps today in <code>v2.1.2</code>.</strong> CodeNomad <code>v2.1.2</code> ships Windows x64 (unsigned per-user <code>setup.exe</code> installer; <strong>WinGet <code>NeuralNomadsAI.CodeNomad</code> <code>2.1.2</code></strong> is live), macOS <code>arm64</code>/<code>x64</code>, Linux <code>x64</code>/<code>arm64</code> AppImage (Arch AUR <code>codenomad-bin</code> is at <code>2.1.1-1</code> as of 2026-12-27), signed Android <code>arm64</code> APK, and an unsigned iOS <code>.ipa</code> (which requires sideloading until App Store distribution is in place). It does not currently ship native <code>.deb</code>/<code>.rpm</code> Linux packages, Homebrew casks, or Windows ARM64 desktop installers.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+
+        <h3 id="can-i-use-codenomad-and-opencode-desktop-on-the-same-machine-without-losing-sessions">Can I use CodeNomad and OpenCode Desktop on the same machine without losing sessions?</h3>
+
+        <p>Yes. Both clients connect to OpenCode&#x27;s shared background service (<code>v2.6.7</code> required for CodeNomad <code>v2.1.2</code>), which owns your sessions and conversation history, and CodeNomad <code>v2.1.2</code> installs zero plugin inside OpenCode. You can start a session in OpenCode TUI or OpenCode Desktop and open the same project and conversation in CodeNomad without migrating or duplicating data.</p>
+
+        <h3 id="is-codenomad-an-electron-app">Is CodeNomad an Electron app?</h3>
+
+        <p>No. Both CodeNomad <code>v2.1.2</code> and OpenCode Desktop <code>v2.6.7</code> are native Rust desktop applications with GPU-accelerated UI rendering and no Electron runtime. Neither client requires Node.js or npm to run.</p>
+
+        <h3 id="does-codenomad-require-opening-firewall-ports-or-setting-up-a-vpn-for-mobile-access">Does CodeNomad require opening firewall ports or setting up a VPN for mobile access?</h3>
+
+        <p>No. CodeNomad&#x27;s <strong>Remote Control</strong> uses an OpenTunnel relay where TLS terminates on your host machine. You pair a phone, tablet, browser, or second desktop using a 5-minute one-use link or QR code without exposing inbound ports or configuring a VPN, and you can also pair over direct LAN or Tailscale HTTPS if you prefer.</p>
+
+        <h3 id="which-version-of-opencode-does-codenomad-v2-1-2-require">Which version of OpenCode does CodeNomad v2.1.2 require?</h3>
+
+        <p>CodeNomad <code>v2.1.2</code> requires <strong>OpenCode V2 <code>v2.6.7</code> or later</strong> (projects do not open on older versions) and requires <strong>no plugin</strong> inside OpenCode. Newer or custom OpenCode versions undergo authenticated <code>/openapi.json</code> contract validation rather than being blocked by a hardcoded version allowlist.</p>
+
+        <h3 id="does-codenomad-collect-telemetry-or-require-an-account">Does CodeNomad collect telemetry or require an account?</h3>
+
+        <p>No. CodeNomad is MIT-licensed and runs against your own host, local repositories, and configured model providers with no CodeNomad account required. Agent memory, credentials, and project files remain on your host machine.</p>
+
+        <h3 id="how-does-codenomad-handle-linux-wayland-windows-signing-and-ios-installation">How does CodeNomad handle Linux Wayland, Windows signing, and iOS installation?</h3>
+
+        <p>On Linux, CodeNomad <code>v2.1.2</code> distributes <code>x64</code> and <code>arm64</code> AppImages (Arch AUR <code>codenomad-bin</code> is at <code>2.1.1-1</code> as of 2026-12-27) that require Vulkan/OpenGL drivers and WebKitGTK 4.1; embedded browser previews require an X11 or XWayland window. On Windows, <code>v2.1.2</code> ships both an unsigned per-user <code>setup.exe</code> installer on GitHub Releases and <strong>WinGet (<code>NeuralNomadsAI.CodeNomad</code> <code>2.1.2</code>)</strong>. On iOS, <code>v2.1.2</code> ships an unsigned <code>.ipa</code> for sideloading (iOS 16+), or you can pair Safari over HTTPS and add CodeNomad to your Home Screen as a web app (which also enables Web Push alerts; the native Android and iOS apps do not receive push alerts).</p>
+
+        <hr>
+
+        <p><em>Verified on 2026-12-27 against public releases, package feeds, and documentation: <code>NeuralNomadsAI/CodeNomad</code> <code>v2.1.2</code> (2026-12-26), WinGet <code>NeuralNomadsAI.CodeNomad</code> <code>2.1.2</code> (merged), Arch AUR <code>codenomad-bin</code> <code>2.1.1-1</code>, <code>https://codenomad.neuralnomadsai.org/llms.txt</code>, <code>https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/</code>, and <code>anomalyco/opencode</code> <code>v2.6.7</code> (2026-12-22) plus upstream preview <code>opencode-native 0.1.0-preview.10</code> (2026-12-26).</em></p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All comparisons</a>
+        <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad v2.1.2 release &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

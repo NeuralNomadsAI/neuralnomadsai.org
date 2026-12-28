@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeNomad Changelog: Stable 2.x Release History | NeuralNomadsAI</title>
+  <meta name="description" content="Reverse-chronological release history for stable CodeNomad 2.x releases (v2.1.2 through v2.0.0), verified against official GitHub Releases.">
+  <link rel="canonical" href="https://neuralnomadsai.org/changelog/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CodeNomad Changelog: Stable 2.x Release History">
+  <meta property="og:description" content="Reverse-chronological release history for stable CodeNomad 2.x releases (v2.1.2 through v2.0.0), verified against official GitHub Releases.">
+  <meta property="og:url" content="https://neuralnomadsai.org/changelog/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CodeNomad Changelog: Stable 2.x Release History">
+  <meta name="twitter:description" content="Reverse-chronological release history for stable CodeNomad 2.x releases (v2.1.2 through v2.0.0), verified against official GitHub Releases.">
+  <link rel="icon" href="../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../blog/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "CodeNomad Changelog: Stable 2.x Release History",
+    "description": "Reverse-chronological release history for stable CodeNomad 2.x releases (v2.1.2 through v2.0.0), verified against official GitHub Releases.",
+    "author": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "mainEntityOfPage": "https://neuralnomadsai.org/changelog/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../"><img src="../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../#projects">Projects</a>
+      <a href="../blog/">Blog</a>
+      <a href="../compare/">Compare</a>
+      <a href="../changelog/">Changelog</a>
+      <a class="contact-link" href="../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Release History</p>
+        <h1>CodeNomad <i>Changelog.</i></h1>
+        <p class="blog-lead">Concise reverse-chronological record of every stable CodeNomad 2.x release (v2.1.2 through v2.0.0).</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-28">Updated 2026-12-28</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7</span>
+          <span>Source: <a href="https://github.com/NeuralNomadsAI/CodeNomad">NeuralNomadsAI/CodeNomad</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <p>I maintain this page as a concise, reverse-chronological record of every stable <strong>CodeNomad 2.x</strong> release. Each entry summarizes the concrete user-visible changes verified against the official <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> and links directly to its release tag. For installation, configuration, and feature guides in 10 languages (with Markdown <code>.md</code> copies and <code>llms.txt</code>), visit the <a href="https://codenomad.neuralnomadsai.org/">CodeNomad website and documentation</a>.</p>
+
+        <hr>
+
+        <h2 id="v2-1-2-2026-12-26">v2.1.2 (2026-12-26)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">v2.1.2 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.1.1...v2.1.2">v2.1.1...v2.1.2</a> · <strong>Requirement:</strong> OpenCode <code>v2.6.7</code> or later</p>
+
+        <ul>
+          <li><strong>HTTPS certificate renewal and paired device access:</strong> Kept direct-HTTPS devices paired when the host computer renews its 30-day certificate if <code>2.1.2</code> is installed on the host before renewal (<code>#3835</code>; tested on Windows with the desktop app&#x27;s connection code, Edge, Chrome, and Firefox, not on a phone or in Safari). Gave devices paired over HTTPS the same rights as the CodeNomad app on that computer with revocation in <strong>Settings -&gt; Remote Access</strong> (<code>#3828</code>), and recommended installing <code>2.1.2</code> on both sides for remote projects.</li>
+          <li><strong>Projects on another computer:</strong> Scoped new projects, clones, temporary tabs, and Settings to the active tab&#x27;s own server and reopened its folder automatically after a server restart (<code>#3830</code>, <code>#3831</code>). Opened links to files outside the project in the Files reader and fixed false &quot;unreachable&quot; states when opening a tab (<code>#3833</code>, <code>#3845</code>; links to folders do not work yet).</li>
+          <li><strong>Independent web preview per tab:</strong> Gave each tab its own web preview page, address, and size even when two tabs display the same conversation (<code>#3847</code>, <code>#3848</code>), opened the host computer&#x27;s preview from another device (<code>#3829</code>), and let agents target the preview of the tab you last wrote from or open your preview without being given an address (<code>#3839</code>, <code>#3846</code>, <code>#3852</code>).</li>
+          <li><strong>Server-restart continuity, conversations, and Design Git exclusion:</strong> Preserved commit messages, open files, model and agent pickers, settings being typed, and rename/delete dialogs across server restarts (<code>#3823</code>, <code>#3849</code>), restored reading place accurately in conversations with images and after restarts (<code>#3811</code>, <code>#3856</code>), sped up filtered conversations (<code>#3834</code>), ranked matching slash commands first (<code>#3837</code>), and excluded <code>.codenomad/design/</code> images from Git unless added with <code>git add -f</code> (<code>#3836</code>).</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-1-1-2026-12-25">v2.1.1 (2026-12-25)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.1">v2.1.1 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.1.0...v2.1.1">v2.1.0...v2.1.1</a> · <strong>Requirement:</strong> OpenCode <code>v2.6.7</code> or later</p>
+
+        <ul>
+          <li><strong>Conversation reliability and reading place:</strong> Fixed deletions triggered while CodeNomad is checking the server again (<code>#3816</code>), resolved saved remote worktree moves getting stuck on <strong>Retry</strong> (<code>#3822</code>), restored your exact reading place after switching conversations or restarting (<code>#3793</code>, <code>#3814</code>), took you to the latest messages with your draft intact when sending from an older page (<code>#3796</code>), and kept drafts, open searches, pending questions, and keyboard focus across server restarts (<code>#3802</code>).</li>
+          <li><strong>Missions startup and live progress:</strong> Allowed a Mission to start even when a server or another command is still running in its conversation (<code>#3810</code>), and kept an open Mission&#x27;s title synced with its current progress (<code>#3803</code>).</li>
+          <li><strong>OpenCode setup and updates:</strong> Reported clearly when OpenCode is not installed and navigated straight to the matching settings (<code>#3805</code>), offered a restart and reopened the project after an OpenCode update, and advanced settings automatically after installation (<code>#3794</code>, <code>#3807</code>).</li>
+          <li><strong>Live OpenAI dictation and 10-language chat bridges:</strong> Added live dictation with OpenAI <code>gpt-live-transcribe</code> on desktop and mobile (<code>#3812</code>), localized CodeNomad texts posted to Telegram, Discord, and Slack to match the app&#x27;s display language (<code>#3821</code>), corrected labels in nine languages, preserved keyboard focus in Direct and the conversation list, and clarified error messages (<code>#3809</code>, <code>#3815</code>, <code>#3824</code>).</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-1-0-2026-12-24">v2.1.0 (2026-12-24)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.0">v2.1.0 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.7...v2.1.0">v2.0.7...v2.1.0</a> · <strong>Requirement:</strong> OpenCode <code>v2.6.7</code> or later</p>
+
+        <ul>
+          <li><strong>Zero OpenCode plugin and always-on server:</strong> Agent tools, Missions, quota recovery, and history reads now run directly inside the CodeNomad Rust server (<code>codenomad-rs</code>) with nothing to install inside OpenCode, and CodeNomad performs a one-time cleanup of older plugin files. Agents continue working after all desktop windows close while the host stays on (stop the server with <strong>Quit Completely</strong> or <strong>Settings -&gt; Info</strong>), and windows reconnect automatically after a server restart.</li>
+          <li><strong>Missions node view and controls:</strong> Added a live node graph view showing Mission tasks and dependencies as they evolve, alongside project-wide Mission management from any conversation, failed-turn retry, and multiple Missions per conversation.</li>
+          <li><strong>Direct chat, messaging bridges, voice, and phone alerts:</strong> Upgraded Direct into a full chat surface with Markdown, file and image attachments (up to 10 files / 20 MiB), and voice calls. Added unified <strong>Telegram, Discord, and Slack</strong> bridge setup in <strong>Settings -&gt; Chat</strong>. Added mobile voice calls, dictation (live words, system dictation, hands-free mode), and spoken replies on Android and iOS (plus native macOS audio), unified voice provider registration under <strong>Settings -&gt; Providers -&gt; Voice</strong>, and Web Push alerts in installed web apps and supported browsers (the native Android and iOS apps do not receive push alerts).</li>
+          <li><strong>Conversations, accounts, and 10-language documentation:</strong> Conversations you already opened appear immediately, and opening, renaming, archiving, or deleting conversations no longer waits for Git. Added JSON conversation import, subfolder conversation listing, provider quota switching and reset recovery, and rewritten public documentation in 10 languages on <a href="https://codenomad.neuralnomadsai.org/">codenomad.neuralnomadsai.org</a> with <code>Copy page</code>, <code>.md</code> page copies, and <code>llms.txt</code>.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-7-2026-12-22">v2.0.7 (2026-12-22)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.7">v2.0.7 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.6...v2.0.7">v2.0.6...v2.0.7</a></p>
+
+        <ul>
+          <li><strong>Live shell output and smoother long replies:</strong> Displayed shell command output live while commands run, improved long-reply refresh cadence and history loading during streaming, and returned to the end of the conversation on send.</li>
+          <li><strong>Desktop Direct window and terminal pairing:</strong> Added a dedicated native desktop Direct window (with two columns when space permits) and <code>codenomad-rs pair</code> terminal pairing for headless servers over direct HTTPS.</li>
+          <li><strong>Remote OpenCode management:</strong> Allowed paired HTTPS browsers to open OpenCode settings, reload configuration, and update OpenCode; qualified OpenCode <code>v2.6.7</code> as recommended (with <code>2.4.2</code> minimum at the time).</li>
+          <li><strong>Server-restart recovery and multi-server isolation:</strong> Reconnected tabs to the same project, conversation, and draft after a server restart, and scoped session cleanup, deletion, and web preview history to each backend server.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-6-2026-12-22">v2.0.6 (2026-12-22)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.6">v2.0.6 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.5...v2.0.6">v2.0.5...v2.0.6</a></p>
+
+        <ul>
+          <li><strong>Simpler Telegram setup and protected tokens:</strong> Added QR code and deep-link Telegram pairing, dedicated private Telegram topics per linked Direct thread, test message sending from Settings, and OS-protected bot token storage using Windows DPAPI or the macOS login Keychain.</li>
+          <li><strong>Direct window and multi-server status:</strong> Made the desktop Direct window draggable and resizable with clearer author cards, and kept status and notifications up to date for hidden tabs on remote CodeNomad servers.</li>
+          <li><strong>Worktrees, Files panel, and accessibility:</strong> Fixed worktree selection across all display languages, improved Files panel reachability at small window heights, added keyboard scrolling for permission and long tool panes, and improved screen reader button announcements.</li>
+          <li><strong>Idle memory release:</strong> Released GPU resources for minimized desktop windows and trimmed caches at rest or under memory pressure.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-5-2026-12-22">v2.0.5 (2026-12-22)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.5">v2.0.5 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.4...v2.0.5">v2.0.4...v2.0.5</a></p>
+
+        <ul>
+          <li><strong>Direct channel, Web Push, and Telegram bridge:</strong> Introduced the Direct human-facing thread channel across desktop, web, and mobile, principal-bound VAPID Web Push delivery for installed web apps and supported browsers, and the initial host-only Telegram bridge with one-time pairing codes and per-chat revocation.</li>
+          <li><strong>Expanded Command Palette and Workspace search:</strong> Added ranked fuzzy search, Settings section jumps, Workspace file path search, loaded-session switching, full-text Workspace search from the Files panel, and a detachable desktop document reader.</li>
+          <li><strong>Session inspection, export, and Stats:</strong> Added on-demand session context usage inspection, read-only background jobs and saved Always Allow views in Status, JSON conversation export, and project-scoped Stats filtering.</li>
+          <li><strong>Composer and guarded permissions:</strong> Grouped favorite and recent models ahead of providers, added line-range file mentions, aligned attachment limits to 20 MiB per file, and added bounded Markdown rendering in Question prompts.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-4-2026-12-20">v2.0.4 (2026-12-20)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.4">v2.0.4 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.3...v2.0.4">v2.0.3...v2.0.4</a></p>
+
+        <ul>
+          <li><strong>Windows installer and WinGet publishing:</strong> Fixed <code>setup.exe</code> on fresh Windows user profiles where <code>%LOCALAPPDATA%\Programs</code> did not yet exist, and restored automatic WinGet publishing for stable 2.0.x releases.</li>
+          <li><strong>Active keyboard shortcuts in menus:</strong> Displayed active shortcut hints in the Command Palette, composer prompt menu, header overflow menu, and File and Help titlebar menus.</li>
+          <li><strong>Workspace continuity:</strong> Preserved rendered Markdown scroll positions, per-session web preview history, and open reader/preview surfaces across tab switches and restarts.</li>
+          <li><strong>OpenCode <code>v2.6.6</code> qualification and catalog caching:</strong> Qualified OpenCode <code>v2.6.5</code> and <code>v2.6.6</code>, coalesced concurrent catalog GET requests with RFC 9110/9111 <code>ETag</code> validation, and fixed cursor pagination for GitHub Dependabot alert triggers in Missions.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-3-2026-12-19">v2.0.3 (2026-12-19)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.3">v2.0.3 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.2...v2.0.3">v2.0.2...v2.0.3</a></p>
+
+        <ul>
+          <li><strong>Web locale detection and pre-sign-in language switching:</strong> Added automatic browser language detection (<code>?locale=</code>, saved preference, and browser languages) and allowed switching the UI language in <strong>Settings -&gt; General</strong> before signing in.</li>
+          <li><strong>Legacy 1.x service-worker recovery:</strong> Automatically unregistered stale Workbox service workers left over from older 1.x web builds so the web interface boots cleanly without manual cache clearing.</li>
+          <li><strong>Web CJK width and IME tracking:</strong> Fixed isolated CJK and fullwidth punctuation measurement and IME preedit caret and selection tracking on web.</li>
+          <li><strong>Local-host device approval and updater sorting:</strong> Added local-host approval for pending six-character device pairing requests in <strong>Settings -&gt; Remote Access</strong>, a copyable Remote Control tunnel link, and newest-first updater feed sorting.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-2-2026-12-19">v2.0.2 (2026-12-19)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.2">v2.0.2 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.1...v2.0.2">v2.0.1...v2.0.2</a></p>
+
+        <ul>
+          <li><strong>Customizable fonts and CJK rendering:</strong> Added UI and monospace font family settings in <strong>Settings -&gt; General</strong>, improved CJK monospace fallback, and updated CJK hinting and rasterization on Windows and macOS.</li>
+          <li><strong>Shared recent projects on paired clients:</strong> Showed the host computer&#x27;s recent tabs by default in <strong>Browse</strong> on paired phones and remote browsers, with per-device history available under a separate filter.</li>
+          <li><strong>Transcript stability during streaming:</strong> Preserved horizontal Markdown code-block scroll position and text selection across streaming updates, and fixed subagent card flicker when partly clipped at the top of the transcript.</li>
+          <li><strong>Remote relay caching and platform fallbacks:</strong> Preserved OpenCode <code>v2.6.4</code> <code>ETag</code> and <code>304 Not Modified</code> catalog revalidation across saved remote and SSH relays, and included CPU rendering fallbacks for Android Vulkan failures and Intel macOS.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-1-2026-12-19">v2.0.1 (2026-12-19)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.1">v2.0.1 on GitHub</a> · <strong>Full diff:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/compare/v2.0.0...v2.0.1">v2.0.0...v2.0.1</a></p>
+
+        <ul>
+          <li><strong>Chinese/CJK fallback and Linux X11 IME:</strong> Fixed missing-glyph boxes for Chinese text and CJK punctuation in the composer, and fixed Linux X11 XIM event handling so <code>fcitx5</code> and <code>rime</code> no longer stall after the first keystroke.</li>
+          <li><strong>Web prompt-send fix:</strong> Resolved the WebAssembly borrow panic that froze the web interface when submitting prompts.</li>
+          <li><strong>OpenCode <code>v2.6.4</code> adoption:</strong> Qualified OpenCode <code>v2.6.4</code> with 30-second keep-alive pooling, flushed gzip SSE streaming, conditional <code>ETag</code> caching, and structured Claude quota window parsing.</li>
+          <li><strong>Mobile pairing and rate-limit-free update checks:</strong> Added adaptive Android launcher icons, a native iOS QR code scanner for server pairing, configurable preferred Direct HTTPS port, and update discovery via free <code>github.com</code> endpoints before falling back to <code>api.github.com</code>.</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="v2-0-0-2026-12-17">v2.0.0 (2026-12-17)</h2>
+
+        <p><strong>Release tag:</strong> <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.0">v2.0.0 on GitHub</a></p>
+
+        <ul>
+          <li><strong>Native Rust architecture across every surface:</strong> Shipped the native Rust desktop application, standalone Rust server (<code>codenomad-rs</code>), WebAssembly browser workspace, and native Android and iOS remote clients, removing the Node.js and npm runtime requirement.</li>
+          <li><strong>Multiple machines in one workspace:</strong> Enabled mixing local repositories with paired remote backends in one tab bar over direct HTTPS, SSH, or zero-port Remote Control (OpenTunnel) with QR code pairing.</li>
+          <li><strong>Missions 3.0:</strong> Introduced hierarchical sub-Missions, task dependencies, recurring cron schedules, repository event triggers, existing conversations as coordinators, and built-in playbooks including blind model comparison.</li>
+          <li><strong>Extensions, browser previews, voice, Git, and quotas:</strong> Added sandboxed JS/TS right-panel extensions (<code>CodeNomad-Panels</code>), embedded native web previews with browser automation, live voice conversations (OpenAI Realtime and Gemini Live), integrated Git and worktree tooling, and multi-account provider quota recovery.</li>
+        </ul>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../blog/">&larr; Engineering blog</a>
+        <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad v2.1.2 release &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

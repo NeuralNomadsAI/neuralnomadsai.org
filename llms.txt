@@ -1,0 +1,38 @@
+# NeuralNomadsAI / CodeNomad
+
+> CodeNomad (v2.1.2 stable, MIT) is an open-source workspace for OpenCode (v2.6.7 or later) built in Rust. It pairs a native desktop app, an always-on standalone Rust server (codenomad-rs) with zero OpenCode plugin required, a WebAssembly web client, and Android/iOS remote apps for multi-project tabs scoped per server, independent per-tab web previews, Git worktrees, zero-port HTTPS Remote Control (with renewal that keeps paired devices connected when the host updates before expiry), Missions with a live node graph, Direct chat with 10-language Telegram/Discord/Slack bridges and voice (including OpenAI gpt-live-transcribe live dictation), and inspectable local agent memory.
+
+## Product Site & Documentation (Canonical Index)
+
+- [CodeNomad Product Site & Documentation (10 languages)](https://codenomad.neuralnomadsai.org/): Official CodeNomad showcase and public help in English, Spanish, French, Russian, Japanese, Simplified Chinese, Hebrew (RTL), German, Nepali, and Turkish, with Copy page and Markdown alternates.
+- [CodeNomad Documentation llms.txt](https://codenomad.neuralnomadsai.org/llms.txt): Complete machine-readable index of all 29 English Markdown help pages hosted on the official docs site.
+- [Download CodeNomad](https://codenomad.neuralnomadsai.org/en/download.md): Official v2.1.2 GitHub Release installers, WinGet (2.1.2 merged), Linux AppImages (Arch AUR codenomad-bin at 2.1.1-1), Android APK, unsigned iOS IPA, and standalone server archives.
+- [Install CodeNomad](https://codenomad.neuralnomadsai.org/en/install.md): Requirements (OpenCode v2.6.7 or later and Git) and first-launch setup.
+
+## Comparisons
+
+- [CodeNomad vs OpenCode Desktop (2026)](https://neuralnomadsai.org/compare/codenomad-vs-opencode-desktop/): Side-by-side comparison of CodeNomad v2.1.2 and OpenCode Desktop v2.6.7 / OpenCode TUI covering architecture, worktrees, per-tab web previews, Remote Control, Missions, voice, bridges, memory, and packaging.
+- [OpenCode Clients Compared (2026)](https://neuralnomadsai.org/compare/opencode-clients-2026/): Verified guide comparing OpenCode TUI, OpenCode Desktop, CodeNomad v2.1.2, OpenChamber, OpenWork, Kettu, OpenCode Manager, and community OpenCode Mobile.
+
+## Release History
+
+- [CodeNomad Changelog](https://neuralnomadsai.org/changelog/): Reverse-chronological release history for stable CodeNomad 2.x releases (v2.1.2 through v2.0.0).
+- [GitHub Releases](https://github.com/NeuralNomadsAI/CodeNomad/releases): Official release notes, installers, mobile packages, and standalone server binaries.
+
+## Engineering Blog
+
+- [Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2](https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/): Factual Intel Mac (x86_64) migration guide with verified v2.1.2 macos-x64 and OpenCode v2.6.7 x64 artifacts, Gatekeeper steps, option comparison, and macOS limits.
+- [CodeNomad v2.1.2 macOS Intel Desktop & Server Releases](https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2): Official macos-x64 desktop app (CodeNomad-macos-x64-2.1.2.app.tar.gz, 79.35 MiB) and standalone Rust server (CodeNomad-Server-macos-x64-2.1.2.tar.gz, 35.06 MiB) requiring OpenCode v2.6.7+.
+- [NeuralNomadsAI Engineering Blog](https://neuralnomadsai.org/blog/): Technical articles on Rust server architecture, remote access, and building CodeNomad for OpenCode V2.
+- [Blog RSS Feed](https://neuralnomadsai.org/blog/feed.xml): XML feed of published engineering posts.
+- [CodeNomad 2.1.0: Zero-Plugin Rust Server Architecture and Published-Binary Benchmarks](https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/): Engineering write-up of the pluginless Rust server architecture and single-campaign Windows 11 measurements on published binaries.
+- [How to Control OpenCode From Your Phone Without Opening a Port or Installing a VPN](https://neuralnomadsai.org/blog/control-opencode-from-your-phone-without-vpn/): End-to-end TLS pairing over OpenTunnel with one-use links, QR codes, and instant device revocation.
+- [Moving CodeNomad from Electron and Tauri to Native Rust](https://neuralnomadsai.org/blog/moving-from-electron-and-tauri-to-rust-and-rune/): Engineering post on replacing the Node.js backend and desktop shells with a native Rust server and native interface.
+
+## Site & Repositories
+
+- [CodeNomad Showcase & Docs](https://codenomad.neuralnomadsai.org/)
+- [NeuralNomadsAI Home (English)](https://neuralnomadsai.org/)
+- [NeuralNomadsAI Accueil (French)](https://neuralnomadsai.org/fr/)
+- [CodeNomad Source Repository](https://github.com/NeuralNomadsAI/CodeNomad): MIT-licensed source code, issue tracker, and discussions.
+- [CodeNomad Panel Extensions Catalogue](https://github.com/NeuralNomadsAI/CodeNomad-Panels): Sandboxed JS/TS right-panel extensions for CodeNomad.
