@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Google Gemini With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect Google Gemini API keys or supported OAuth plans in CodeNomad v2.1.2 for large-context coding agents and Gemini Live voice conversations.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/gemini/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use Google Gemini With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect Google Gemini API keys or supported OAuth plans in CodeNomad v2.1.2 for large-context coding agents and Gemini Live voice conversations.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/gemini/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use Google Gemini With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect Google Gemini API keys or supported OAuth plans in CodeNomad v2.1.2 for large-context coding agents and Gemini Live voice conversations.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use Google Gemini With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect Google Gemini API keys or supported OAuth plans in CodeNomad v2.1.2 for large-context coding agents and Gemini Live voice conversations.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/gemini/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I use a Gemini API key or an OAuth plan for proprietary repositories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a paid Gemini API key (or Google Vertex AI) when you require paid data terms; Google AI Ultra pilot OAuth sign-ins follow Google's Unpaid Services Terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Gemini handle prompt dictation in CodeNomad's Voice settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Under Settings -> Providers -> Voice, Gemini provides Gemini Live voice conversation only; use OpenAI or an OpenAI-compatible speech service for API dictation and playback."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; Google Gemini</p>
+        <h1>Use Google Gemini With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect Google Gemini API keys or supported OAuth plans in CodeNomad v2.1.2 for large-context coding agents and Gemini Live voice conversations.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-google-gemini-with-codenomad">Why Use Google Gemini With CodeNomad</h3>
+        <p>I use Google Gemini in CodeNomad when working across large repositories that benefit from wide context windows, or when I want hands-free <strong>Gemini Live</strong> voice conversations to check on running tasks. CodeNomad lets me connect Gemini through OpenCode for coding models and independently under <strong>Voice</strong> for live audio sessions.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>With a folder open, open <strong>Settings -&gt; Providers -&gt; Models</strong>.</li><li>Choose <strong>Google</strong> in <strong>Select provider</strong>, click <strong>Connect</strong>, and either paste a Gemini API key from Google AI Studio or complete OAuth sign-in via <strong>Open authorization page</strong>.</li><li>Open the <strong>Model</strong> selector in a conversation, choose a Gemini model, and star it with <strong>Add to favorites</strong>.</li><li>Optional voice setup: under <strong>Settings -&gt; Providers -&gt; Voice</strong>, connect <strong>Gemini</strong> with an API key, then select <strong>Gemini Live</strong> under <strong>Settings -&gt; Voice -&gt; Conversation</strong>.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>All Gemini credentials stay on your host machine's OpenCode and CodeNomad servers. When you pair Android, iOS, or a remote browser over HTTPS, you can run Gemini coding turns and Gemini Live conversations from your phone without storing API keys locally.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Paid data handling requires a paid-tier Gemini API key; OpenCode notes that Google AI Ultra pilot sign-ins follow Google's Unpaid Services Terms where prompts and code may be logged. For voice, <strong>Gemini</strong> under <strong>Voice</strong> supports live conversation only (not standalone dictation or playback), and <strong>Stop playback</strong> silences audio locally without cancelling Gemini's ongoing turn. CodeNomad requires OpenCode <code>v2.6.7+</code> and adds no markup.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Should I use a Gemini API key or an OAuth plan for proprietary repositories?</li></ul>
+        <p><strong>A1:</strong> Use a paid Gemini API key (or Google Vertex AI) when you require paid data terms; Google AI Ultra pilot OAuth sign-ins follow Google's Unpaid Services Terms.</p>
+        <ul><li><strong>Q2:</strong> Can Gemini handle prompt dictation in CodeNomad's Voice settings?</li></ul>
+        <p><strong>A2:</strong> No. Under <strong>Settings -&gt; Providers -&gt; Voice</strong>, Gemini provides <strong>Gemini Live</strong> voice conversation only; use OpenAI or an OpenAI-compatible speech service for API dictation and playback.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Ollama With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Run local Ollama models in CodeNomad v2.1.2 via OpenCode auto-discovery on port 11434, and steer local agents from Android, iOS, or Web over paired HTTPS.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/ollama/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use Ollama With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Run local Ollama models in CodeNomad v2.1.2 via OpenCode auto-discovery on port 11434, and steer local agents from Android, iOS, or Web over paired HTTPS.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/ollama/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use Ollama With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Run local Ollama models in CodeNomad v2.1.2 via OpenCode auto-discovery on port 11434, and steer local agents from Android, iOS, or Web over paired HTTPS.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use Ollama With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Run local Ollama models in CodeNomad v2.1.2 via OpenCode auto-discovery on port 11434, and steer local agents from Android, iOS, or Web over paired HTTPS.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/ollama/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an API key to use local Ollama in CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenCode discovers local Ollama completion models at http://127.0.0.1:11434 without credentials; an optional bearer token is only needed for authenticated remote endpoints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track Ollama Cloud usage in CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set OLLAMA_CLOUD_COOKIE for the CodeNomad server before startup and restart the server to display Ollama Cloud readings in the right-hand Usage panel."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; Ollama</p>
+        <h1>Use Ollama With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Run local Ollama models in CodeNomad v2.1.2 via OpenCode auto-discovery on port 11434, and steer local agents from Android, iOS, or Web over paired HTTPS.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-ollama-with-codenomad">Why Use Ollama With CodeNomad</h3>
+        <p>I pair Ollama with CodeNomad when I want prompts and repository edits to stay on my own workstation with zero API spend. Because CodeNomad exposes that host through its Rust server, I can run local weights on a desktop GPU and still review diffs or approve permissions from my phone.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>Start Ollama on the host running OpenCode (<code>ollama serve</code>) and pull a completion model (<code>ollama pull qwen3:8b</code>).</li><li>OpenCode <code>v2.6.7+</code> automatically probes <code>http://127.0.0.1:11434</code>, discovers completion-capable models, and adds them without an account login.</li><li>For a remote or proxied Ollama host, open <strong>Settings -&gt; Config Files</strong>, edit <code>opencode.jsonc</code>, and set <code>providers.ollama.settings.baseURL</code> (including <code>/v1</code>) and optional <code>apiKey</code> (sent as a bearer token).</li><li>Choose <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong>, then pick the model in the <strong>Model</strong> selector and click <strong>Add to favorites</strong>.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>Pair Android, iOS, or a remote browser in <strong>Settings -&gt; Remote Access -&gt; Remote Control</strong> (or direct HTTPS on your LAN/VPN). The phone talks to <code>codenomad-rs</code>, while Ollama and OpenCode remain on the host computer.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Local throughput, tool-calling reliability, and context limits depend on your GPU VRAM and chosen model quantization. Embedding-only Ollama models do not appear because OpenCode filters for the <code>completion</code> capability. CodeNomad requires OpenCode <code>v2.6.7+</code> and adds no subscription fee.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Do I need an API key to use local Ollama in CodeNomad?</li></ul>
+        <p><strong>A1:</strong> No. OpenCode discovers local Ollama completion models at <code>http://127.0.0.1:11434</code> without credentials; an optional bearer token is only needed for authenticated remote endpoints.</p>
+        <ul><li><strong>Q2:</strong> Can I track Ollama Cloud usage in CodeNomad?</li></ul>
+        <p><strong>A2:</strong> Yes. Set <code>OLLAMA_CLOUD_COOKIE</code> for the CodeNomad server before startup and restart the server to display Ollama Cloud readings in the right-hand <strong>Usage</strong> panel.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

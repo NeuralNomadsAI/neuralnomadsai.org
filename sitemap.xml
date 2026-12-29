@@ -44,4 +44,56 @@
     <loc>https://neuralnomadsai.org/compare/opencode-clients-2026/</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/ollama/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/openrouter/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/deepseek/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/anthropic/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/openai/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/gemini/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/lm-studio/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/vllm/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/litellm/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/aws-bedrock/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/google-vertex/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/providers/mistral/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 </urlset>

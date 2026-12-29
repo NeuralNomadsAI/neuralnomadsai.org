@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use LiteLLM Proxy With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect a LiteLLM proxy to CodeNomad v2.1.2 using browser SSO or virtual API keys, with automatic model discovery and zero client-side key duplication.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/litellm/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use LiteLLM Proxy With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect a LiteLLM proxy to CodeNomad v2.1.2 using browser SSO or virtual API keys, with automatic model discovery and zero client-side key duplication.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/litellm/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use LiteLLM Proxy With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect a LiteLLM proxy to CodeNomad v2.1.2 using browser SSO or virtual API keys, with automatic model discovery and zero client-side key duplication.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use LiteLLM Proxy With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect a LiteLLM proxy to CodeNomad v2.1.2 using browser SSO or virtual API keys, with automatic model discovery and zero client-side key duplication.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/litellm/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I connect two separate LiteLLM proxies (staging and production) in one session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In opencode.jsonc, define two custom provider IDs with \"canonical\": \"litellm\" and their respective settings.baseURL values, then connect each one separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an image model appear as a chat model from my LiteLLM proxy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LiteLLM does not report a model type for some image models; set \"disabled\": true for that model under providers.litellm.models in opencode.jsonc or hide it with Manage models in CodeNomad."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; LiteLLM</p>
+        <h1>Use LiteLLM Proxy With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect a LiteLLM proxy to CodeNomad v2.1.2 using browser SSO or virtual API keys, with automatic model discovery and zero client-side key duplication.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-litellm-with-codenomad">Why Use LiteLLM With CodeNomad</h3>
+        <p>I pair LiteLLM with CodeNomad when a team or self-hosted setup needs one OpenAI-compatible gateway across cloud and local models, with virtual keys, spend budgets, and centralized access policies. OpenCode <code>v2.6.7+</code> includes a dedicated <code>litellm</code> provider that reads model limits, reasoning efforts, and capabilities directly from your proxy.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>With a folder open, open <strong>Settings -&gt; Providers -&gt; Models</strong>, choose <strong>LiteLLM</strong> in <strong>Select provider</strong>, and click <strong>Connect</strong>.</li><li>Enter your proxy URL when prompted (or set <code>providers.litellm.settings.baseURL</code> in <code>opencode.jsonc</code> via <strong>Settings -&gt; Config Files</strong>, or pass <code>LITELLM_BASE_URL</code> / <code>LITELLM_PROXY_URL</code> to OpenCode).</li><li>Authenticate with <strong>Sign in with LiteLLM</strong> (browser PKCE SSO) or choose <strong>LiteLLM API key</strong> for a virtual key (<code>LITELLM_API_KEY</code> or <code>LITELLM_PROXY_API_KEY</code> also work on the server).</li><li>OpenCode discovers permitted chat models from <code>/v1/model/info</code> (refreshing every 10 minutes) and lists them in the <strong>Model</strong> selector.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>Your LiteLLM token or virtual key stays on the OpenCode server. Paired desktop, Web, Android, and iOS clients inherit the exact model catalog allowed for that user or virtual key without distributing proxy keys to phones.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Browser PKCE sign-in requires LiteLLM <code>v1.99.0</code> or later, and LiteLLM's own SSO is free for up to 5 users before requiring a LiteLLM Enterprise license. If a virtual key cannot read <code>/v1/model/info</code>, OpenCode falls back to <code>/v1/models</code> without capability metadata, so you may need model overrides in <code>opencode.jsonc</code>. CodeNomad requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Can I connect two separate LiteLLM proxies (staging and production) in one session?</li></ul>
+        <p><strong>A1:</strong> Yes. In <code>opencode.jsonc</code>, define two custom provider IDs with <code>"canonical": "litellm"</code> and their respective <code>settings.baseURL</code> values, then connect each one separately.</p>
+        <ul><li><strong>Q2:</strong> Why does an image model appear as a chat model from my LiteLLM proxy?</li></ul>
+        <p><strong>A2:</strong> LiteLLM does not report a model type for some image models; set <code>"disabled": true</code> for that model under <code>providers.litellm.models</code> in <code>opencode.jsonc</code> or hide it with <strong>Manage models</strong> in CodeNomad.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

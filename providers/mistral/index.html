@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Mistral With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect your Mistral API key in CodeNomad v2.1.2 for direct BYOK coding sessions on Windows, macOS (arm64 and Intel x64), Linux, Web, Android, and iOS.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/mistral/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use Mistral With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect your Mistral API key in CodeNomad v2.1.2 for direct BYOK coding sessions on Windows, macOS (arm64 and Intel x64), Linux, Web, Android, and iOS.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/mistral/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use Mistral With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect your Mistral API key in CodeNomad v2.1.2 for direct BYOK coding sessions on Windows, macOS (arm64 and Intel x64), Linux, Web, Android, and iOS.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use Mistral With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect your Mistral API key in CodeNomad v2.1.2 for direct BYOK coding sessions on Windows, macOS (arm64 and Intel x64), Linux, Web, Android, and iOS.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/mistral/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I hide Mistral models I never use from the Model selector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Manage models beside Mistral in Settings -> Providers and clear the checkboxes; hiding models only affects CodeNomad and can be reversed with Show all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CodeNomad work with Mistral on Intel Macs as well as Apple Silicon, Windows, and Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. CodeNomad v2.1.2 ships native builds for Windows x64, macOS arm64, macOS Intel x64, Linux x64/arm64, Web, Android, and iOS, all connecting to OpenCode v2.6.7+."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; Mistral</p>
+        <h1>Use Mistral With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect your Mistral API key in CodeNomad v2.1.2 for direct BYOK coding sessions on Windows, macOS (arm64 and Intel x64), Linux, Web, Android, and iOS.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-mistral-with-codenomad">Why Use Mistral With CodeNomad</h3>
+        <p>I connect Mistral in CodeNomad when I want direct access to Mistral's coding and general models under a European vendor contract with straightforward pay-as-you-go API billing. CodeNomad uses OpenCode's native provider catalog, so Mistral models slot straight into multi-project tabs, Git worktrees, and Missions.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>With a folder open in CodeNomad, open <strong>Settings -&gt; Providers</strong>.</li><li>Under <strong>Models</strong>, choose <strong>Mistral</strong> in <strong>Select provider</strong>, click <strong>Connect</strong>, and paste your Mistral API key.</li><li>If your team routes Mistral traffic through a proxy or custom endpoint, open <strong>Settings -&gt; Config Files</strong> and set <code>providers.mistral.settings.baseURL</code> in <code>opencode.jsonc</code>, then click <strong>Reload OpenCode configuration</strong> under <strong>Settings -&gt; OpenCode -&gt; Troubleshooting</strong>.</li><li>Open a conversation, choose your Mistral model in the <strong>Model</strong> selector, and use <strong>Add to favorites</strong> or <strong>Manage models</strong> to keep only the models you use visible.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>Your Mistral key stays inside OpenCode on your host machine and is never sent to browsers or mobile apps. Pair Android, iOS, or a remote browser over HTTPS to approve tool calls or send follow-up prompts from anywhere.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Model availability, context limits, rate tiers, and data terms are set directly by Mistral. CodeNomad is MIT-licensed, adds zero token markup, displays informational cost estimates rather than invoices, and requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Can I hide Mistral models I never use from the Model selector?</li></ul>
+        <p><strong>A1:</strong> Yes. Click <strong>Manage models</strong> beside Mistral in <strong>Settings -&gt; Providers</strong> and clear the checkboxes; hiding models only affects CodeNomad and can be reversed with <strong>Show all</strong>.</p>
+        <ul><li><strong>Q2:</strong> Does CodeNomad work with Mistral on Intel Macs as well as Apple Silicon, Windows, and Linux?</li></ul>
+        <p><strong>A2:</strong> Yes. CodeNomad <code>v2.1.2</code> ships native builds for Windows <code>x64</code>, macOS <code>arm64</code>, macOS Intel <code>x64</code>, Linux <code>x64</code>/<code>arm64</code>, Web, Android, and iOS, all connecting to OpenCode <code>v2.6.7+</code>.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use vLLM With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect a local or LAN vLLM server on port 8000 to CodeNomad v2.1.2 via OpenCode v2.6.7+, with explicit tool-calling config and remote HTTPS access.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/vllm/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use vLLM With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect a local or LAN vLLM server on port 8000 to CodeNomad v2.1.2 via OpenCode v2.6.7+, with explicit tool-calling config and remote HTTPS access.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/vllm/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use vLLM With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect a local or LAN vLLM server on port 8000 to CodeNomad v2.1.2 via OpenCode v2.6.7+, with explicit tool-calling config and remote HTTPS access.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use vLLM With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect a local or LAN vLLM server on port 8000 to CodeNomad v2.1.2 via OpenCode v2.6.7+, with explicit tool-calling config and remote HTTPS access.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/vllm/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why can my discovered vLLM model chat but not run coding tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenCode's vLLM discovery leaves tools disabled by default because /v1/models does not report tool support. Enable tool capability on that model entry in opencode.jsonc and make sure vLLM has tool calling enabled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run CodeNomad headless on the same Linux box as vLLM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Download the standalone codenomad-rs Linux archive, run it beside OpenCode v2.6.7+ and vLLM, and connect from a browser, desktop app, or paired mobile app over HTTPS."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; vLLM</p>
+        <h1>Use vLLM With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect a local or LAN vLLM server on port 8000 to CodeNomad v2.1.2 via OpenCode v2.6.7+, with explicit tool-calling config and remote HTTPS access.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-vllm-with-codenomad">Why Use vLLM With CodeNomad</h3>
+        <p>I connect vLLM to CodeNomad when running self-hosted open-weight models on a dedicated Linux GPU workstation or homelab server where throughput and concurrent sessions matter. Pairing <code>codenomad-rs</code> on that host (or pointing OpenCode to it over the LAN) gives me native desktop, Web, and mobile access to self-hosted inference.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>Start your vLLM OpenAI-compatible server on <code>http://127.0.0.1:8000/v1</code> (or on a LAN GPU host). OpenCode <code>v2.6.7+</code> checks <code>/health</code> and discovers models from <code>/v1/models</code>.</li><li>For a remote vLLM server, open <strong>Settings -&gt; Config Files</strong>, edit <code>opencode.jsonc</code>, and set <code>providers.vllm.settings.baseURL</code> (for example <code>http://gpu-host:8000/v1</code>).</li><li>Because vLLM discovery cannot infer tool support automatically, explicitly declare your model under <code>providers.vllm.models</code> in <code>opencode.jsonc</code> when your served model supports agent tool calling.</li><li>Choose <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong>, then pick the model in the <strong>Model</strong> selector.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>On a headless Linux GPU server, run <code>codenomad-rs serve --remote-control</code> (or pair over direct HTTPS on your private network) to drive vLLM sessions from your laptop or phone without copying credentials onto client devices.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Discovered vLLM models start with tools disabled because OpenCode cannot infer tool-calling support from <code>/v1/models</code> alone; configure model capabilities explicitly in <code>opencode.jsonc</code> and launch vLLM with the matching tool-call parser flags. Throughput and context caps are bounded by your GPU memory. CodeNomad requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Why can my discovered vLLM model chat but not run coding tools?</li></ul>
+        <p><strong>A1:</strong> OpenCode's vLLM discovery leaves tools disabled by default because <code>/v1/models</code> does not report tool support. Enable tool capability on that model entry in <code>opencode.jsonc</code> and make sure vLLM has tool calling enabled.</p>
+        <ul><li><strong>Q2:</strong> Can I run CodeNomad headless on the same Linux box as vLLM?</li></ul>
+        <p><strong>A2:</strong> Yes. Download the standalone <code>codenomad-rs</code> Linux archive, run it beside OpenCode <code>v2.6.7+</code> and vLLM, and connect from a browser, desktop app, or paired mobile app over HTTPS.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

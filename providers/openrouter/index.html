@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use OpenRouter With CodeNomad v2.1.2 (BYOK OpenCode Client) | NeuralNomadsAI</title>
+  <meta name="description" content="Connect your OpenRouter API key in CodeNomad v2.1.2 to switch across frontier and open coding models with Key Limit visibility and zero client markup.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/openrouter/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use OpenRouter With CodeNomad v2.1.2 (BYOK OpenCode Client)">
+  <meta property="og:description" content="Connect your OpenRouter API key in CodeNomad v2.1.2 to switch across frontier and open coding models with Key Limit visibility and zero client markup.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/openrouter/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use OpenRouter With CodeNomad v2.1.2 (BYOK OpenCode Client)">
+  <meta name="twitter:description" content="Connect your OpenRouter API key in CodeNomad v2.1.2 to switch across frontier and open coding models with Key Limit visibility and zero client markup.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use OpenRouter With CodeNomad v2.1.2 (BYOK OpenCode Client)",
+  "description": "Connect your OpenRouter API key in CodeNomad v2.1.2 to switch across frontier and open coding models with Key Limit visibility and zero client markup.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/openrouter/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does CodeNomad charge a fee on top of OpenRouter token rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CodeNomad is MIT-licensed and sends requests through your local OpenCode v2.6.7+ service straight to OpenRouter with your own API key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Key Limit not show in the Usage panel for my OpenRouter key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CodeNomad only displays Key Limit when the connected OpenRouter key has an explicit spending limit set in OpenRouter."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; OpenRouter</p>
+        <h1>Use OpenRouter With CodeNomad v2.1.2 (BYOK OpenCode Client)</h1>
+        <p class="blog-lead">Connect your OpenRouter API key in CodeNomad v2.1.2 to switch across frontier and open coding models with Key Limit visibility and zero client markup.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-openrouter-with-codenomad">Why Use OpenRouter With CodeNomad</h3>
+        <p>I use OpenRouter when a project benefits from switching between multiple model vendors under a single bill and spending cap. In CodeNomad, OpenRouter uses OpenCode's native OpenRouter catalog, lets me pin favorite models, and keeps all provider calls direct from my OpenCode host.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>With a folder open in CodeNomad, open <strong>Settings -&gt; Providers</strong>.</li><li>Under <strong>Models</strong>, choose <strong>OpenRouter</strong> in <strong>Select provider</strong>, click <strong>Connect</strong>, and paste your OpenRouter API key (or provide <code>OPENROUTER_API_KEY</code> to the OpenCode server environment).</li><li>To keep the list clean, click <strong>Manage models</strong> beside OpenRouter and uncheck models you do not use; <strong>Show all</strong> restores them.</li><li>Open a conversation, pick an <code>openrouter/&lt;vendor&gt;/&lt;model&gt;</code> entry from the <strong>Model</strong> selector, and optionally enable <strong>Settings -&gt; Advanced -&gt; Provider credit balance</strong> (off by default).</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>Your OpenRouter key is stored by OpenCode on the host machine and never sent to browsers or paired phones. Android, iOS, and remote Web clients share the exact same provider connection over paired HTTPS.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Model pricing, routing availability, and context caps are set by OpenRouter and its upstream providers, and CodeNomad adds zero markup. <strong>Key Limit</strong> appears in the <strong>Usage</strong> panel only if your OpenRouter key has a configured spending limit, and any custom <code>settings.baseURL</code> must use a public HTTPS address. Token estimates under messages are not your bill.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Does CodeNomad charge a fee on top of OpenRouter token rates?</li></ul>
+        <p><strong>A1:</strong> No. CodeNomad is MIT-licensed and sends requests through your local OpenCode <code>v2.6.7+</code> service straight to OpenRouter with your own API key.</p>
+        <ul><li><strong>Q2:</strong> Why does Key Limit not show in the Usage panel for my OpenRouter key?</li></ul>
+        <p><strong>A2:</strong> CodeNomad only displays <strong>Key Limit</strong> when the connected OpenRouter key has an explicit spending limit set in OpenRouter.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

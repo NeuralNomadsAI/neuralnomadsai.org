@@ -36,3 +36,20 @@
 - [NeuralNomadsAI Accueil (French)](https://neuralnomadsai.org/fr/)
 - [CodeNomad Source Repository](https://github.com/NeuralNomadsAI/CodeNomad): MIT-licensed source code, issue tracker, and discussions.
 - [CodeNomad Panel Extensions Catalogue](https://github.com/NeuralNomadsAI/CodeNomad-Panels): Sandboxed JS/TS right-panel extensions for CodeNomad.
+
+## Model Providers (BYOK, Local & Enterprise)
+
+- [CodeNomad Model Providers Hub](https://neuralnomadsai.org/providers/): Overview of connecting local, BYOK, router, and enterprise cloud model providers in CodeNomad v2.1.2 with OpenCode v2.6.7+ and zero OpenCode plugin.
+- [Providers and Accounts Documentation (Markdown)](https://codenomad.neuralnomadsai.org/en/providers.md): Canonical CodeNomad help page for provider sign-ins, multi-account quota switching, usage panels, web search, voice, and image settings.
+- [Ollama With CodeNomad](https://neuralnomadsai.org/providers/ollama/): Local Ollama auto-discovery on port 11434, remote baseURL setup, and paired HTTPS mobile access.
+- [OpenRouter With CodeNomad](https://neuralnomadsai.org/providers/openrouter/): Multi-vendor BYOK routing with OpenRouter API keys, Key Limit visibility, and zero client markup.
+- [DeepSeek With CodeNomad](https://neuralnomadsai.org/providers/deepseek/): Direct DeepSeek API key setup in CodeNomad v2.1.2 with reasoning turns and multi-account support.
+- [Anthropic Claude With CodeNomad](https://neuralnomadsai.org/providers/anthropic/): Anthropic API key and OpenCode Claude Pro/Max OAuth setup with Auto-select account and quota restart.
+- [OpenAI With CodeNomad](https://neuralnomadsai.org/providers/openai/): OpenAI API key, ChatGPT/Codex OAuth, Codex quota rotation, and gpt-live-transcribe voice dictation.
+- [Google Gemini With CodeNomad](https://neuralnomadsai.org/providers/gemini/): Gemini API key and OAuth setup plus Gemini Live voice conversation in CodeNomad v2.1.2.
+- [LM Studio With CodeNomad](https://neuralnomadsai.org/providers/lm-studio/): Automatic local discovery for LM Studio on port 1234 with paired remote access over HTTPS.
+- [vLLM With CodeNomad](https://neuralnomadsai.org/providers/vllm/): Self-hosted vLLM server discovery on port 8000, explicit tool-calling config, and headless server pairing.
+- [LiteLLM Proxy With CodeNomad](https://neuralnomadsai.org/providers/litellm/): Team LiteLLM proxy integration with PKCE SSO or virtual API keys and automatic model info discovery.
+- [Amazon Bedrock With CodeNomad](https://neuralnomadsai.org/providers/aws-bedrock/): AWS SSO profiles, IAM credential chain, PrivateLink VPC endpoints, and host-only credential boundaries.
+- [Google Vertex AI With CodeNomad](https://neuralnomadsai.org/providers/google-vertex/): Unified OpenCode V2 google-vertex setup with gcloud ADC, service accounts, and GCP project/location config.
+- [Mistral With CodeNomad](https://neuralnomadsai.org/providers/mistral/): Direct Mistral BYOK API key setup, custom endpoint overrides, and cross-platform CodeNomad v2.1.2 support.

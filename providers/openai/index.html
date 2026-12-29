@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use OpenAI With CodeNomad v2.1.2: Models, Codex Accounts, and Voice | NeuralNomadsAI</title>
+  <meta name="description" content="Connect OpenAI API keys or ChatGPT/Codex sign-ins in CodeNomad v2.1.2 for coding agents, multi-account quota rotation, and gpt-live-transcribe voice dictation.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/openai/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use OpenAI With CodeNomad v2.1.2: Models, Codex Accounts, and Voice">
+  <meta property="og:description" content="Connect OpenAI API keys or ChatGPT/Codex sign-ins in CodeNomad v2.1.2 for coding agents, multi-account quota rotation, and gpt-live-transcribe voice dictation.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/openai/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use OpenAI With CodeNomad v2.1.2: Models, Codex Accounts, and Voice">
+  <meta name="twitter:description" content="Connect OpenAI API keys or ChatGPT/Codex sign-ins in CodeNomad v2.1.2 for coding agents, multi-account quota rotation, and gpt-live-transcribe voice dictation.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use OpenAI With CodeNomad v2.1.2: Models, Codex Accounts, and Voice",
+  "description": "Connect OpenAI API keys or ChatGPT/Codex sign-ins in CodeNomad v2.1.2 for coding agents, multi-account quota rotation, and gpt-live-transcribe voice dictation.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/openai/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use OpenAI for both coding models and voice dictation in CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Connect OpenAI under Settings -> Providers -> Models for OpenCode agents and under Settings -> Providers -> Voice for dictation, playback, and Realtime voice conversation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does OpenAI Auto-select account rotate between two OpenAI API keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. For OpenAI, Auto-select account switches between Codex subscription sign-ins with readable quota figures, not API keys."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; OpenAI</p>
+        <h1>Use OpenAI With CodeNomad v2.1.2: Models, Codex Accounts, and Voice</h1>
+        <p class="blog-lead">Connect OpenAI API keys or ChatGPT/Codex sign-ins in CodeNomad v2.1.2 for coding agents, multi-account quota rotation, and gpt-live-transcribe voice dictation.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-openai-with-codenomad">Why Use OpenAI With CodeNomad</h3>
+        <p>I connect OpenAI in CodeNomad both for coding models and for voice workflows. OpenCode handles OpenAI API keys and ChatGPT or legacy Codex subscription sign-ins, while CodeNomad's server-level <strong>Voice</strong> settings let me use OpenAI for dictation (including <code>gpt-live-transcribe</code> streaming dictation shipped in <code>v2.1.1+</code>), spoken playback, and <strong>OpenAI Realtime</strong> voice conversation.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>Open <strong>Settings -&gt; Providers</strong>. Under <strong>Models</strong>, choose <strong>OpenAI</strong> in <strong>Select provider</strong> and click <strong>Connect</strong>.</li><li>Choose <strong>API key</strong> or OAuth (<strong>Sign in with ChatGPT</strong> or a Codex sign-in via <strong>Open authorization page</strong>).</li><li>Select your model in a conversation's <strong>Model</strong> selector and adjust <strong>Thinking</strong> if available.</li><li>Optional voice setup: under <strong>Settings -&gt; Providers -&gt; Voice</strong>, connect <strong>OpenAI</strong> with your API key (no open project required), then choose it in <strong>Settings -&gt; Voice</strong>; enter <code>gpt-live-transcribe</code> as the <strong>Transcription model</strong> for live desktop and mobile dictation.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>OpenAI model sign-ins stay on OpenCode and voice API keys stay on the CodeNomad Rust server. Paired Android, iOS, and Web clients reuse both over HTTPS without copying keys to remote devices.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p><strong>Auto-select account</strong> only rotates Codex subscription sign-ins, not API keys or the ChatGPT sign-in method that reports no usage figures (which instead offers <strong>View ChatGPT usage</strong>). <code>gpt-live-transcribe</code> costs more per minute than <code>gpt-transcribe</code> and streams audio while you speak. All model and voice rates come directly from OpenAI on OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Can I use OpenAI for both coding models and voice dictation in CodeNomad?</li></ul>
+        <p><strong>A1:</strong> Yes. Connect OpenAI under <strong>Settings -&gt; Providers -&gt; Models</strong> for OpenCode agents and under <strong>Settings -&gt; Providers -&gt; Voice</strong> for dictation, playback, and Realtime voice conversation.</p>
+        <ul><li><strong>Q2:</strong> Does OpenAI Auto-select account rotate between two OpenAI API keys?</li></ul>
+        <p><strong>A2:</strong> No. For OpenAI, <strong>Auto-select account</strong> switches between Codex subscription sign-ins with readable quota figures, not API keys.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

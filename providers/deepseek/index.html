@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use DeepSeek With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect your DeepSeek API key in CodeNomad v2.1.2 for low-cost coding and reasoning sessions across desktop, Web, Android, and iOS with zero client markup.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/deepseek/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use DeepSeek With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect your DeepSeek API key in CodeNomad v2.1.2 for low-cost coding and reasoning sessions across desktop, Web, Android, and iOS with zero client markup.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/deepseek/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use DeepSeek With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect your DeepSeek API key in CodeNomad v2.1.2 for low-cost coding and reasoning sessions across desktop, Web, Android, and iOS with zero client markup.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use DeepSeek With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect your DeepSeek API key in CodeNomad v2.1.2 for low-cost coding and reasoning sessions across desktop, Web, Android, and iOS with zero client markup.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/deepseek/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I save more than one DeepSeek API key in CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use Add account (+) in Settings -> Providers to save multiple keys and switch the Active account at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the token costs shown under messages my exact DeepSeek invoice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Token cost figures displayed in conversations are local estimates, not your official provider bill."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; DeepSeek</p>
+        <h1>Use DeepSeek With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect your DeepSeek API key in CodeNomad v2.1.2 for low-cost coding and reasoning sessions across desktop, Web, Android, and iOS with zero client markup.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-deepseek-with-codenomad">Why Use DeepSeek With CodeNomad</h3>
+        <p>I connect DeepSeek when I want cost-efficient coding and long reasoning runs inside multi-project tabs and Git worktrees without paying for a wrapper subscription. Because CodeNomad uses OpenCode's built-in provider catalog, DeepSeek works out of the box with a standard API key.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>Open a project folder in CodeNomad and go to <strong>Settings -&gt; Providers</strong>.</li><li>Under <strong>Models</strong>, choose <strong>DeepSeek</strong> in <strong>Select provider</strong>, click <strong>Connect</strong>, and enter your DeepSeek API key.</li><li>If you supply the key via an environment variable on the OpenCode server, it appears as read-only in Settings and is managed in that environment instead.</li><li>In your conversation, open the <strong>Model</strong> selector, pick a DeepSeek model, and set <strong>Thinking</strong> next to the model if the chosen model exposes reasoning levels.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>Your DeepSeek key remains on the OpenCode host. You can start a long refactoring session on Windows, macOS, or Linux and monitor or steer it from Android, iOS, or a remote browser paired over HTTPS.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>OpenCode waits up to ten minutes for DeepSeek response headers by default, which helps during slow reasoning turns, though network timeouts can still occur under heavy API load. Pricing, rate limits, and data retention are governed by DeepSeek; CodeNomad adds no billing layer and requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Can I save more than one DeepSeek API key in CodeNomad?</li></ul>
+        <p><strong>A1:</strong> Yes. Use <strong>Add account</strong> (+) in <strong>Settings -&gt; Providers</strong> to save multiple keys and switch the <strong>Active account</strong> at any time.</p>
+        <ul><li><strong>Q2:</strong> Are the token costs shown under messages my exact DeepSeek invoice?</li></ul>
+        <p><strong>A2:</strong> No. Token cost figures displayed in conversations are local estimates, not your official provider bill.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use LM Studio With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect LM Studio&#x27;s local server on port 1234 to CodeNomad v2.1.2 via OpenCode built-in discovery and access local models from desktop, Web, or mobile.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/lm-studio/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use LM Studio With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect LM Studio&#x27;s local server on port 1234 to CodeNomad v2.1.2 via OpenCode built-in discovery and access local models from desktop, Web, or mobile.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/lm-studio/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use LM Studio With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect LM Studio&#x27;s local server on port 1234 to CodeNomad v2.1.2 via OpenCode built-in discovery and access local models from desktop, Web, or mobile.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use LM Studio With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect LM Studio's local server on port 1234 to CodeNomad v2.1.2 via OpenCode built-in discovery and access local models from desktop, Web, or mobile.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/lm-studio/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which port does OpenCode check for LM Studio by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenCode probes http://127.0.0.1:1234/v1 and reads /api/v1/models automatically when LM Studio's local server is running on the same host."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to expose LM Studio's port to use it from my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Keep LM Studio bound to localhost or your LAN, and pair your phone to CodeNomad via Remote Control or direct HTTPS instead."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; LM Studio</p>
+        <h1>Use LM Studio With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect LM Studio's local server on port 1234 to CodeNomad v2.1.2 via OpenCode built-in discovery and access local models from desktop, Web, or mobile.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-lm-studio-with-codenomad">Why Use LM Studio With CodeNomad</h3>
+        <p>I use LM Studio alongside CodeNomad when I want a graphical model manager for GGUF or MLX weights on Windows, macOS, or Linux, paired with CodeNomad's multi-project tabs, Git worktrees, and encrypted remote phone access. OpenCode discovers LM Studio's local server directly, so there is no middleware or API fee.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>Load a coding model in LM Studio and start its local server on the default endpoint <code>http://127.0.0.1:1234/v1</code>.</li><li>OpenCode <code>v2.6.7+</code> includes built-in local discovery for LM Studio via <code>/api/v1/models</code>, so loaded language models appear in CodeNomad without creating a provider account.</li><li>If LM Studio runs on another machine on your LAN, open <strong>Settings -&gt; Config Files</strong>, edit <code>opencode.jsonc</code>, and set <code>providers.lmstudio.settings.baseURL</code> (for example <code>http://gpu-host:1234/v1</code>).</li><li>Run <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong>, then pick your model in the <strong>Model</strong> selector.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>Because LM Studio talks to OpenCode on the host machine and CodeNomad's Rust server bridges your paired devices over HTTPS, you can prompt your local LM Studio GPU from Android, iOS, or a browser without exposing port <code>1234</code> to the internet.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Context length, tool-calling accuracy, and token speed depend entirely on the model loaded in LM Studio and the context size you configure there. Unloading a model in LM Studio makes it unavailable in active sessions until reloaded. CodeNomad requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Which port does OpenCode check for LM Studio by default?</li></ul>
+        <p><strong>A1:</strong> OpenCode probes <code>http://127.0.0.1:1234/v1</code> and reads <code>/api/v1/models</code> automatically when LM Studio's local server is running on the same host.</p>
+        <ul><li><strong>Q2:</strong> Do I need to expose LM Studio's port to use it from my phone?</li></ul>
+        <p><strong>A2:</strong> No. Keep LM Studio bound to localhost or your LAN, and pair your phone to CodeNomad via Remote Control or direct HTTPS instead.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

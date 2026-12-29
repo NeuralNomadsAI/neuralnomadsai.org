@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Google Vertex AI With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect Google Vertex AI in CodeNomad v2.1.2 via gcloud ADC, service accounts, or OIDC using OpenCode V2&#x27;s unified google-vertex provider ID.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/google-vertex/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use Google Vertex AI With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect Google Vertex AI in CodeNomad v2.1.2 via gcloud ADC, service accounts, or OIDC using OpenCode V2&#x27;s unified google-vertex provider ID.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/google-vertex/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use Google Vertex AI With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect Google Vertex AI in CodeNomad v2.1.2 via gcloud ADC, service accounts, or OIDC using OpenCode V2&#x27;s unified google-vertex provider ID.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use Google Vertex AI With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect Google Vertex AI in CodeNomad v2.1.2 via gcloud ADC, service accounts, or OIDC using OpenCode V2's unified google-vertex provider ID.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/google-vertex/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did my old google-vertex-anthropic config stop working in OpenCode V2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenCode V2 retired google-vertex-anthropic and serves Gemini, Anthropic, and OpenAI-compatible Vertex catalog models through the single google-vertex provider ID."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Google Vertex AI not show up after running gcloud auth application-default login?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenCode also needs a project ID via providers[\"google-vertex\"].settings.project in opencode.jsonc or a supported project environment variable such as GOOGLE_CLOUD_PROJECT."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; Google Vertex AI</p>
+        <h1>Use Google Vertex AI With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect Google Vertex AI in CodeNomad v2.1.2 via gcloud ADC, service accounts, or OIDC using OpenCode V2's unified google-vertex provider ID.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-google-vertex-ai-with-codenomad">Why Use Google Vertex AI With CodeNomad</h3>
+        <p>I connect Google Vertex AI when work requires Google Cloud IAM (<code>roles/aiplatform.user</code>), GCP billing, regional data controls, or access to Gemini and partner catalog models under one cloud contract. OpenCode <code>v2.6.7+</code> unifies Gemini, Anthropic, and OpenAI-compatible Vertex catalog models under the single <code>google-vertex</code> provider ID.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>On the machine running OpenCode, create Application Default Credentials (<code>gcloud auth application-default login</code>), or set <code>GOOGLE_APPLICATION_CREDENTIALS</code> to a service-account JSON file for the OpenCode process.</li><li>Open <strong>Settings -&gt; Config Files</strong> in CodeNomad, edit <code>opencode.jsonc</code>, and configure <code>providers["google-vertex"].settings</code> with your GCP <code>project</code> and <code>location</code> (for example <code>global</code> or <code>us-central1</code>).</li><li>Alternatively, pass <code>GOOGLE_VERTEX_PROJECT</code> (or <code>GOOGLE_CLOUD_PROJECT</code>, <code>GCP_PROJECT</code>, <code>GCLOUD_PROJECT</code>) and <code>GOOGLE_VERTEX_LOCATION</code> (or <code>GOOGLE_CLOUD_LOCATION</code>, <code>VERTEX_LOCATION</code>) to the OpenCode server.</li><li>Click <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong>, then pick a <code>google-vertex</code> model in the <strong>Model</strong> selector.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>ADC credentials and service-account files stay on the host computer. Any paired desktop, Web, Android, or iOS client drives agents over end-to-end encrypted HTTPS without storing GCP credentials on the phone.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>ADC alone does not activate <code>google-vertex</code> without a resolvable GCP project. The retired OpenCode V1 <code>google-vertex-anthropic</code> provider ID is unavailable in OpenCode V2; use <code>google-vertex</code> instead. Location defaults to <code>global</code>, which serves the widest catalog, while regional endpoints may restrict available models. CodeNomad requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Why did my old google-vertex-anthropic config stop working in OpenCode V2?</li></ul>
+        <p><strong>A1:</strong> OpenCode V2 retired <code>google-vertex-anthropic</code> and serves Gemini, Anthropic, and OpenAI-compatible Vertex catalog models through the single <code>google-vertex</code> provider ID.</p>
+        <ul><li><strong>Q2:</strong> Why does Google Vertex AI not show up after running gcloud auth application-default login?</li></ul>
+        <p><strong>A2:</strong> OpenCode also needs a project ID via <code>providers["google-vertex"].settings.project</code> in <code>opencode.jsonc</code> or a supported project environment variable such as <code>GOOGLE_CLOUD_PROJECT</code>.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

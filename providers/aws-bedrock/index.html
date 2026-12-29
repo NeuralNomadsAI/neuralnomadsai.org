@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Amazon Bedrock With CodeNomad v2.1.2 and OpenCode v2.6.7+ | NeuralNomadsAI</title>
+  <meta name="description" content="Connect Amazon Bedrock to CodeNomad v2.1.2 using AWS SSO profiles, IAM credential chains, VPC endpoints, or bearer tokens with zero credentials on mobile.">
+  <link rel="canonical" href="https://neuralnomadsai.org/providers/aws-bedrock/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use Amazon Bedrock With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta property="og:description" content="Connect Amazon Bedrock to CodeNomad v2.1.2 using AWS SSO profiles, IAM credential chains, VPC endpoints, or bearer tokens with zero credentials on mobile.">
+  <meta property="og:url" content="https://neuralnomadsai.org/providers/aws-bedrock/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use Amazon Bedrock With CodeNomad v2.1.2 and OpenCode v2.6.7+">
+  <meta name="twitter:description" content="Connect Amazon Bedrock to CodeNomad v2.1.2 using AWS SSO profiles, IAM credential chains, VPC endpoints, or bearer tokens with zero credentials on mobile.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use Amazon Bedrock With CodeNomad v2.1.2 and OpenCode v2.6.7+",
+  "description": "Connect Amazon Bedrock to CodeNomad v2.1.2 using AWS SSO profiles, IAM credential chains, VPC endpoints, or bearer tokens with zero credentials on mobile.",
+  "author": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "mainEntityOfPage": "https://neuralnomadsai.org/providers/aws-bedrock/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "NeuralNomadsAI",
+    "url": "https://neuralnomadsai.org/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Amazon Bedrock not appear in my Model selector after setting AWS_REGION?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenCode only activates amazon-bedrock when a named profile, AWS_PROFILE, AWS_ACCESS_KEY_ID, web identity, container credential URI, or AWS_BEARER_TOKEN_BEDROCK is present."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can CodeNomad route Bedrock calls through an AWS PrivateLink VPC endpoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set settings.baseURL under providers[\"amazon-bedrock\"] in opencode.jsonc while keeping your AWS profile and region."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Provider Guide &middot; Amazon Bedrock</p>
+        <h1>Use Amazon Bedrock With CodeNomad v2.1.2 and OpenCode v2.6.7+</h1>
+        <p class="blog-lead">Connect Amazon Bedrock to CodeNomad v2.1.2 using AWS SSO profiles, IAM credential chains, VPC endpoints, or bearer tokens with zero credentials on mobile.</p>
+        <div class="blog-meta">
+          <time datetime="2026-12-29">Updated 2026-12-29</time>
+          <span>Verified on CodeNomad v2.1.2 / OpenCode v2.6.7+</span>
+          <span><a href="../">All 12 providers</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+        <h3 id="why-use-amazon-bedrock-with-codenomad">Why Use Amazon Bedrock With CodeNomad</h3>
+        <p>I use Amazon Bedrock with CodeNomad when code and prompts must stay inside an AWS account under IAM policies, AWS SSO, or private VPC endpoints. OpenCode uses the standard AWS credential chain on the host computer, while CodeNomad gives you multi-project workspaces, Git worktrees, and optional paired mobile oversight.</p>
+        <h3 id="setup-in-codenomad-v2-1-2-opencode-v2-6-7">Setup in CodeNomad v2.1.2 + OpenCode v2.6.7+</h3>
+        <ol><li>Configure and sign in to a named AWS profile on the host running OpenCode (<code>aws configure sso --profile work</code> and <code>aws sso login --profile work</code>), or supply <code>AWS_PROFILE</code>, <code>AWS_ACCESS_KEY_ID</code>, web identity, container credentials, or <code>AWS_BEARER_TOKEN_BEDROCK</code> to the OpenCode server.</li><li>Open <strong>Settings -&gt; Config Files</strong> in CodeNomad, edit <code>opencode.jsonc</code>, and set <code>providers["amazon-bedrock"].settings</code> with your <code>profile</code> and <code>region</code> (and <code>baseURL</code> if routing through a private VPC endpoint).</li><li>Click <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong>.</li><li>Pick a Bedrock model in the <strong>Model</strong> selector and add it to favorites.</li></ol>
+        <h3 id="desktop-mobile-and-remote-notes">Desktop, Mobile, and Remote Notes</h3>
+        <p>AWS SSO tokens and IAM credentials remain exclusively on the host machine running OpenCode. Paired Android, iOS, and Web clients connect to <code>codenomad-rs</code> over HTTPS without ever holding AWS keys; administrators can disable Remote Control host-wide via <code>CODENOMAD_REMOTE_CONTROL=disabled</code>.</p>
+        <h3 id="honest-caveats">Honest Caveats</h3>
+        <p>Setting <code>AWS_REGION</code> alone does not activate Amazon Bedrock in OpenCode; a valid profile, credential-chain input, or <code>AWS_BEARER_TOKEN_BEDROCK</code> is required (without an explicit region, OpenCode falls back to <code>AWS_REGION</code>, <code>AWS_DEFAULT_REGION</code>, then <code>us-east-1</code>). Model access and billing depend on your AWS account region and quotas. CodeNomad requires OpenCode <code>v2.6.7+</code>.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul><li><strong>Q1:</strong> Why does Amazon Bedrock not appear in my Model selector after setting AWS_REGION?</li></ul>
+        <p><strong>A1:</strong> OpenCode only activates <code>amazon-bedrock</code> when a named <code>profile</code>, <code>AWS_PROFILE</code>, <code>AWS_ACCESS_KEY_ID</code>, web identity, container credential URI, or <code>AWS_BEARER_TOKEN_BEDROCK</code> is present.</p>
+        <ul><li><strong>Q2:</strong> Can CodeNomad route Bedrock calls through an AWS PrivateLink VPC endpoint?</li></ul>
+        <p><strong>A2:</strong> Yes. Set <code>settings.baseURL</code> under <code>providers["amazon-bedrock"]</code> in <code>opencode.jsonc</code> while keeping your AWS <code>profile</code> and <code>region</code>.</p>
+        </div>
+      </div>
+
+      <div class="article-foot">
+        <a href="../">&larr; All model providers</a>
+        <a href="https://codenomad.neuralnomadsai.org/en/providers">CodeNomad providers docs &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>
