@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Coding Agent Harness Cost Calculator: BYOK, Local GPU, and Flat-Rate Plans | NeuralNomadsAI</title>
+  <meta name="description" content="Estimate monthly and annual AI coding agent costs with editable token rates, prompt caching, harness context overhead, local GPU electricity, and flat-rate plan break-even. 100% client-side, built for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="canonical" href="https://neuralnomadsai.org/tools/harness-cost-calculator/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Coding Agent Harness Cost Calculator: BYOK, Local GPU, and Flat-Rate Plans">
+  <meta property="og:description" content="Client-side token cost estimator comparing direct BYOK APIs, local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with prompt caching and context overhead.">
+  <meta property="og:url" content="https://neuralnomadsai.org/tools/harness-cost-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Coding Agent Harness Cost Calculator: BYOK, Local GPU, and Flat-Rate Plans">
+  <meta name="twitter:description" content="Compare direct BYOK, local GPU ($0 API), and flat-rate subscriptions with editable presets, prompt cache hits, and harness context multipliers.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Coding Agent Harness Cost Calculator",
+    "url": "https://neuralnomadsai.org/tools/harness-cost-calculator/",
+    "description": "Client-side calculator to estimate monthly and annual AI coding agent spend across direct BYOK APIs, local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with editable token rates, prompt caching, and harness context overhead.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "softwareVersion": "1.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "CodeNomad",
+      "softwareVersion": "2.1.2",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://codenomad.neuralnomadsai.org/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the harness context overhead factor in AI coding agents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every coding agent harness sends more than your raw prompt: system instructions, MCP tool schemas, repository excerpts, file diffs, and multi-turn conversation history all add input tokens. The context factor (from 1.0x neutral up to 2.5x) lets you model how much your agent loop expands input token volume before applying prompt caching."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does prompt caching affect monthly BYOK API spend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In multi-turn coding sessions, repeated prefixes such as system prompts, tool definitions, and unchanged files can be served from a provider's prompt cache at a lower per-million-token rate. Increasing the cache hit percentage shifts effective input tokens from the uncached rate to the cached input rate, which often cuts input cost substantially on long sessions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does CodeNomad charge a subscription fee or add markup on BYOK API keys?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. CodeNomad v2.1.2 is free, MIT-licensed open-source software that connects directly to your OpenCode v2.6.7+ service with zero OpenCode plugin and zero intermediary billing. Your API keys, OAuth sign-ins, and cloud IAM credentials stay on your host OpenCode server, and you pay your chosen model provider directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do local GPU runtimes like Ollama, LM Studio, and vLLM compare in this calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Local runtimes incur $0 in per-token API spend. This calculator lets you add an optional electricity estimate based on extra workstation wattage, active inference minutes per session, and your local kWh rate. Hardware purchase or depreciation costs are intentionally excluded so you can compare ongoing operating cost cleanly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the calculator presets or CodeNomad Usage figures my exact provider bill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Model prices change frequently, so every preset in this calculator is an indicative editable baseline that you should verify against your provider's current pricing page. Similarly, the Usage panel in CodeNomad reports provider quota windows and token figures for visibility, and token costs shown under messages are estimates rather than your vendor invoice."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .calc-app {
+      padding-block: clamp(32px, 4vw, 52px) clamp(56px, 7vw, 88px);
+    }
+    .calc-app strong {
+      letter-spacing: normal;
+      text-transform: none;
+      font-size: inherit;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .calc-notice {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      padding: 14px 18px;
+      font-size: .92rem;
+      color: var(--secondary);
+      margin-bottom: 28px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .calc-panel {
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: var(--paper);
+    }
+    .calc-panel + .calc-panel {
+      margin-top: 20px;
+    }
+    .calc-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .calc-fieldset + .calc-fieldset {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .calc-fieldset legend {
+      font: 400 1.35rem/1.2 var(--serif);
+      color: var(--ink);
+      margin-bottom: 14px;
+      padding: 0;
+    }
+    .calc-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+    }
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calc-field.full {
+      grid-column: 1 / -1;
+    }
+    .calc-field label {
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .calc-field label span {
+      color: var(--secondary);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      font: 500 .95rem/1.4 Manrope, sans-serif;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 1px solid var(--code-border);
+      padding: 9px 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-field input[type="range"] {
+      padding: 4px 0;
+      background: transparent;
+      border: 0;
+      accent-color: var(--bronze);
+    }
+    .calc-hint {
+      font-size: .8rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+    .calc-profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .calc-btn {
+      font: 600 .84rem/1.2 Manrope, sans-serif;
+      color: var(--ink);
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .calc-btn:hover {
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+    .calc-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+    .calc-btn-primary {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: var(--paper);
+    }
+    .calc-btn-primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+    .calc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .calc-status {
+      font-size: .84rem;
+      color: var(--bronze);
+      min-height: 1.2em;
+    }
+    .calc-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .calc-card {
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+      background: #fffdf9;
+    }
+    .calc-card-accent {
+      border-color: var(--bronze);
+    }
+    .calc-card-label {
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .calc-card-value {
+      font: 400 clamp(1.65rem, 2.5vw, 2.25rem)/1.12 var(--serif);
+      color: var(--ink);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-card-sub {
+      font-size: .86rem;
+      color: var(--secondary);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-breakdown {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+      background: var(--code-bg);
+      font-size: .88rem;
+    }
+    .calc-breakdown h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    .calc-formula {
+      font-family: var(--mono);
+      font-size: .82rem;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin: 10px 0 0;
+    }
+    .calc-section {
+      margin-top: 44px;
+    }
+    .calc-section h2 {
+      font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+      margin-bottom: 10px;
+    }
+    .calc-table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: #fffdf9;
+    }
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-table th,
+    .calc-table td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .calc-table th {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      background: var(--code-bg);
+    }
+    .calc-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .calc-table tr.is-active td {
+      background: #f5efe3;
+    }
+    .calc-table td a {
+      color: var(--bronze);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    .calc-table .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .calc-mini-btn {
+      font: 600 .78rem/1.2 Manrope, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--code-border);
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .calc-mini-btn:hover {
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+    .calc-faq {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .calc-faq details {
+      border-bottom: 1px solid var(--line);
+      padding-block: 16px;
+    }
+    .calc-faq summary {
+      font: 400 1.2rem/1.3 var(--serif);
+      color: var(--ink);
+    }
+    .calc-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .calc-link-card {
+      border: 1px solid var(--line);
+      padding: 16px;
+      background: #fffdf9;
+      display: block;
+    }
+    .calc-link-card:hover {
+      border-color: var(--bronze);
+    }
+    .calc-link-card span {
+      display: block;
+      font-size: .78rem;
+      color: var(--bronze);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    @media (max-width: 960px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-links {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .calc-fields,
+      .calc-kpis {
+        grid-template-columns: 1fr;
+      }
+      .calc-panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="../../providers/">Providers</a>
+      <a href="../../changelog/">Changelog</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <div class="blog-head">
+        <p class="label">Interactive Tool</p>
+        <h1>AI Coding Agent Harness Cost Calculator</h1>
+        <p class="blog-lead">I built this client-side estimator to compare monthly and annual spend across direct BYOK APIs, local GPU runtimes, and flat-rate subscriptions. Model prompt caching, harness context growth, and overage markups with your own token rates.</p>
+        <div class="blog-meta">
+          <span>Baseline: CodeNomad v2.1.2 (MIT) + OpenCode v2.6.7+</span>
+          <span>100% browser-side, zero tracking</span>
+          <a href="../../providers/">12 Provider Setup Guides</a>
+          <a href="https://codenomad.neuralnomadsai.org/en/providers">Official Providers Help</a>
+        </div>
+      </div>
+
+      <div class="calc-app">
+        <div class="calc-notice">
+          <strong>Pricing note:</strong> Model pricing changes frequently. Every preset below is an <strong>indicative editable preset</strong>, not a guaranteed vendor quote. Edit the per-1M-token rates to match your current provider billing page or invoice. CodeNomad itself is free and MIT-licensed ($0 client fee, 0% markup on API keys).
+        </div>
+
+        <div class="calc-grid">
+          <form id="calc-form" class="calc-panel" novalidate>
+            <fieldset class="calc-fieldset">
+              <legend>1. Workload and Harness Context</legend>
+              <div class="calc-fields">
+                <div class="calc-field">
+                  <label for="sessions-per-day">Sessions / working day</label>
+                  <input id="sessions-per-day" name="spd" type="number" min="1" max="100" step="1" value="6">
+                </div>
+                <div class="calc-field">
+                  <label for="days-per-month">Working days / month</label>
+                  <input id="days-per-month" name="dpm" type="number" min="1" max="31" step="1" value="22">
+                </div>
+                <div class="calc-field">
+                  <label for="input-k">Base input tokens / session (k)</label>
+                  <input id="input-k" name="in" type="number" min="5" max="5000" step="5" value="180">
+                  <span class="calc-hint">180 = 180,000 input tokens before harness overhead.</span>
+                </div>
+                <div class="calc-field">
+                  <label for="output-k">Output tokens / session (k)</label>
+                  <input id="output-k" name="out" type="number" min="0.5" max="500" step="0.5" value="12">
+                  <span class="calc-hint">12 = 12,000 generated tokens per session.</span>
+                </div>
+                <div class="calc-field full">
+                  <label for="cache-hit">Prompt cache hit rate <span id="cache-hit-label">60%</span></label>
+                  <input id="cache-hit" name="ch" type="range" min="0" max="95" step="5" value="60">
+                  <span class="calc-hint">Share of effective input tokens served from prompt cache on multi-turn loops.</span>
+                </div>
+                <div class="calc-field full">
+                  <label for="context-factor">Harness context overhead factor <span id="context-factor-label">1.00x</span></label>
+                  <input id="context-factor" name="cf" type="range" min="1" max="2.5" step="0.05" value="1">
+                  <div class="calc-profiles" role="group" aria-label="Context overhead profiles">
+                    <button type="button" class="calc-btn" data-cf="1" aria-pressed="true">Compact context (1.0x)</button>
+                    <button type="button" class="calc-btn" data-cf="1.5" aria-pressed="false">Medium repo loop (1.5x)</button>
+                    <button type="button" class="calc-btn" data-cf="2" aria-pressed="false">Heavy multi-turn / tool loop (2.0x)</button>
+                  </div>
+                  <span class="calc-hint">Multiplies input tokens for system prompts, MCP tool schemas, and file re-reads. Default is 1.0x neutral.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-fieldset">
+              <legend>2. BYOK Provider Rates (Indicative Editable Presets)</legend>
+              <div class="calc-fields">
+                <div class="calc-field full">
+                  <label for="provider-preset">Indicative preset</label>
+                  <select id="provider-preset" name="pr"></select>
+                  <span id="preset-note" class="calc-hint"></span>
+                </div>
+                <div class="calc-field">
+                  <label for="rate-input">Uncached input ($/1M)</label>
+                  <input id="rate-input" name="ir" type="number" min="0" max="200" step="0.01" value="3.00">
+                </div>
+                <div class="calc-field">
+                  <label for="rate-cached">Cached input ($/1M)</label>
+                  <input id="rate-cached" name="cr" type="number" min="0" max="200" step="0.01" value="0.30">
+                </div>
+                <div class="calc-field full">
+                  <label for="rate-output">Output tokens ($/1M)</label>
+                  <input id="rate-output" name="or" type="number" min="0" max="500" step="0.01" value="15.00">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-fieldset">
+              <legend>3. Reference Flat-Rate Plan and Local GPU Power</legend>
+              <div class="calc-fields">
+                <div class="calc-field">
+                  <label for="plan-monthly">Flat-rate subscription ($/mo)</label>
+                  <input id="plan-monthly" name="pm" type="number" min="0" max="1000" step="1" value="20">
+                </div>
+                <div class="calc-field">
+                  <label for="plan-included">Included token value ($/mo)</label>
+                  <input id="plan-included" name="pi" type="number" min="0" max="2000" step="1" value="20">
+                </div>
+                <div class="calc-field full">
+                  <label for="plan-markup">Overage or intermediary markup (%)</label>
+                  <input id="plan-markup" name="mk" type="number" min="0" max="200" step="1" value="20">
+                  <span class="calc-hint">Applied only to monthly usage exceeding the included token value. Set fee and included value to 0 to model a pure markup proxy.</span>
+                </div>
+                <div class="calc-field">
+                  <label for="gpu-watts">Local GPU extra draw (W)</label>
+                  <input id="gpu-watts" name="gw" type="number" min="0" max="1500" step="10" value="250">
+                </div>
+                <div class="calc-field">
+                  <label for="active-mins">Active inference (min/session)</label>
+                  <input id="active-mins" name="am" type="number" min="0" max="60" step="0.5" value="4">
+                </div>
+                <div class="calc-field full">
+                  <label for="kwh-price">Electricity tariff ($/kWh)</label>
+                  <input id="kwh-price" name="kw" type="number" min="0" max="1" step="0.01" value="0.18">
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="calc-actions">
+              <button type="button" id="copy-link-btn" class="calc-btn calc-btn-primary">Copy shareable link</button>
+              <button type="button" id="reset-btn" class="calc-btn">Reset defaults</button>
+              <span id="calc-status" class="calc-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div>
+            <section aria-label="Estimated cost summary" aria-live="polite">
+              <div class="calc-kpis">
+                <div class="calc-card calc-card-accent">
+                  <div class="calc-card-label">Direct BYOK (CodeNomad)</div>
+                  <div class="calc-card-value" id="kpi-byok-month">$0.00 / mo</div>
+                  <div class="calc-card-sub" id="kpi-byok-sub">$0.00 / yr | $0.000 / session</div>
+                </div>
+                <div class="calc-card">
+                  <div class="calc-card-label">Local GPU (Ollama / LM Studio / vLLM)</div>
+                  <div class="calc-card-value" id="kpi-local-month">$0.00 / mo</div>
+                  <div class="calc-card-sub" id="kpi-local-sub">$0 API + $0.00 power / mo</div>
+                </div>
+                <div class="calc-card">
+                  <div class="calc-card-label">Flat-Rate Plan + Overage</div>
+                  <div class="calc-card-value" id="kpi-plan-month">$0.00 / mo</div>
+                  <div class="calc-card-sub" id="kpi-plan-sub">$0.00 / yr | delta vs BYOK</div>
+                </div>
+                <div class="calc-card">
+                  <div class="calc-card-label">BYOK Break-Even</div>
+                  <div class="calc-card-value" id="kpi-breakeven">0 sessions / mo</div>
+                  <div class="calc-card-sub" id="kpi-breakeven-sub">Modeled workload: 0 sessions / mo</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="calc-breakdown" aria-label="Transparent formula breakdown">
+              <h2>Live Formula Breakdown</h2>
+              <p>Every figure comes directly from your current inputs with zero hidden fees or telemetry.</p>
+              <pre id="formula-breakdown" class="calc-formula"></pre>
+            </section>
+          </div>
+        </div>
+
+        <section class="calc-section" aria-labelledby="comparison-heading">
+          <h2 id="comparison-heading">Indicative Provider Comparison (Sorted by Monthly Cost)</h2>
+          <p>Sorted ascending for your current workload, cache hit rate, and context overhead. Every row uses editable indicative rates and links directly to its CodeNomad v2.1.2 + OpenCode v2.6.7+ setup guide.</p>
+          <div class="calc-table-wrap">
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Provider (Indicative Preset)</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Rates ($/1M: In / Cache / Out)</th>
+                  <th scope="col" class="num">Est. / Month</th>
+                  <th scope="col" class="num">Est. / Year</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Setup Guide</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="calc-section" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="calc-faq">
+            <details open>
+              <summary>What is the harness context overhead factor in AI coding agents?</summary>
+              <p>Every coding agent harness sends more than your typed prompt: system instructions, MCP tool definitions, repository context, diffs, and prior turns all consume input tokens. The neutral default is 1.0x; raising it to 1.5x or 2.0x models heavier multi-turn and tool-calling loops before prompt caching is applied.</p>
+            </details>
+            <details>
+              <summary>How does prompt caching affect monthly BYOK API spend?</summary>
+              <p>Multi-turn coding sessions repeat stable prefixes such as system instructions, tool schemas, and unchanged files. On providers that support prompt caching, cache hits bill at a lower per-million-token input rate, shifting spend from uncached input to cached input.</p>
+            </details>
+            <details>
+              <summary>Does CodeNomad charge a subscription fee or add markup on BYOK API keys?</summary>
+              <p>No. CodeNomad v2.1.2 is free and MIT-licensed. It connects directly to your OpenCode v2.6.7+ server with zero OpenCode plugin and zero intermediary billing. Credentials remain on your host OpenCode server, and you pay your provider directly.</p>
+            </details>
+            <details>
+              <summary>How do local GPU runtimes like Ollama, LM Studio, and vLLM compare?</summary>
+              <p>Local runtimes have $0 per-token API spend. The optional electricity fields let you estimate monthly power cost from extra GPU wattage, active generation minutes per session, and your kWh rate. Hardware purchase and depreciation are excluded because workstation hardware varies widely.</p>
+            </details>
+            <details>
+              <summary>Are these presets or CodeNomad's Usage panel my exact provider invoice?</summary>
+              <p>No. Provider pricing changes often, so every preset here is an indicative editable baseline. Inside CodeNomad, the Usage panel displays provider quota windows and token figures for visibility, and token costs shown under messages are estimates rather than your vendor invoice.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="calc-section" aria-labelledby="next-steps-heading">
+          <h2 id="next-steps-heading">Connect Your Providers in CodeNomad</h2>
+          <p>CodeNomad v2.1.2 runs on Windows, macOS (Apple Silicon and Intel x64), Linux, Web, Android, and iOS with zero OpenCode plugin.</p>
+          <div class="calc-links">
+            <a class="calc-link-card" href="../../providers/">
+              <strong>Model Providers Hub</strong>
+              <p>Browse all 12 local, BYOK router, and enterprise IAM provider guides for CodeNomad v2.1.2.</p>
+              <span>Open /providers/ &nearr;</span>
+            </a>
+            <a class="calc-link-card" href="../../compare/">
+              <strong>Compare OpenCode Clients</strong>
+              <p>Side-by-side factual comparison of OpenCode clients, architecture, remote access, and packaging.</p>
+              <span>Open /compare/ &nearr;</span>
+            </a>
+            <a class="calc-link-card" href="https://codenomad.neuralnomadsai.org/en/providers">
+              <strong>Official Providers Help</strong>
+              <p>Multi-account quota switching, Auto-select account, Usage panels, web search, voice, and images.</p>
+              <span>Read docs &nearr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="article-foot">
+        <a href="../../providers/">&larr; Browse all 12 provider guides</a>
+        <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2">CodeNomad v2.1.2 release &nearr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PRESETS = [
+        {
+          id: "ollama",
+          name: "Ollama (Local GPU)",
+          category: "Local runtime",
+          slug: "ollama",
+          guideUrl: "../../providers/ollama/",
+          isLocal: true,
+          inputRate: 0,
+          cachedInputRate: 0,
+          outputRate: 0,
+          note: "Local runtime on port 11434 ($0 API spend; optional GPU electricity modeled separately)."
+        },
+        {
+          id: "lm-studio",
+          name: "LM Studio (Local GPU)",
+          category: "Local runtime",
+          slug: "lm-studio",
+          guideUrl: "../../providers/lm-studio/",
+          isLocal: true,
+          inputRate: 0,
+          cachedInputRate: 0,
+          outputRate: 0,
+          note: "Local GGUF/MLX server on port 1234 ($0 API spend; optional GPU electricity modeled separately)."
+        },
+        {
+          id: "vllm",
+          name: "vLLM (Self-hosted GPU)",
+          category: "Local runtime",
+          slug: "vllm",
+          guideUrl: "../../providers/vllm/",
+          isLocal: true,
+          inputRate: 0,
+          cachedInputRate: 0,
+          outputRate: 0,
+          note: "Self-hosted OpenAI-compatible GPU server on port 8000 ($0 API spend)."
+        },
+        {
+          id: "deepseek",
+          name: "DeepSeek (Indicative API tier)",
+          category: "Cloud BYOK",
+          slug: "deepseek",
+          guideUrl: "../../providers/deepseek/",
+          isLocal: false,
+          inputRate: 0.28,
+          cachedInputRate: 0.03,
+          outputRate: 0.42,
+          note: "Indicative editable baseline for DeepSeek direct BYOK API. Verify current rates before budgeting."
+        },
+        {
+          id: "mistral",
+          name: "Mistral (Indicative coding tier)",
+          category: "Cloud BYOK",
+          slug: "mistral",
+          guideUrl: "../../providers/mistral/",
+          isLocal: false,
+          inputRate: 0.30,
+          cachedInputRate: 0.30,
+          outputRate: 0.90,
+          note: "Indicative editable baseline for Mistral coding API models. Verify current rates before budgeting."
+        },
+        {
+          id: "gemini",
+          name: "Google Gemini (Indicative mid-tier)",
+          category: "Cloud BYOK",
+          slug: "gemini",
+          guideUrl: "../../providers/gemini/",
+          isLocal: false,
+          inputRate: 1.25,
+          cachedInputRate: 0.31,
+          outputRate: 10.00,
+          note: "Indicative editable baseline for Gemini API. Verify current tier and context-window pricing."
+        },
+        {
+          id: "google-vertex",
+          name: "Google Vertex AI (Indicative GCP IAM)",
+          category: "Enterprise cloud",
+          slug: "google-vertex",
+          guideUrl: "../../providers/google-vertex/",
+          isLocal: false,
+          inputRate: 1.25,
+          cachedInputRate: 0.31,
+          outputRate: 10.00,
+          note: "Indicative editable baseline for Vertex AI under GCP IAM billing. Check regional and partner model rates."
+        },
+        {
+          id: "openrouter",
+          name: "OpenRouter (Indicative multi-model)",
+          category: "Router / Gateway",
+          slug: "openrouter",
+          guideUrl: "../../providers/openrouter/",
+          isLocal: false,
+          inputRate: 1.50,
+          cachedInputRate: 0.30,
+          outputRate: 6.00,
+          note: "Indicative editable baseline for OpenRouter BYOK routing (actual rate depends on selected upstream model)."
+        },
+        {
+          id: "litellm",
+          name: "LiteLLM Proxy (Indicative gateway)",
+          category: "Router / Gateway",
+          slug: "litellm",
+          guideUrl: "../../providers/litellm/",
+          isLocal: false,
+          inputRate: 2.00,
+          cachedInputRate: 0.40,
+          outputRate: 8.00,
+          note: "Indicative editable baseline for a team LiteLLM proxy routing to upstream cloud models."
+        },
+        {
+          id: "openai",
+          name: "OpenAI (Indicative frontier tier)",
+          category: "Cloud BYOK",
+          slug: "openai",
+          guideUrl: "../../providers/openai/",
+          isLocal: false,
+          inputRate: 2.50,
+          cachedInputRate: 0.63,
+          outputRate: 10.00,
+          note: "Indicative editable baseline for OpenAI direct API. Verify current model family rates on OpenAI pricing."
+        },
+        {
+          id: "anthropic",
+          name: "Anthropic (Indicative balanced tier)",
+          category: "Cloud BYOK",
+          slug: "anthropic",
+          guideUrl: "../../providers/anthropic/",
+          isLocal: false,
+          inputRate: 3.00,
+          cachedInputRate: 0.30,
+          outputRate: 15.00,
+          note: "Indicative editable baseline for Anthropic direct API with prompt caching. Verify current model pricing."
+        },
+        {
+          id: "aws-bedrock",
+          name: "Amazon Bedrock (Indicative AWS IAM)",
+          category: "Enterprise cloud",
+          slug: "aws-bedrock",
+          guideUrl: "../../providers/aws-bedrock/",
+          isLocal: false,
+          inputRate: 3.00,
+          cachedInputRate: 0.30,
+          outputRate: 15.00,
+          note: "Indicative editable baseline for Bedrock on-demand IAM inference. Check region and model pricing."
+        }
+      ];
+
+      var DEFAULTS = {
+        sessionsPerDay: 6,
+        daysPerMonth: 22,
+        inputK: 180,
+        outputK: 12,
+        cacheHitPct: 60,
+        contextFactor: 1.0,
+        presetId: "anthropic",
+        inputRate: 3.0,
+        cachedInputRate: 0.3,
+        outputRate: 15.0,
+        planMonthlyUsd: 20,
+        planIncludedUsd: 20,
+        planMarkupPct: 20,
+        gpuWatts: 250,
+        activeMinutesPerSession: 4,
+        kwhPriceUsd: 0.18
+      };
+
+      function clampNumber(value, min, max, fallback) {
+        var n = typeof value === "number" ? value : parseFloat(value);
+        if (!Number.isFinite(n)) return fallback;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      function normalizeState(raw) {
+        var s = raw || {};
+        var presetId = typeof s.presetId === "string" ? s.presetId : DEFAULTS.presetId;
+        var validPreset = presetId === "custom" || PRESETS.some(function (p) { return p.id === presetId; });
+        return {
+          sessionsPerDay: Math.round(clampNumber(s.sessionsPerDay, 1, 100, DEFAULTS.sessionsPerDay)),
+          daysPerMonth: Math.round(clampNumber(s.daysPerMonth, 1, 31, DEFAULTS.daysPerMonth)),
+          inputK: clampNumber(s.inputK, 5, 5000, DEFAULTS.inputK),
+          outputK: clampNumber(s.outputK, 0.5, 500, DEFAULTS.outputK),
+          cacheHitPct: clampNumber(s.cacheHitPct, 0, 95, DEFAULTS.cacheHitPct),
+          contextFactor: clampNumber(s.contextFactor, 1, 2.5, DEFAULTS.contextFactor),
+          presetId: validPreset ? presetId : DEFAULTS.presetId,
+          inputRate: clampNumber(s.inputRate, 0, 200, DEFAULTS.inputRate),
+          cachedInputRate: clampNumber(s.cachedInputRate, 0, 200, DEFAULTS.cachedInputRate),
+          outputRate: clampNumber(s.outputRate, 0, 500, DEFAULTS.outputRate),
+          planMonthlyUsd: clampNumber(s.planMonthlyUsd, 0, 1000, DEFAULTS.planMonthlyUsd),
+          planIncludedUsd: clampNumber(s.planIncludedUsd, 0, 2000, DEFAULTS.planIncludedUsd),
+          planMarkupPct: clampNumber(s.planMarkupPct, 0, 200, DEFAULTS.planMarkupPct),
+          gpuWatts: clampNumber(s.gpuWatts, 0, 1500, DEFAULTS.gpuWatts),
+          activeMinutesPerSession: clampNumber(s.activeMinutesPerSession, 0, 60, DEFAULTS.activeMinutesPerSession),
+          kwhPriceUsd: clampNumber(s.kwhPriceUsd, 0, 1, DEFAULTS.kwhPriceUsd)
+        };
+      }
+
+      function computeTokenCostForRates(tokens, rates) {
+        var uncachedCost = (tokens.uncachedInputTokens / 1e6) * rates.inputRate;
+        var cachedCost = (tokens.cachedInputTokens / 1e6) * rates.cachedInputRate;
+        var outputCost = (tokens.outputTokens / 1e6) * rates.outputRate;
+        return uncachedCost + cachedCost + outputCost;
+      }
+
+      function calculateHarnessCosts(rawState) {
+        var state = normalizeState(rawState);
+        var monthlySessions = state.sessionsPerDay * state.daysPerMonth;
+        var baseInputTokens = state.inputK * 1000;
+        var effectiveInputTokens = baseInputTokens * state.contextFactor;
+        var cachedInputTokens = effectiveInputTokens * (state.cacheHitPct / 100);
+        var uncachedInputTokens = effectiveInputTokens - cachedInputTokens;
+        var outputTokens = state.outputK * 1000;
+
+        var sessionTokens = {
+          baseInputTokens: baseInputTokens,
+          effectiveInputTokens: effectiveInputTokens,
+          cachedInputTokens: cachedInputTokens,
+          uncachedInputTokens: uncachedInputTokens,
+          outputTokens: outputTokens
+        };
+
+        var byokSessionUsd = computeTokenCostForRates(sessionTokens, state);
+        var byokMonthlyUsd = byokSessionUsd * monthlySessions;
+        var byokAnnualUsd = byokMonthlyUsd * 12;
+
+        var monthlyInferenceHours = (monthlySessions * state.activeMinutesPerSession) / 60;
+        var localPowerMonthlyUsd = (state.gpuWatts / 1000) * monthlyInferenceHours * state.kwhPriceUsd;
+        var localApiMonthlyUsd = 0;
+        var localTotalMonthlyUsd = localApiMonthlyUsd + localPowerMonthlyUsd;
+        var localTotalAnnualUsd = localTotalMonthlyUsd * 12;
+
+        var overageBaseUsd = Math.max(0, byokMonthlyUsd - state.planIncludedUsd);
+        var overageBilledUsd = overageBaseUsd * (1 + state.planMarkupPct / 100);
+        var planMonthlyTotalUsd = state.planMonthlyUsd + overageBilledUsd;
+        var planAnnualTotalUsd = planMonthlyTotalUsd * 12;
+        var monthlyPlanDeltaUsd = planMonthlyTotalUsd - byokMonthlyUsd;
+
+        var breakEvenSessions = byokSessionUsd > 0 ? state.planMonthlyUsd / byokSessionUsd : null;
+
+        var comparisons = PRESETS.map(function (preset) {
+          var rowMonthly = preset.isLocal
+            ? localTotalMonthlyUsd
+            : computeTokenCostForRates(sessionTokens, preset) * monthlySessions;
+          return {
+            id: preset.id,
+            name: preset.name,
+            category: preset.category,
+            slug: preset.slug,
+            guideUrl: preset.guideUrl,
+            isLocal: preset.isLocal,
+            inputRate: preset.inputRate,
+            cachedInputRate: preset.cachedInputRate,
+            outputRate: preset.outputRate,
+            monthlyUsd: rowMonthly,
+            annualUsd: rowMonthly * 12,
+            isActive: state.presetId === preset.id
+          };
+        });
+
+        if (state.presetId === "custom") {
+          comparisons.push({
+            id: "custom",
+            name: "Custom editable rates",
+            category: "Custom BYOK",
+            slug: "",
+            guideUrl: "../../providers/",
+            isLocal: false,
+            inputRate: state.inputRate,
+            cachedInputRate: state.cachedInputRate,
+            outputRate: state.outputRate,
+            monthlyUsd: byokMonthlyUsd,
+            annualUsd: byokAnnualUsd,
+            isActive: true
+          });
+        }
+
+        comparisons.sort(function (a, b) {
+          if (a.monthlyUsd !== b.monthlyUsd) return a.monthlyUsd - b.monthlyUsd;
+          return a.name.localeCompare(b.name);
+        });
+
+        return {
+          state: state,
+          monthlySessions: monthlySessions,
+          sessionTokens: sessionTokens,
+          byokSessionUsd: byokSessionUsd,
+          byokMonthlyUsd: byokMonthlyUsd,
+          byokAnnualUsd: byokAnnualUsd,
+          monthlyInferenceHours: monthlyInferenceHours,
+          localApiMonthlyUsd: localApiMonthlyUsd,
+          localPowerMonthlyUsd: localPowerMonthlyUsd,
+          localTotalMonthlyUsd: localTotalMonthlyUsd,
+          localTotalAnnualUsd: localTotalAnnualUsd,
+          overageBaseUsd: overageBaseUsd,
+          overageBilledUsd: overageBilledUsd,
+          planMonthlyTotalUsd: planMonthlyTotalUsd,
+          planAnnualTotalUsd: planAnnualTotalUsd,
+          monthlyPlanDeltaUsd: monthlyPlanDeltaUsd,
+          breakEvenSessions: breakEvenSessions,
+          comparisons: comparisons
+        };
+      }
+
+      if (typeof globalThis !== "undefined") {
+        globalThis.CodeNomadHarnessCalc = {
+          PRESETS: PRESETS,
+          DEFAULTS: DEFAULTS,
+          normalizeState: normalizeState,
+          calculateHarnessCosts: calculateHarnessCosts
+        };
+      }
+
+      if (typeof document === "undefined") {
+        return;
+      }
+
+      var form = document.getElementById("calc-form");
+      if (!form) {
+        return;
+      }
+
+      var els = {
+        spd: document.getElementById("sessions-per-day"),
+        dpm: document.getElementById("days-per-month"),
+        inputK: document.getElementById("input-k"),
+        outputK: document.getElementById("output-k"),
+        cacheHit: document.getElementById("cache-hit"),
+        cacheHitLabel: document.getElementById("cache-hit-label"),
+        contextFactor: document.getElementById("context-factor"),
+        contextFactorLabel: document.getElementById("context-factor-label"),
+        preset: document.getElementById("provider-preset"),
+        presetNote: document.getElementById("preset-note"),
+        rateInput: document.getElementById("rate-input"),
+        rateCached: document.getElementById("rate-cached"),
+        rateOutput: document.getElementById("rate-output"),
+        planMonthly: document.getElementById("plan-monthly"),
+        planIncluded: document.getElementById("plan-included"),
+        planMarkup: document.getElementById("plan-markup"),
+        gpuWatts: document.getElementById("gpu-watts"),
+        activeMins: document.getElementById("active-mins"),
+        kwhPrice: document.getElementById("kwh-price"),
+        copyBtn: document.getElementById("copy-link-btn"),
+        resetBtn: document.getElementById("reset-btn"),
+        status: document.getElementById("calc-status"),
+        kpiByokMonth: document.getElementById("kpi-byok-month"),
+        kpiByokSub: document.getElementById("kpi-byok-sub"),
+        kpiLocalMonth: document.getElementById("kpi-local-month"),
+        kpiLocalSub: document.getElementById("kpi-local-sub"),
+        kpiPlanMonth: document.getElementById("kpi-plan-month"),
+        kpiPlanSub: document.getElementById("kpi-plan-sub"),
+        kpiBreakeven: document.getElementById("kpi-breakeven"),
+        kpiBreakevenSub: document.getElementById("kpi-breakeven-sub"),
+        formula: document.getElementById("formula-breakdown"),
+        tbody: document.getElementById("comparison-tbody")
+      };
+
+      var profileButtons = Array.prototype.slice.call(document.querySelectorAll("[data-cf]"));
+
+      function formatUsd(value) {
+        return "$" + value.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatSessionUsd(value) {
+        return "$" + value.toLocaleString("en-US", {
+          minimumFractionDigits: 3,
+          maximumFractionDigits: 3
+        });
+      }
+
+      function formatInt(value) {
+        return Math.round(value).toLocaleString("en-US");
+      }
+
+      function populatePresetOptions() {
+        PRESETS.forEach(function (preset) {
+          var opt = document.createElement("option");
+          opt.value = preset.id;
+          opt.textContent = preset.name + " ($" + preset.inputRate.toFixed(2) + " / $" + preset.cachedInputRate.toFixed(2) + " / $" + preset.outputRate.toFixed(2) + ")";
+          els.preset.appendChild(opt);
+        });
+        var customOpt = document.createElement("option");
+        customOpt.value = "custom";
+        customOpt.textContent = "Custom rates (manual edit)";
+        els.preset.appendChild(customOpt);
+      }
+
+      function findPreset(id) {
+        for (var i = 0; i < PRESETS.length; i += 1) {
+          if (PRESETS[i].id === id) return PRESETS[i];
+        }
+        return null;
+      }
+
+      function readStateFromQuery() {
+        var params = new URLSearchParams(window.location.search);
+        if (Array.from(params.keys()).length === 0) {
+          return Object.assign({}, DEFAULTS);
+        }
+        var presetId = params.get("pr") || DEFAULTS.presetId;
+        var matched = findPreset(presetId);
+        return normalizeState({
+          sessionsPerDay: params.has("spd") ? params.get("spd") : DEFAULTS.sessionsPerDay,
+          daysPerMonth: params.has("dpm") ? params.get("dpm") : DEFAULTS.daysPerMonth,
+          inputK: params.has("in") ? params.get("in") : DEFAULTS.inputK,
+          outputK: params.has("out") ? params.get("out") : DEFAULTS.outputK,
+          cacheHitPct: params.has("ch") ? params.get("ch") : DEFAULTS.cacheHitPct,
+          contextFactor: params.has("cf") ? params.get("cf") : DEFAULTS.contextFactor,
+          presetId: presetId,
+          inputRate: params.has("ir") ? params.get("ir") : (matched ? matched.inputRate : DEFAULTS.inputRate),
+          cachedInputRate: params.has("cr") ? params.get("cr") : (matched ? matched.cachedInputRate : DEFAULTS.cachedInputRate),
+          outputRate: params.has("or") ? params.get("or") : (matched ? matched.outputRate : DEFAULTS.outputRate),
+          planMonthlyUsd: params.has("pm") ? params.get("pm") : DEFAULTS.planMonthlyUsd,
+          planIncludedUsd: params.has("pi") ? params.get("pi") : DEFAULTS.planIncludedUsd,
+          planMarkupPct: params.has("mk") ? params.get("mk") : DEFAULTS.planMarkupPct,
+          gpuWatts: params.has("gw") ? params.get("gw") : DEFAULTS.gpuWatts,
+          activeMinutesPerSession: params.has("am") ? params.get("am") : DEFAULTS.activeMinutesPerSession,
+          kwhPriceUsd: params.has("kw") ? params.get("kw") : DEFAULTS.kwhPriceUsd
+        });
+      }
+
+      function writeStateToInputs(state) {
+        els.spd.value = String(state.sessionsPerDay);
+        els.dpm.value = String(state.daysPerMonth);
+        els.inputK.value = String(state.inputK);
+        els.outputK.value = String(state.outputK);
+        els.cacheHit.value = String(state.cacheHitPct);
+        els.contextFactor.value = String(state.contextFactor);
+        els.preset.value = state.presetId;
+        els.rateInput.value = state.inputRate.toFixed(2);
+        els.rateCached.value = state.cachedInputRate.toFixed(2);
+        els.rateOutput.value = state.outputRate.toFixed(2);
+        els.planMonthly.value = String(state.planMonthlyUsd);
+        els.planIncluded.value = String(state.planIncludedUsd);
+        els.planMarkup.value = String(state.planMarkupPct);
+        els.gpuWatts.value = String(state.gpuWatts);
+        els.activeMins.value = String(state.activeMinutesPerSession);
+        els.kwhPrice.value = String(state.kwhPriceUsd);
+      }
+
+      function readStateFromInputs() {
+        return normalizeState({
+          sessionsPerDay: els.spd.value,
+          daysPerMonth: els.dpm.value,
+          inputK: els.inputK.value,
+          outputK: els.outputK.value,
+          cacheHitPct: els.cacheHit.value,
+          contextFactor: els.contextFactor.value,
+          presetId: els.preset.value,
+          inputRate: els.rateInput.value,
+          cachedInputRate: els.rateCached.value,
+          outputRate: els.rateOutput.value,
+          planMonthlyUsd: els.planMonthly.value,
+          planIncludedUsd: els.planIncluded.value,
+          planMarkupPct: els.planMarkup.value,
+          gpuWatts: els.gpuWatts.value,
+          activeMinutesPerSession: els.activeMins.value,
+          kwhPriceUsd: els.kwhPrice.value
+        });
+      }
+
+      function buildShareUrl(state) {
+        var params = new URLSearchParams();
+        params.set("spd", String(state.sessionsPerDay));
+        params.set("dpm", String(state.daysPerMonth));
+        params.set("in", String(state.inputK));
+        params.set("out", String(state.outputK));
+        params.set("ch", String(state.cacheHitPct));
+        params.set("cf", state.contextFactor.toFixed(2));
+        params.set("pr", state.presetId);
+        params.set("ir", state.inputRate.toFixed(2));
+        params.set("cr", state.cachedInputRate.toFixed(2));
+        params.set("or", state.outputRate.toFixed(2));
+        params.set("pm", String(state.planMonthlyUsd));
+        params.set("pi", String(state.planIncludedUsd));
+        params.set("mk", String(state.planMarkupPct));
+        params.set("gw", String(state.gpuWatts));
+        params.set("am", String(state.activeMinutesPerSession));
+        params.set("kw", state.kwhPriceUsd.toFixed(2));
+        return window.location.origin + window.location.pathname + "?" + params.toString();
+      }
+
+      function syncProfileButtons(cf) {
+        profileButtons.forEach(function (btn) {
+          var target = parseFloat(btn.getAttribute("data-cf"));
+          var active = Math.abs(target - cf) < 0.001;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function renderComparisonTable(comparisons) {
+        while (els.tbody.firstChild) {
+          els.tbody.removeChild(els.tbody.firstChild);
+        }
+
+        comparisons.forEach(function (row) {
+          var tr = document.createElement("tr");
+          if (row.isActive) {
+            tr.className = "is-active";
+          }
+
+          var tdName = document.createElement("td");
+          tdName.textContent = row.name;
+
+          var tdCat = document.createElement("td");
+          tdCat.textContent = row.category;
+
+          var tdRates = document.createElement("td");
+          tdRates.textContent = row.isLocal
+            ? "$0.00 API (+ power)"
+            : "$" + row.inputRate.toFixed(2) + " / $" + row.cachedInputRate.toFixed(2) + " / $" + row.outputRate.toFixed(2);
+
+          var tdMonth = document.createElement("td");
+          tdMonth.className = "num";
+          tdMonth.textContent = formatUsd(row.monthlyUsd);
+
+          var tdYear = document.createElement("td");
+          tdYear.className = "num";
+          tdYear.textContent = formatUsd(row.annualUsd);
+
+          var tdAction = document.createElement("td");
+          if (row.id !== "custom") {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "calc-mini-btn";
+            btn.textContent = row.isActive ? "Selected" : "Load rates";
+            btn.setAttribute("data-load-preset", row.id);
+            tdAction.appendChild(btn);
+          } else {
+            tdAction.textContent = "Active";
+          }
+
+          var tdGuide = document.createElement("td");
+          var link = document.createElement("a");
+          link.href = row.guideUrl;
+          link.textContent = row.slug ? "/providers/" + row.slug + "/" : "/providers/";
+          tdGuide.appendChild(link);
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdCat);
+          tr.appendChild(tdRates);
+          tr.appendChild(tdMonth);
+          tr.appendChild(tdYear);
+          tr.appendChild(tdAction);
+          tr.appendChild(tdGuide);
+          els.tbody.appendChild(tr);
+        });
+      }
+
+      function render(state) {
+        var result = calculateHarnessCosts(state);
+        var s = result.state;
+        var preset = findPreset(s.presetId);
+
+        els.cacheHitLabel.textContent = s.cacheHitPct + "%";
+        els.contextFactorLabel.textContent = s.contextFactor.toFixed(2) + "x";
+        syncProfileButtons(s.contextFactor);
+        els.presetNote.textContent = preset
+          ? preset.note
+          : "Custom rates active. Enter any vendor rates from your invoice or pricing table.";
+
+        els.kpiByokMonth.textContent = formatUsd(result.byokMonthlyUsd) + " / mo";
+        els.kpiByokSub.textContent =
+          formatUsd(result.byokAnnualUsd) + " / yr | " + formatSessionUsd(result.byokSessionUsd) + " / session ($0 client fee)";
+
+        els.kpiLocalMonth.textContent = formatUsd(result.localTotalMonthlyUsd) + " / mo";
+        els.kpiLocalSub.textContent =
+          "$0.00 API + " + formatUsd(result.localPowerMonthlyUsd) + " power / mo (" + formatUsd(result.localTotalAnnualUsd) + " / yr)";
+
+        els.kpiPlanMonth.textContent = formatUsd(result.planMonthlyTotalUsd) + " / mo";
+        var deltaText = result.monthlyPlanDeltaUsd >= 0
+          ? "BYOK saves " + formatUsd(result.monthlyPlanDeltaUsd) + "/mo"
+          : "Flat-rate saves " + formatUsd(Math.abs(result.monthlyPlanDeltaUsd)) + "/mo";
+        els.kpiPlanSub.textContent = formatUsd(result.planAnnualTotalUsd) + " / yr | " + deltaText;
+
+        if (result.breakEvenSessions === null) {
+          els.kpiBreakeven.textContent = "N/A ($0 API)";
+          els.kpiBreakevenSub.textContent = "Local preset has $0 per-session API cost.";
+        } else {
+          els.kpiBreakeven.textContent = formatInt(result.breakEvenSessions) + " sessions / mo";
+          els.kpiBreakevenSub.textContent =
+            "Modeled: " + formatInt(result.monthlySessions) + " sessions / mo (below break-even, BYOK beats base fee)";
+        }
+
+        els.formula.textContent = [
+          "Sessions / month       = " + s.sessionsPerDay + " x " + s.daysPerMonth + " = " + formatInt(result.monthlySessions),
+          "Effective input / sess = " + formatInt(result.sessionTokens.baseInputTokens) + " x " + s.contextFactor.toFixed(2) + " = " + formatInt(result.sessionTokens.effectiveInputTokens) + " tokens",
+          "  Uncached input       = " + formatInt(result.sessionTokens.uncachedInputTokens) + " tokens @ $" + s.inputRate.toFixed(2) + "/1M",
+          "  Cached input (" + s.cacheHitPct + "%)   = " + formatInt(result.sessionTokens.cachedInputTokens) + " tokens @ $" + s.cachedInputRate.toFixed(2) + "/1M",
+          "  Output               = " + formatInt(result.sessionTokens.outputTokens) + " tokens @ $" + s.outputRate.toFixed(2) + "/1M",
+          "BYOK monthly           = " + formatSessionUsd(result.byokSessionUsd) + " x " + formatInt(result.monthlySessions) + " = " + formatUsd(result.byokMonthlyUsd),
+          "Local GPU monthly      = $0.00 API + (" + s.gpuWatts + "W / 1000) x " + result.monthlyInferenceHours.toFixed(2) + "h x $" + s.kwhPriceUsd.toFixed(2) + " = " + formatUsd(result.localTotalMonthlyUsd),
+          "Plan + overage         = " + formatUsd(s.planMonthlyUsd) + " + max(0, " + formatUsd(result.byokMonthlyUsd) + " - " + formatUsd(s.planIncludedUsd) + ") x " + (1 + s.planMarkupPct / 100).toFixed(2) + " = " + formatUsd(result.planMonthlyTotalUsd)
+        ].join("\n");
+
+        renderComparisonTable(result.comparisons);
+      }
+
+      function applyPresetById(id) {
+        var preset = findPreset(id);
+        if (!preset) return;
+        els.preset.value = preset.id;
+        els.rateInput.value = preset.inputRate.toFixed(2);
+        els.rateCached.value = preset.cachedInputRate.toFixed(2);
+        els.rateOutput.value = preset.outputRate.toFixed(2);
+        els.status.textContent = "Loaded indicative preset: " + preset.name + ".";
+        render(readStateFromInputs());
+      }
+
+      populatePresetOptions();
+      var initialState = readStateFromQuery();
+      writeStateToInputs(initialState);
+      render(initialState);
+
+      els.preset.addEventListener("change", function () {
+        if (els.preset.value === "custom") {
+          render(readStateFromInputs());
+          return;
+        }
+        applyPresetById(els.preset.value);
+      });
+
+      [els.rateInput, els.rateCached, els.rateOutput].forEach(function (inputEl) {
+        inputEl.addEventListener("input", function () {
+          els.preset.value = "custom";
+          render(readStateFromInputs());
+        });
+      });
+
+      form.addEventListener("input", function (event) {
+        var target = event.target;
+        if (target === els.preset || target === els.rateInput || target === els.rateCached || target === els.rateOutput) {
+          return;
+        }
+        render(readStateFromInputs());
+      });
+
+      profileButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          els.contextFactor.value = btn.getAttribute("data-cf");
+          render(readStateFromInputs());
+        });
+      });
+
+      els.tbody.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-load-preset]");
+        if (!btn) return;
+        applyPresetById(btn.getAttribute("data-load-preset"));
+      });
+
+      els.copyBtn.addEventListener("click", function () {
+        var state = readStateFromInputs();
+        var shareUrl = buildShareUrl(state);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", shareUrl);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            els.status.textContent = "Shareable link copied to clipboard.";
+          }, function () {
+            els.status.textContent = "URL updated in address bar (clipboard unavailable).";
+          });
+        } else {
+          els.status.textContent = "URL updated in address bar.";
+        }
+      });
+
+      els.resetBtn.addEventListener("click", function () {
+        writeStateToInputs(DEFAULTS);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+        render(DEFAULTS);
+        els.status.textContent = "Defaults restored (1.00x neutral context factor).";
+      });
+    })();
+  </script>
+</body>
+</html>

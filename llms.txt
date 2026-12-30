@@ -53,3 +53,7 @@
 - [Amazon Bedrock With CodeNomad](https://neuralnomadsai.org/providers/aws-bedrock/): AWS SSO profiles, IAM credential chain, PrivateLink VPC endpoints, and host-only credential boundaries.
 - [Google Vertex AI With CodeNomad](https://neuralnomadsai.org/providers/google-vertex/): Unified OpenCode V2 google-vertex setup with gcloud ADC, service accounts, and GCP project/location config.
 - [Mistral With CodeNomad](https://neuralnomadsai.org/providers/mistral/): Direct Mistral BYOK API key setup, custom endpoint overrides, and cross-platform CodeNomad v2.1.2 support.
+
+## Interactive Tools
+
+- [AI Coding Agent Harness Cost Calculator](https://neuralnomadsai.org/tools/harness-cost-calculator/): 100% client-side estimator comparing monthly and annual AI coding agent costs across direct BYOK APIs (CodeNomad v2.1.2 + OpenCode v2.6.7+, $0 client fee, 0% markup), local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with editable token rates, prompt caching, harness context overhead, and break-even analysis.
