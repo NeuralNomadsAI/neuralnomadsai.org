@@ -30,7 +30,7 @@
       <header class="blog-head">
         <p class="label">Origin Story · Interview (Unlisted Preview)</p>
         <h1>How CodeNomad Began:<br><i>An interview with Shantur Rathore.</i></h1>
-        <p class="blog-lead">In October 2025, Shantur Rathore pushed the first commit of CodeNomad because a terminal UI could not show a tree of OpenCode subagents. Here is the origin story, in his own words.</p>
+        <p class="blog-lead">In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.</p>
         <div class="blog-meta">
           <span>Unlisted draft preview (noindex)</span>
           <span>6 min read</span>
@@ -44,15 +44,15 @@
             <p><strong>Draft preview for review.</strong> This page is unlisted and marked <code>noindex</code> until approved for publication.</p>
           </div>
 
-          <p>On October 22, 2025, Shantur Rathore pushed <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/fa77b4e82ef0dac24eee9f5e6ca1177a37b1406e">the first commit of CodeNomad</a> with a three-word message: <em>Working messages display</em>. What started as a personal tool to survive multi-subagent workflows in OpenCode grew into a full open-source desktop and mobile workspace with thousands of stars and contributors around the world.</p>
+          <p>On October 22, 2025, Shantur Rathore pushed <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/fa77b4e82ef0dac24eee9f5e6ca1177a37b1406e">the first commit of CodeNomad</a> with a three-word message: <em>Working messages display</em>. What started as a personal tool to survive multi-subagent workflows in OpenCode grew into a full open-source desktop and mobile workspace with more than 2,700 GitHub stars and contributors around the world.</p>
 
-          <p>I asked Shantur to look back on those first days, the early bets that held up, the engineering surprises along the way, and how he sees CodeNomad today.</p>
+          <p>In this interview, Shantur looks back on those first days, the early bets that held up, the engineering surprises along the way, and how he sees CodeNomad today.</p>
 
           <h2>1. The spark in October 2025</h2>
 
           <p><strong>What pushed you to start building a dedicated graphical workspace for OpenCode?</strong></p>
 
-          <p>Back in October 2025, OpenCode didn't have an official desktop app yet, so I was living in the TUI every day. At the time I was building a workflow where a parent agent orchestrates many subagents, and I was also contributing subagent session-resume and recovery features into OpenCode itself for those workflows.</p>
+          <p>Back in October 2025, OpenCode didn't have an official desktop app yet, so I was living in the TUI every day. At the time I was building a workflow where a parent agent orchestrates many subagents, and I was also contributing <a href="https://github.com/anomalyco/opencode/pull/4204">subagent session-resume and recovery features</a> into OpenCode itself for those workflows.</p>
 
           <p>That's where the friction hit hard: when a parent spawns multiple subagents, and subagents spawn other subagents, the TUI made it really painful to navigate. You couldn't clearly see which agent spawned which subagent, or what the whole tree of agents was doing underneath.</p>
 
@@ -92,6 +92,11 @@
 
           <p>What turned out harder than expected: Markdown rendering and streaming. So much data arrives so quickly from the AI that keeping Markdown and code styling clean at that pace, while handling sessions with thousands of messages, was a real challenge. I was shocked to find that some of my OpenCode sessions on disk were JSON files of 500 MB and more. Rendering that kind of data quickly in a web-based rendering interface pushed us to find many ways to optimise rendering and performance.</p>
 
+          <figure class="diagram">
+            <img src="codenomad-today-cockpit.png" alt="CodeNomad today on the pocket-notes workspace: parent session Add offline mode expanded into its subagent tree on the left, structured tool-call rendering with JSON input and output in the center, and the Missions panel on the right." loading="lazy">
+            <figcaption>CodeNomad today: a parent session expanded into its subagent tree on the left, structured tool-call rendering with JSON inputs and outputs in the center, and the Status, Files, and Missions panels on the right (pocket-notes sample workspace).</figcaption>
+          </figure>
+
           <h2>4. Dogfooding from the first working window</h2>
 
           <p><strong>How soon did you start building CodeNomad inside CodeNomad itself?</strong></p>
@@ -108,7 +113,7 @@
 
           <p>I got my first pull request the day I announced it in the OpenCode community. People who tried it early really liked it, wanted to help make it better, and brought so many nice UX ideas and suggestions I hadn't thought of myself. The UX today is so much nicer than in those early days thanks to that feedback.</p>
 
-          <p>Among the contributors, Pascal and Voodoo got especially involved. They had great ideas, implemented a lot of features, and put in huge amounts of work. Pascal started doing a lot of work with Tauri and implementing many features early on. For me, one learning curve was letting go of tight control: with my software engineering background, I was hesitant to accept changes without reviewing them personally. The community pushed me on that.</p>
+          <p>Among the contributors, Pascal and <a href="https://github.com/VooDisss">VooDisss</a> ("Voodoo") got especially involved. They had great ideas, implemented a lot of features, and put in huge amounts of work. Pascal started doing a lot of work with Tauri and implementing many features from March 2026. For me, one learning curve was letting go of tight control: with my software engineering background, I was hesitant to accept changes without reviewing them personally. The community pushed me on that.</p>
 
           <p>At one point Pascal took charge of CodeNomad and completely transformed it, making it, I'd say, "a thousand times better" with lots and lots of new features and polish. Now he's rewritten it in super-fast Rust and is still going strong. I genuinely don't think CodeNomad would be where it is right now if Pascal hadn't started working on it.</p>
 
@@ -119,10 +124,6 @@
           <p>Even today, the core of CodeNomad is still there: keyboard shortcuts, seeing under the hood, and being able to tweak the level of detail you want to see. For people like me who want to look at everything underneath, it's all there.</p>
 
           <p>What I never imagined at the start is how good the user experience would become: the finesse, the remote capabilities, the worktrees, and how many features it has now. I didn't think of most of those when I started. Like I said, initially it was just a tool I was writing and maintaining until someone built a better one, and it seems like that tool ended up being CodeNomad built by Pascal!</p>
-
-          <blockquote>
-            <p>"I said I'd maintain CodeNomad until someone built a better one. Turns out that tool ended up being CodeNomad itself, built by Pascal."</p>
-          </blockquote>
 
           <div class="diagram">
             <h2>About Shantur Rathore</h2>
