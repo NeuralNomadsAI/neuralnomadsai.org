@@ -104,4 +104,24 @@
     <loc>https://neuralnomadsai.org/tools/harness-cost-calculator/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
+  <url>
+    <loc>https://neuralnomadsai.org/migrate/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/migrate/from-cursor/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/migrate/from-claude-code/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/migrate/from-codex/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://neuralnomadsai.org/migrate/from-opencode-desktop/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

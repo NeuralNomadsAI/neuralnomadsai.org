@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrate from Cursor to CodeNomad + OpenCode | NeuralNomadsAI</title>
+  <meta name="description" content="Migrate from Cursor to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="canonical" href="https://neuralnomadsai.org/migrate/from-cursor/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Migrate from Cursor to CodeNomad + OpenCode | NeuralNomadsAI">
+  <meta property="og:description" content="Migrate from Cursor to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <meta property="og:url" content="https://neuralnomadsai.org/migrate/from-cursor/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Migrate from Cursor to CodeNomad + OpenCode | NeuralNomadsAI">
+  <meta name="twitter:description" content="Migrate from Cursor to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Migrate from Cursor to CodeNomad + OpenCode",
+  "description": "Step-by-step local file migration from Cursor rules, providers, and MCP servers to CodeNomad v2.1.2 and OpenCode v2.6.7+ while keeping your Git repository and editor usable.",
+  "totalTime": "PT15M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "CodeNomad v2.1.2"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "OpenCode v2.6.7+"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Git"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install OpenCode v2.6.7+ and CodeNomad v2.1.2",
+      "text": "Install CodeNomad v2.1.2 on your system, verify Git is on PATH, and open Settings -> OpenCode to install or confirm OpenCode v2.6.7 or later."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Translate .cursor/rules or .cursorrules into AGENTS.md",
+      "text": "Create an AGENTS.md file at the root of your repository and copy your active coding conventions, test commands, and architecture guardrails from .cursor/rules or .cursorrules."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect BYOK or local model providers",
+      "text": "Open your project folder in CodeNomad, go to Settings -> Providers, and connect Anthropic, OpenAI, OpenRouter, or local Ollama directly through OpenCode."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Port MCP servers to opencode.json or opencode.jsonc",
+      "text": "Open Settings -> Config Files to add your MCP server definitions in opencode.json or opencode.jsonc, reload OpenCode configuration if needed, and toggle each server in Status -> MCP Servers."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Optional: pair a phone over encrypted HTTPS",
+      "text": "Open Settings -> Remote Access, start Remote Control or Direct HTTPS pairing, and scan the one-use QR code from your phone to monitor runs and approve permissions away from your desk."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does CodeNomad have an automatic Cursor importer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CodeNomad v2.1.2 does not include an automatic Cursor migration wizard. You move your setup transparently through plain files: copy your project instructions into AGENTS.md, connect providers in Settings -> Providers, and declare MCP servers in opencode.json or opencode.jsonc."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep using my existing IDE or Cursor alongside CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. CodeNomad works directly on your local Git repository and isolated Git worktrees without taking over your editor. Many developers keep their editor open for manual code navigation and inline completion while CodeNomad runs parallel OpenCode agent sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my model API keys copied to paired phones or browsers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Provider API keys and OAuth sign-ins stay on the OpenCode server running on your host computer. Paired Android, iOS, and remote browser clients talk to your host over encrypted HTTPS without receiving your provider credentials."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="./" >Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="wrap article">
+      <p class="article-eyebrow"><a href="../">&larr; All migration guides</a> &middot; From Cursor &middot; CodeNomad v2.1.2</p>
+      <h1>Migrate from Cursor to CodeNomad + OpenCode</h1>
+      <div class="article-body">
+        <p>I respect how smooth Cursor is when you want an editor and inline autocomplete in one window. People usually look at CodeNomad + OpenCode when they want direct BYOK or local model control, an MIT-licensed client with zero token markup, parallel agent sessions in separate Git worktrees, and encrypted remote supervision from a phone or another machine.</p>
+        <h3 id="what-you-keep">What You Keep</h3>
+        <ul>
+        <li><strong>Your Git repository and branches:</strong> CodeNomad opens your existing local folder without reformatting or relocating files.</li>
+        <li><strong>Your editor of choice:</strong> You do not have to uninstall Cursor or VS Code. Keep your editor open on the same repo while CodeNomad drives OpenCode sessions across tabs and <code>.codenomad/worktrees</code>.</li>
+        <li><strong>Your project conventions and MCP tools:</strong> Everything moves via plain version-controlled or local config files, with no vendor lock-in.</li>
+        </ul>
+        <h3 id="step-by-step-migration">Step-by-Step Migration</h3>
+        <ol>
+        <li><strong>Install OpenCode <code>v2.6.7+</code> and CodeNomad <code>v2.1.2</code>.</strong></li>
+        </ol>
+        <p>Install CodeNomad via WinGet (<code>winget install NeuralNomadsAI.CodeNomad</code>), Chocolatey (<code>choco install codenomad</code>), AUR (<code>codenomad-bin 2.1.2-1</code>), or <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> for Windows, macOS (<code>arm64</code> and Intel <code>x64</code>), Linux AppImage, Android, and iOS. On first launch, open <strong>Settings -&gt; OpenCode</strong> to install or verify <strong>OpenCode <code>v2.6.7+</code></strong>, and confirm Git is on your <code>PATH</code>. Full details are in the <a href="https://codenomad.neuralnomadsai.org/en/install">Install Guide</a> and <a href="https://codenomad.neuralnomadsai.org/en/opencode">OpenCode Setup</a>.</p>
+        <ol>
+        <li><strong>Translate <code>.cursor/rules</code> or <code>.cursorrules</code> into <code>AGENTS.md</code>.</strong></li>
+        </ol>
+        <p>CodeNomad does not run a hidden Cursor importer, which keeps your instructions clean and auditable. Create <code>AGENTS.md</code> at the root of your repository and copy the durable instructions you actually rely on: build and test commands, folder boundaries, formatting rules, and forbidden actions. If you used glob-scoped files under <code>.cursor/rules/*.mdc</code>, either fold the core rules into root <code>AGENTS.md</code> or place focused <code>AGENTS.md</code> files in the relevant subdirectories.</p>
+        <ol>
+        <li><strong>Connect your BYOK or local model providers.</strong></li>
+        </ol>
+        <p>Open your project folder in CodeNomad, then open <strong>Settings -&gt; Providers</strong>. Connect whichever providers fit your workflow directly through OpenCode:</p>
+        <ul>
+        <li><a href="https://neuralnomadsai.org/providers/anthropic/">Anthropic (API key or OpenCode Claude Pro/Max OAuth)</a></li>
+        <li><a href="https://neuralnomadsai.org/providers/openai/">OpenAI (API key or ChatGPT/Codex OAuth)</a></li>
+        <li><a href="https://neuralnomadsai.org/providers/openrouter/">OpenRouter (single BYOK key across multiple vendors)</a></li>
+        <li><a href="https://neuralnomadsai.org/providers/ollama/">Ollama (local models auto-discovered on port 11434)</a></li>
+        </ul>
+        <p>See the <a href="https://neuralnomadsai.org/providers/">Providers Hub</a> and <a href="https://codenomad.neuralnomadsai.org/en/providers">Providers Documentation</a> for multi-account switching and Usage panels. If you are weighing a flat-rate Cursor plan against direct BYOK API or local GPU billing, estimate your monthly break-even with the <a href="https://neuralnomadsai.org/tools/harness-cost-calculator/">Harness Cost Calculator</a>.</p>
+        <ol>
+        <li><strong>Port your MCP servers into <code>opencode.json</code> or <code>opencode.jsonc</code>.</strong></li>
+        </ol>
+        <p>Open <strong>Settings -&gt; Config Files</strong> in CodeNomad to edit your global <code>opencode.json</code> or <code>opencode.jsonc</code> (or edit a project-level <code>opencode.json</code> in your repo). Translate each server entry from <code>.cursor/mcp.json</code> into OpenCode's MCP format, run <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong> if a new server does not appear right away, and toggle servers on or off in <strong>Status -&gt; MCP Servers</strong>.</p>
+        <ol>
+        <li><strong>Optional: pair your phone over encrypted HTTPS.</strong></li>
+        </ol>
+        <p>If you kick off long agent runs before stepping away from your desk, open <strong>Settings -&gt; Remote Access</strong> and choose <strong>Start Remote Control</strong> (encrypted HTTPS via OpenTunnel with a one-use, five-minute QR code) or <strong>Direct HTTPS pairing</strong> on your LAN or VPN. You can review diffs, send follow-up instructions, and approve permission prompts from Android, iOS, or a remote browser. See <a href="https://codenomad.neuralnomadsai.org/en/remote-control">Remote Control</a>.</p>
+        <h3 id="what-stays-different">What Stays Different</h3>
+        <p>Be clear about the boundary before you switch: <strong>CodeNomad is an OpenCode agent cockpit, not an IDE with inline tab-tab autocomplete.</strong> If inline ghost-text completion while hand-typing is central to your day, keep your favorite editor open next to CodeNomad and let CodeNomad handle multi-file agent sessions, worktree isolation, Missions, and remote supervision.</p>
+        <h3 id="faq">FAQ</h3>
+        <ul>
+        <li><strong>Does CodeNomad have an automatic Cursor importer?</strong></li>
+        </ul>
+        <p>No. CodeNomad <code>v2.1.2</code> relies on plain local files instead of a black-box importer: put your project instructions in <code>AGENTS.md</code>, connect model providers in <strong>Settings -&gt; Providers</strong>, and declare MCP servers in <code>opencode.json</code> or <code>opencode.jsonc</code>.</p>
+        <ul>
+        <li><strong>Can I keep using my existing IDE or Cursor alongside CodeNomad?</strong></li>
+        </ul>
+        <p>Yes. CodeNomad reads and edits your local Git repository and <code>.codenomad/worktrees</code> without locking out your editor. Running both side by side is common.</p>
+        <ul>
+        <li><strong>Are my model API keys copied to paired phones or browsers?</strong></li>
+        </ul>
+        <p>No. Provider credentials stay inside the OpenCode service on your host computer; paired devices only communicate with your host over encrypted HTTPS.</p>
+        <p><strong>Next steps:</strong> <a href="https://neuralnomadsai.org/migrate/">All Migration Guides</a> | <a href="https://neuralnomadsai.org/compare/">Compare OpenCode Clients</a> | <a href="https://neuralnomadsai.org/providers/">Model Providers Hub</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

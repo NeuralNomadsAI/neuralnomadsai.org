@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrate from Codex to CodeNomad + OpenCode | NeuralNomadsAI</title>
+  <meta name="description" content="Migrate from Codex to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="canonical" href="https://neuralnomadsai.org/migrate/from-codex/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Migrate from Codex to CodeNomad + OpenCode | NeuralNomadsAI">
+  <meta property="og:description" content="Migrate from Codex to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <meta property="og:url" content="https://neuralnomadsai.org/migrate/from-codex/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Migrate from Codex to CodeNomad + OpenCode | NeuralNomadsAI">
+  <meta name="twitter:description" content="Migrate from Codex to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Migrate from Codex to CodeNomad + OpenCode",
+  "description": "Move your existing AGENTS.md workflow and OpenAI or multi-vendor coding setup from Codex to CodeNomad v2.1.2 and OpenCode v2.6.7+ across Windows, macOS Apple Silicon and Intel x64, Linux, Web, and mobile.",
+  "totalTime": "PT10M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "CodeNomad v2.1.2"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "OpenCode v2.6.7+"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Git"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install OpenCode v2.6.7+ and CodeNomad v2.1.2",
+      "text": "Install CodeNomad v2.1.2 (including native macos-x64 archives for Intel Macs, Windows WinGet or Chocolatey, Linux AppImage, and AUR), verify Git is on PATH, and confirm OpenCode v2.6.7+ in Settings -> OpenCode."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Keep your existing AGENTS.md file as-is",
+      "text": "Open your Git repository in CodeNomad. Because OpenCode follows the same AGENTS.md convention, your existing project instructions work directly without rewriting them."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect OpenAI or any other OpenCode provider",
+      "text": "Open Settings -> Providers to connect OpenAI with an API key or ChatGPT/Codex OAuth sign-in, and optionally add Anthropic, OpenRouter, or local Ollama models."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Isolate long tasks in Git worktrees and pair mobile HTTPS",
+      "text": "Create a dedicated Git worktree for each parallel task from the worktree selector, and enable Settings -> Remote Access if you want to review diffs and approve permissions from your phone over encrypted HTTPS."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to rewrite my AGENTS.md file when moving from Codex to CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenCode uses the same open AGENTS.md convention at the repository root and in subdirectories, so your existing instructions carry over directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CodeNomad v2.1.2 support Intel Macs (macos-x64)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. CodeNomad v2.1.2 publishes a native macOS Intel x64 archive alongside Apple Silicon arm64 on GitHub Releases, requiring macOS 14 or later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I still use my OpenAI API key or Codex sign-in inside CodeNomad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under Settings -> Providers, connect OpenAI using an API key or OAuth sign-in. If you save two or more Codex subscription sign-ins with readable usage figures, CodeNomad also supports Auto-select account to rotate before quotas exhaust."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="./" >Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="wrap article">
+      <p class="article-eyebrow"><a href="../">&larr; All migration guides</a> &middot; From Codex &middot; CodeNomad v2.1.2</p>
+      <h1>Migrate from Codex to CodeNomad + OpenCode</h1>
+      <div class="article-body">
+        <p>If you already organize your repositories around <code>AGENTS.md</code> and OpenAI coding workflows in Codex, moving to CodeNomad + OpenCode is straightforward. Your <code>AGENTS.md</code> stays untouched, your OpenAI account or API key keeps working, and you gain multi-provider flexibility, isolated Git worktrees, Missions, and encrypted mobile supervision.</p>
+        <p>&gt; <strong>Intel Mac (<code>macos-x64</code>) users:</strong> CodeNomad <code>v2.1.2</code> ships a native <code>macos-x64</code> archive alongside Apple Silicon (<code>arm64</code>) on <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> (macOS 14 or later), paired with OpenCode <code>v2.6.7+</code>. If you are running an Intel MacBook Pro or iMac and hit Apple Silicon-only desktop app walls elsewhere, read the dedicated walkthrough: <a href="https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/">Coding Agents on Intel Mac (<code>macos-x64</code>) With OpenCode and CodeNomad</a>.</p>
+        <h3 id="step-by-step-migration">Step-by-Step Migration</h3>
+        <ol>
+        <li><strong>Install OpenCode <code>v2.6.7+</code> and CodeNomad <code>v2.1.2</code>.</strong></li>
+        </ol>
+        <p>Download CodeNomad <code>v2.1.2</code> via WinGet (<code>winget install NeuralNomadsAI.CodeNomad</code>), Chocolatey (<code>choco install codenomad</code>), AUR (<code>codenomad-bin 2.1.2-1</code>), or <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> (Windows x64, macOS Apple Silicon <code>arm64</code> and Intel <code>x64</code>, Linux <code>x64</code>/<code>arm64</code> AppImage, Android <code>arm64</code> APK, iOS unsigned IPA). Launch CodeNomad, open <strong>Settings -&gt; OpenCode</strong>, and install or verify <strong>OpenCode <code>v2.6.7+</code></strong>. See the <a href="https://codenomad.neuralnomadsai.org/en/install">Install Guide</a> and <a href="https://codenomad.neuralnomadsai.org/en/opencode">OpenCode Setup</a>.</p>
+        <ol>
+        <li><strong>Keep your existing <code>AGENTS.md</code> directly.</strong></li>
+        </ol>
+        <p>Because OpenCode reads the same open <code>AGENTS.md</code> convention, there is no format conversion to do. Open your project folder in an empty tab (<strong>Browse -&gt; This computer -&gt; Open</strong>) and OpenCode picks up your existing repository instructions immediately.</p>
+        <ol>
+        <li><strong>Connect OpenAI or any other OpenCode provider.</strong></li>
+        </ol>
+        <p>Open <strong>Settings -&gt; Providers -&gt; Models</strong>, pick <strong>OpenAI</strong>, and connect with your API key or OAuth (ChatGPT or Codex sign-in). Full setup details, including Codex multi-account quota rotation and optional OpenAI voice dictation, are covered in the <a href="https://neuralnomadsai.org/providers/openai/">OpenAI Provider Guide</a>. Whenever a task calls for another model family or offline execution, you can add any provider from the <a href="https://neuralnomadsai.org/providers/">Providers Hub</a> without leaving CodeNomad. To compare a flat-rate subscription against direct OpenAI BYOK or local model costs, estimate your monthly break-even with the <a href="https://neuralnomadsai.org/tools/harness-cost-calculator/">Harness Cost Calculator</a>.</p>
+        <ol>
+        <li><strong>Isolate long tasks in Git worktrees and follow permissions anywhere.</strong></li>
+        </ol>
+        <p>For multi-step refactors or concurrent tasks, choose <strong>New session</strong>, open the worktree selector beside the message input, and select <strong>+ Create worktree</strong> so each agent works on its own branch under <code>.codenomad/worktrees</code>. If you want to monitor runs or approve permission prompts away from your computer, turn on <strong>Settings -&gt; Remote Access -&gt; Start Remote Control</strong> or <strong>Direct HTTPS pairing</strong> on your LAN/VPN. See <a href="https://codenomad.neuralnomadsai.org/en/remote-control">Remote Control</a>.</p>
+        <h3 id="what-stays-clear-and-local">What Stays Clear and Local</h3>
+        <ul>
+        <li><strong>No hidden sync cloud:</strong> Your repositories stay on your machine, and provider sign-ins stay inside your local OpenCode service.</li>
+        <li><strong>No automatic migration wizard claiming magic:</strong> If you also used custom MCP servers in your previous setup, add them explicitly in <strong>Settings -&gt; Config Files</strong> (<code>opencode.json</code> or <code>opencode.jsonc</code>) and manage them in <strong>Status -&gt; MCP Servers</strong>.</li>
+        </ul>
+        <h3 id="faq">FAQ</h3>
+        <ul>
+        <li><strong>Do I need to rewrite my <code>AGENTS.md</code> file when moving from Codex to CodeNomad?</strong></li>
+        </ul>
+        <p>No. OpenCode follows the same <code>AGENTS.md</code> standard, so your existing root and subdirectory files work directly.</p>
+        <ul>
+        <li><strong>Does CodeNomad <code>v2.1.2</code> support Intel Macs (<code>macos-x64</code>)?</strong></li>
+        </ul>
+        <p>Yes. CodeNomad <code>v2.1.2</code> provides a native <code>macos-x64</code> desktop archive (as well as a standalone <code>macos-x64</code> server archive) on GitHub Releases for macOS 14 or later.</p>
+        <ul>
+        <li><strong>Can I still use my OpenAI API key or Codex sign-in inside CodeNomad?</strong></li>
+        </ul>
+        <p>Yes. Connect OpenAI in <strong>Settings -&gt; Providers</strong> with an API key or OAuth. With two or more Codex subscription sign-ins that report usage figures, <strong>Auto-select account</strong> can switch accounts before a quota window fills up.</p>
+        <p><strong>Next steps:</strong> <a href="https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/">Intel Mac (<code>macos-x64</code>) Guide</a> | <a href="https://neuralnomadsai.org/providers/openai/">OpenAI Provider Guide</a> | <a href="https://neuralnomadsai.org/migrate/">All Migration Guides</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

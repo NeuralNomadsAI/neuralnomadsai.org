@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switch from OpenCode Desktop or TUI to CodeNomad | NeuralNomadsAI</title>
+  <meta name="description" content="Switch from OpenCode Desktop or TUI to CodeNomad. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="canonical" href="https://neuralnomadsai.org/migrate/from-opencode-desktop/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Switch from OpenCode Desktop or TUI to CodeNomad | NeuralNomadsAI">
+  <meta property="og:description" content="Switch from OpenCode Desktop or TUI to CodeNomad. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <meta property="og:url" content="https://neuralnomadsai.org/migrate/from-opencode-desktop/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Switch from OpenCode Desktop or TUI to CodeNomad | NeuralNomadsAI">
+  <meta name="twitter:description" content="Switch from OpenCode Desktop or TUI to CodeNomad. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Switch from OpenCode Desktop or TUI to CodeNomad",
+  "description": "Connect CodeNomad v2.1.2 directly to your existing local OpenCode v2.6.7+ service with zero data migration and zero OpenCode plugin installed.",
+  "totalTime": "PT2M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "CodeNomad v2.1.2"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "OpenCode v2.6.7+"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Confirm OpenCode is v2.6.7 or later",
+      "text": "Verify your existing OpenCode installation is version 2.6.7 or later (or update it from Settings -> OpenCode inside CodeNomad)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Install and launch CodeNomad v2.1.2",
+      "text": "Install CodeNomad v2.1.2 via WinGet, Chocolatey, AUR, or GitHub Releases. CodeNomad connects to your shared local OpenCode service with zero plugin installed in OpenCode."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Open your existing project folder",
+      "text": "Pick your repository under Browse -> This computer. Your existing OpenCode sessions, providers, opencode.json, AGENTS.md, and MCP servers appear immediately."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Optional: enable remote HTTPS access, worktrees, or Missions",
+      "text": "Start Remote Control or Direct HTTPS pairing under Settings -> Remote Access for mobile or browser access, create isolated Git worktrees for parallel tasks, or open Missions in the right panel for multi-step work."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to migrate sessions or reinstall providers when switching from OpenCode Desktop or TUI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CodeNomad v2.1.2 connects directly to your existing local OpenCode v2.6.7+ service with zero data conversion. Your conversation history, saved provider sign-ins, opencode.json, AGENTS.md, and MCP servers appear as they are."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CodeNomad install a plugin inside OpenCode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CodeNomad v2.1.2 requires zero OpenCode plugin, leaving your OpenCode installation clean and unmodified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I switch back to OpenCode TUI or OpenCode Desktop at any time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because CodeNomad shares the same local OpenCode service and standard configuration files without proprietary lock-in, you can return to the TUI or OpenCode Desktop whenever you want."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I switch models or providers on a long task or forked session without carrying stale file state in context?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenCode reads the current repository files on disk on the next turn. In CodeNomad, you can switch the model or provider directly in the prompt selector mid-task, or open a fresh session in the same project or a clean Git worktree when the context window has drifted after heavy manual edits, without losing your previous conversation history."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="./" >Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="wrap article">
+      <p class="article-eyebrow"><a href="../">&larr; All migration guides</a> &middot; From OpenCode Desktop &middot; CodeNomad v2.1.2</p>
+      <h1>Switch from OpenCode Desktop or TUI to CodeNomad</h1>
+      <div class="article-body">
+        <p>If you already run OpenCode Desktop or the OpenCode TUI, there is <strong>zero data migration</strong>. CodeNomad <code>v2.1.2</code> connects directly to the same local <strong>OpenCode <code>v2.6.7+</code></strong> service without installing any plugin inside OpenCode.</p>
+        <h3 id="zero-conversion-fully-reversible">Zero Conversion, Fully Reversible</h3>
+        <p>Open your project folder in CodeNomad and everything you already configured is right there:</p>
+        <ul>
+        <li>Your existing OpenCode conversations and history</li>
+        <li>Your saved provider sign-ins and API keys</li>
+        <li>Your <code>opencode.json</code> or <code>opencode.jsonc</code> configuration and MCP servers</li>
+        <li>Your repository <code>AGENTS.md</code>, skills, and custom commands</li>
+        </ul>
+        <p>Because CodeNomad does not rewrite your OpenCode database or inject a plugin, you can try it for an afternoon and switch back to the TUI or OpenCode Desktop at any time with zero cleanup.</p>
+        <h3 id="2-minute-setup">2-Minute Setup</h3>
+        <ol>
+        <li><strong>Confirm OpenCode <code>v2.6.7+</code>.</strong> If you already run OpenCode <code>v2.6.7</code> or later, nothing needs to change. If you have an older binary or custom path, open <strong>Settings -&gt; OpenCode</strong> in CodeNomad to update or select <strong>Choose another binary...</strong> (see <a href="https://codenomad.neuralnomadsai.org/en/opencode">OpenCode Setup</a>).</li>
+        <li><strong>Install CodeNomad <code>v2.1.2</code>.</strong> Use WinGet (<code>winget install NeuralNomadsAI.CodeNomad</code>), Chocolatey (<code>choco install codenomad</code>), AUR (<code>codenomad-bin 2.1.2-1</code>), or <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a>. See <a href="https://codenomad.neuralnomadsai.org/en/install">Install CodeNomad</a>.</li>
+        <li><strong>Open your existing folder.</strong> Under <strong>Browse -&gt; This computer</strong>, select your repository and click <strong>Open</strong>. Your existing OpenCode sessions populate automatically.</li>
+        </ol>
+        <h3 id="what-codenomad-adds-on-top-of-your-existing-opencode-service">What CodeNomad Adds on Top of Your Existing OpenCode Service</h3>
+        <p>I built CodeNomad for daily workflows that go beyond a single desktop window or terminal:</p>
+        <ul>
+        <li><strong>Cross-platform native clients plus Web:</strong> Run CodeNomad natively on Windows, macOS (Apple Silicon <code>arm64</code> and Intel <code>x64</code>), Linux (<code>x64</code> and <code>arm64</code> AppImage), Android (<code>arm64</code> APK), and iOS (unsigned IPA), or open the bundled WebAssembly interface from a browser.</li>
+        <li><strong>Encrypted HTTPS remote access with device pairing:</strong> Turn on <strong>Settings -&gt; Remote Access -&gt; Start Remote Control</strong> (encrypted HTTPS over OpenTunnel with one-use five-minute pairing links and QR codes) or <strong>Direct HTTPS pairing</strong> on your LAN or VPN, with instant per-device revocation in <strong>Paired devices</strong> (<a href="https://codenomad.neuralnomadsai.org/en/remote-control">Remote Control Guide</a>).</li>
+        <li><strong>Missions and multi-worktree orchestration:</strong> Create isolated Git worktrees per conversation (<code>.codenomad/worktrees</code>) so parallel agents never collide on files, and open <strong>Missions</strong> in the right panel when a goal is large enough to split into coordinated tasks, Node view graphs, or scheduled runs.</li>
+        <li><strong>Multi-account quota visibility:</strong> Track provider quota windows in the right-hand <strong>Usage</strong> panel and enable <strong>Auto-select account</strong> on supported multi-account providers (<a href="https://codenomad.neuralnomadsai.org/en/providers">Providers Documentation</a>).</li>
+        </ul>
+        <h3 id="faq">FAQ</h3>
+        <ul>
+        <li><strong>Do I need to migrate sessions or reinstall providers when switching from OpenCode Desktop or TUI?</strong></li>
+        </ul>
+        <p>No. CodeNomad <code>v2.1.2</code> talks to the exact same local OpenCode <code>v2.6.7+</code> service, so your sessions, providers, <code>opencode.json</code>, <code>AGENTS.md</code>, and MCP servers appear immediately.</p>
+        <ul>
+        <li><strong>Does CodeNomad install a plugin inside OpenCode?</strong></li>
+        </ul>
+        <p>No. Zero OpenCode plugin is installed or required.</p>
+        <ul>
+        <li><strong>Can I switch back to OpenCode TUI or OpenCode Desktop at any time?</strong></li>
+        </ul>
+        <p>Yes. You can even keep using the TUI on the same OpenCode service whenever a quick terminal check is faster, with zero conversion in either direction.</p>
+        <ul>
+        <li><strong>How do I switch models or providers on a long task or forked session without carrying stale file state in context?</strong></li>
+        </ul>
+        <p>OpenCode reads the current repository files on disk on the next turn. In CodeNomad, you can switch the model or provider directly in the prompt selector mid-task, or open a fresh session in the same project (or a clean Git worktree) when the context window has drifted after heavy manual edits, without losing your previous conversation history.</p>
+        <p><strong>Next steps:</strong> <a href="https://neuralnomadsai.org/compare/">Compare OpenCode Clients</a> | <a href="https://neuralnomadsai.org/migrate/">All Migration Guides</a> | <a href="https://neuralnomadsai.org/providers/">Model Providers Hub</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

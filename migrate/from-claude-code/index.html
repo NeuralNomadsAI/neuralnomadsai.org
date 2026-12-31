@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrate from Claude Code to CodeNomad + OpenCode | NeuralNomadsAI</title>
+  <meta name="description" content="Migrate from Claude Code to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="canonical" href="https://neuralnomadsai.org/migrate/from-claude-code/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Migrate from Claude Code to CodeNomad + OpenCode | NeuralNomadsAI">
+  <meta property="og:description" content="Migrate from Claude Code to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <meta property="og:url" content="https://neuralnomadsai.org/migrate/from-claude-code/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Migrate from Claude Code to CodeNomad + OpenCode | NeuralNomadsAI">
+  <meta name="twitter:description" content="Migrate from Claude Code to CodeNomad + OpenCode. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Migrate from Claude Code to CodeNomad + OpenCode",
+  "description": "Move project instructions, Anthropic or multi-vendor providers, and MCP servers from Claude Code to CodeNomad v2.1.2 and OpenCode v2.6.7+ for parallel worktree sessions and mobile HTTPS supervision.",
+  "totalTime": "PT10M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "CodeNomad v2.1.2"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "OpenCode v2.6.7+"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "Git"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install OpenCode v2.6.7+ and CodeNomad v2.1.2",
+      "text": "Install CodeNomad v2.1.2 on Windows, macOS, or Linux, confirm Git is on PATH, and open Settings -> OpenCode to install or verify OpenCode v2.6.7+."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Reuse CLAUDE.md as AGENTS.md",
+      "text": "Copy your repository instructions from CLAUDE.md into AGENTS.md at the repository root, or keep both files side by side while transitioning."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Connect Anthropic BYOK and optional other providers",
+      "text": "Open your project in CodeNomad, open Settings -> Providers, and connect Anthropic alongside OpenRouter or local Ollama models with zero client markup."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Port MCP servers into opencode.json",
+      "text": "Open Settings -> Config Files, add your MCP server entries to opencode.json or opencode.jsonc, reload OpenCode configuration if needed, and verify them in Status -> MCP Servers."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Run parallel Git worktree sessions and pair mobile HTTPS",
+      "text": "Create isolated Git worktrees from the worktree selector before launching parallel conversations, and optionally enable Settings -> Remote Access to follow runs from your phone over encrypted HTTPS."
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I have to delete CLAUDE.md when adopting AGENTS.md?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can keep CLAUDE.md and AGENTS.md side by side during your transition, or keep the shared repository guidance in AGENTS.md so both OpenCode and other open-standard tools read the same instructions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Anthropic account switching work in CodeNomad compared to Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In CodeNomad, the anthropic provider reads OpenCode sign-ins or API keys, while claude-agent and claude-code usage readings inspect the local Claude Code sign-in on the host computer. Auto-select account rotates between OpenCode Claude Pro/Max sign-ins rather than Claude Code logins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I mix Anthropic with local Ollama or OpenRouter models in the same project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each conversation in CodeNomad keeps its own model and Thinking selection, so you can run Anthropic on a complex refactor in one worktree and a local Ollama or OpenRouter model on quick tasks in another tab."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../compare/">Compare</a>
+      <a href="./" >Providers</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="wrap article">
+      <p class="article-eyebrow"><a href="../">&larr; All migration guides</a> &middot; From Claude Code &middot; CodeNomad v2.1.2</p>
+      <h1>Migrate from Claude Code to CodeNomad + OpenCode</h1>
+      <div class="article-body">
+        <p>Claude Code is a strong terminal workflow when you want a focused single-vendor agent loop in one shell. I use CodeNomad + OpenCode when I want to keep that same local-first discipline while breaking out of one terminal window and one provider: parallel sessions in separate Git worktrees, multi-vendor BYOK or local models, and encrypted HTTPS access from my phone.</p>
+        <h3 id="step-by-step-migration">Step-by-Step Migration</h3>
+        <ol>
+        <li><strong>Install OpenCode <code>v2.6.7+</code> and CodeNomad <code>v2.1.2</code>.</strong></li>
+        </ol>
+        <p>Install CodeNomad <code>v2.1.2</code> using WinGet (<code>winget install NeuralNomadsAI.CodeNomad</code>), Chocolatey (<code>choco install codenomad</code>), AUR (<code>codenomad-bin 2.1.2-1</code>), or <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a>. Open <strong>Settings -&gt; OpenCode</strong> to install or verify <strong>OpenCode <code>v2.6.7+</code></strong>, and check that Git is available on your <code>PATH</code>. See <a href="https://codenomad.neuralnomadsai.org/en/install">Install CodeNomad</a> and <a href="https://codenomad.neuralnomadsai.org/en/opencode">OpenCode Setup</a>.</p>
+        <ol>
+        <li><strong>Reuse your <code>CLAUDE.md</code> as <code>AGENTS.md</code>.</strong></li>
+        </ol>
+        <p>There is no proprietary converter needed. Copy your existing <code>CLAUDE.md</code> rules into <code>AGENTS.md</code> at the repository root (removing any Claude Code-specific slash-command syntax that does not apply to OpenCode). If teammates still use Claude Code, you can keep <code>CLAUDE.md</code> and <code>AGENTS.md</code> side by side during the transition.</p>
+        <ol>
+        <li><strong>Connect Anthropic BYOK and any other providers you want.</strong></li>
+        </ol>
+        <p>Open your repository folder in CodeNomad, then go to <strong>Settings -&gt; Providers</strong>. Connect <a href="https://neuralnomadsai.org/providers/anthropic/">Anthropic</a> with your API key or OpenCode OAuth sign-in, and optionally add <a href="https://neuralnomadsai.org/providers/openrouter/">OpenRouter</a> or local <a href="https://neuralnomadsai.org/providers/ollama/">Ollama</a> models. You pay your providers directly with zero intermediary markup. To compare a flat-rate Claude subscription against direct Anthropic BYOK, OpenRouter, or local model usage before switching, run your numbers in the <a href="https://neuralnomadsai.org/tools/harness-cost-calculator/">Harness Cost Calculator</a>. Note one exact boundary from the <a href="https://codenomad.neuralnomadsai.org/en/providers">Providers Documentation</a>: <code>anthropic</code> reads OpenCode's sign-in, whereas <code>claude-agent</code> and <code>claude-code</code> usage entries read the host's local Claude Code sign-in, and <strong>Auto-select account</strong> switches between OpenCode's Claude Pro/Max sign-ins (not Claude Code logins).</p>
+        <ol>
+        <li><strong>Port your MCP servers into <code>opencode.json</code>.</strong></li>
+        </ol>
+        <p>Open <strong>Settings -&gt; Config Files</strong> to inspect and edit <code>opencode.json</code> or <code>opencode.jsonc</code>, and move over the MCP servers you had declared for Claude Code. Check <strong>Status -&gt; MCP Servers</strong> to connect or disconnect each server cleanly, and trigger <strong>Settings -&gt; OpenCode -&gt; Troubleshooting -&gt; Reload OpenCode configuration</strong> if a newly edited server is not listed yet.</p>
+        <ol>
+        <li><strong>Move from one terminal window to parallel Git worktrees and mobile HTTPS.</strong></li>
+        </ol>
+        <p>Before launching two agents on the same codebase, click <strong>New session</strong>, open the worktree selector beside the message field, choose <strong>+ Create worktree</strong>, and start each task in its own branch under <code>.codenomad/worktrees</code>. When you step away, enable <strong>Settings -&gt; Remote Access -&gt; Start Remote Control</strong> (or <strong>Direct HTTPS pairing</strong> on your LAN/VPN) so you can answer permission prompts and steer sessions from Android, iOS, or a browser. See <a href="https://codenomad.neuralnomadsai.org/en/remote-control">Remote Control</a>.</p>
+        <h3 id="what-you-gain-without-giving-up-terminal-habits">What You Gain Without Giving Up Terminal Habits</h3>
+        <ul>
+        <li><strong>No single-provider lock-in:</strong> Switch models per conversation or per Mission role without leaving your workspace.</li>
+        <li><strong>Readable parallel runs:</strong> Instead of juggling five split terminal panes, every project tab and worktree session keeps its own draft, model selector, diff view, and permission queue.</li>
+        <li><strong>Reversible setup:</strong> Your repository remains plain Git plus <code>AGENTS.md</code>, and OpenCode stores your configuration locally.</li>
+        </ul>
+        <h3 id="faq">FAQ</h3>
+        <ul>
+        <li><strong>Do I have to delete <code>CLAUDE.md</code> when adopting <code>AGENTS.md</code>?</strong></li>
+        </ul>
+        <p>No. Keeping both files side by side while you evaluate CodeNomad is completely safe, and <code>AGENTS.md</code> works across OpenCode and other open-convention tools.</p>
+        <ul>
+        <li><strong>How does Anthropic account switching work in CodeNomad compared to Claude Code?</strong></li>
+        </ul>
+        <p>In CodeNomad, <code>anthropic</code> uses OpenCode's saved sign-in or API key, while <code>claude-agent</code> and <code>claude-code</code> reflect the local Claude Code login on the host machine. <strong>Auto-select account</strong> switches between OpenCode's Claude Pro/Max sign-ins.</p>
+        <ul>
+        <li><strong>Can I mix Anthropic with local Ollama or OpenRouter models in the same project?</strong></li>
+        </ul>
+        <p>Yes. Every conversation stores its own model and <strong>Thinking</strong> choice, so you can combine Anthropic, OpenRouter, and local Ollama across parallel tabs or worktrees.</p>
+        <p><strong>Next steps:</strong> <a href="https://neuralnomadsai.org/migrate/">All Migration Guides</a> | <a href="https://neuralnomadsai.org/providers/anthropic/">Anthropic Provider Guide</a> | <a href="https://neuralnomadsai.org/compare/">Compare OpenCode Clients</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>

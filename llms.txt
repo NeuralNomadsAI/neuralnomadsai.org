@@ -6,7 +6,7 @@
 
 - [CodeNomad Product Site & Documentation (10 languages)](https://codenomad.neuralnomadsai.org/): Official CodeNomad showcase and public help in English, Spanish, French, Russian, Japanese, Simplified Chinese, Hebrew (RTL), German, Nepali, and Turkish, with Copy page and Markdown alternates.
 - [CodeNomad Documentation llms.txt](https://codenomad.neuralnomadsai.org/llms.txt): Complete machine-readable index of all 29 English Markdown help pages hosted on the official docs site.
-- [Download CodeNomad](https://codenomad.neuralnomadsai.org/en/download.md): Official v2.1.2 GitHub Release installers, WinGet (2.1.2 merged), Linux AppImages (Arch AUR codenomad-bin at 2.1.1-1), Android APK, unsigned iOS IPA, and standalone server archives.
+- [Download CodeNomad](https://codenomad.neuralnomadsai.org/en/download.md): Official v2.1.2 GitHub Release installers, WinGet (2.1.2), Chocolatey (codenomad 2.1.2), Linux AppImages (Arch AUR codenomad-bin 2.1.2-1), Android APK, unsigned iOS IPA, and standalone server archives.
 - [Install CodeNomad](https://codenomad.neuralnomadsai.org/en/install.md): Requirements (OpenCode v2.6.7 or later and Git) and first-launch setup.
 
 ## Comparisons
@@ -54,6 +54,14 @@
 - [Amazon Bedrock With CodeNomad](https://neuralnomadsai.org/providers/aws-bedrock/): AWS SSO profiles, IAM credential chain, PrivateLink VPC endpoints, and host-only credential boundaries.
 - [Google Vertex AI With CodeNomad](https://neuralnomadsai.org/providers/google-vertex/): Unified OpenCode V2 google-vertex setup with gcloud ADC, service accounts, and GCP project/location config.
 - [Mistral With CodeNomad](https://neuralnomadsai.org/providers/mistral/): Direct Mistral BYOK API key setup, custom endpoint overrides, and cross-platform CodeNomad v2.1.2 support.
+
+## Migration Guides (Zero Lock-In)
+
+- [Migrate to CodeNomad Hub](https://neuralnomadsai.org/migrate/): Overview of migrating local repositories, AGENTS.md instructions, MCP servers, and BYOK or local providers to CodeNomad v2.1.2 (MIT) on OpenCode v2.6.7+ with zero OpenCode plugin.
+- [Migrate from Cursor to CodeNomad + OpenCode](https://neuralnomadsai.org/migrate/from-cursor/): Translate .cursor/rules or .cursorrules to AGENTS.md, connect BYOK or local providers, port MCP servers to opencode.json, and keep your editor alongside CodeNomad.
+- [Migrate from Claude Code to CodeNomad + OpenCode](https://neuralnomadsai.org/migrate/from-claude-code/): Reuse CLAUDE.md as AGENTS.md, connect Anthropic BYOK plus multi-vendor or local models, port MCP servers, and run parallel Git worktree sessions with HTTPS mobile access.
+- [Migrate from Codex to CodeNomad + OpenCode](https://neuralnomadsai.org/migrate/from-codex/): Keep AGENTS.md directly, connect OpenAI or multi-vendor models, use native Intel Mac (macos-x64) builds, and isolate parallel runs in Git worktrees.
+- [Switch from OpenCode Desktop or TUI to CodeNomad](https://neuralnomadsai.org/migrate/from-opencode-desktop/): Zero-migration switch on the same local OpenCode v2.6.7+ service with zero plugin, adding cross-platform desktop/Web/mobile clients, encrypted HTTPS pairing, Missions, and worktrees.
 
 ## Interactive Tools
 

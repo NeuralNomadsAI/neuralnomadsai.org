@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow | NeuralNomadsAI</title>
+  <meta name="description" content="Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="canonical" href="https://neuralnomadsai.org/migrate/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow | NeuralNomadsAI">
+  <meta property="og:description" content="Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <meta property="og:url" content="https://neuralnomadsai.org/migrate/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow | NeuralNomadsAI">
+  <meta name="twitter:description" content="Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow. Step-by-step migration guide for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <link rel="icon" href="../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../blog/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Migrate to CodeNomad v2.1.2 + OpenCode",
+  "url": "https://neuralnomadsai.org/migrate/",
+  "description": "Step-by-step migration guides for moving local repositories, project instructions, MCP servers, and model providers from Cursor, Claude Code, Codex, and OpenCode Desktop or TUI to CodeNomad v2.1.2 on OpenCode v2.6.7+.",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Migrate from Cursor to CodeNomad + OpenCode",
+        "url": "https://neuralnomadsai.org/migrate/from-cursor/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Migrate from Claude Code to CodeNomad + OpenCode",
+        "url": "https://neuralnomadsai.org/migrate/from-claude-code/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Migrate from Codex to CodeNomad + OpenCode",
+        "url": "https://neuralnomadsai.org/migrate/from-codex/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Switch from OpenCode Desktop or TUI to CodeNomad",
+        "url": "https://neuralnomadsai.org/migrate/from-opencode-desktop/"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../"><img src="../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../#projects">Projects</a>
+      <a href="../blog/">Blog</a>
+      <a href="../compare/">Compare</a>
+      <a href="./" >Providers</a>
+      <a href="../changelog/">Changelog</a>
+      <a class="contact-link" href="../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="wrap article">
+      <p class="article-eyebrow"><a href="../providers/">Model Providers</a> &middot; Migration hub &middot; CodeNomad v2.1.2</p>
+      <h1>Migrate to CodeNomad and OpenCode Without Rebuilding Your Workflow</h1>
+      <div class="article-body">
+        <p>I built CodeNomad <code>v2.1.2</code> as an MIT-licensed, cross-platform client for <strong>OpenCode <code>v2.6.7+</code></strong> because switching how you orchestrate coding agents should not force you to lock your codebase into a proprietary workspace format.</p>
+        <p>When you move to CodeNomad, <strong>what stays intact</strong> is everything that matters to your engineering environment:</p>
+        <ul>
+        <li>Your local Git repository, branches, commit history, and existing editor remain untouched.</li>
+        <li>Your model billing stays direct with your chosen provider: BYOK API keys, supported OAuth plans, or local runtimes such as Ollama. CodeNomad adds zero token markup; use the <a href="https://neuralnomadsai.org/tools/harness-cost-calculator/">Harness Cost Calculator</a> to compare flat-rate subscriptions against direct BYOK API or local model spend.</li>
+        <li>OpenCode <code>v2.6.7+</code> runs as your shared local agent engine on your computer, and CodeNomad connects to it with <strong>zero OpenCode plugin</strong> required.</li>
+        </ul>
+        <p>What changes is how you drive and supervise sessions: isolated Git worktrees per task, multi-project tabs, Missions for larger multi-step work, and encrypted HTTPS remote access from a phone or another computer. CodeNomad does not run a hidden import wizard behind your back; every guide below walks through the exact local files (<code>AGENTS.md</code>, <code>opencode.json</code> or <code>opencode.jsonc</code>, and provider connections) so you stay in full control of what moves over.</p>
+        <h3 id="choose-your-migration-path">Choose Your Migration Path</h3>
+        <table><thead><tr><th>Starting Point</th><th>Reusable Local Assets</th><th>Typical Setup Time</th><th>Dedicated Guide</th></tr></thead><tbody>
+        <tr><td>Cursor</td><td>Git repo, rules from <code>.cursor/rules</code> or <code>.cursorrules</code> (translated to <code>AGENTS.md</code>), MCP server definitions, existing editor kept alongside</td><td>10 to 20 minutes</td><td><a href="https://neuralnomadsai.org/migrate/from-cursor/">Migrate from Cursor</a></td></tr>
+        <tr><td>Claude Code</td><td>Git repo, <code>CLAUDE.md</code> (copied or adapted to <code>AGENTS.md</code>), Anthropic API key or other BYOK keys, MCP server configs</td><td>5 to 15 minutes</td><td><a href="https://neuralnomadsai.org/migrate/from-claude-code/">Migrate from Claude Code</a></td></tr>
+        <tr><td>Codex</td><td>Git repo, existing <code>AGENTS.md</code> (kept directly), OpenAI API key or Codex sign-in, Git workflow</td><td>5 to 10 minutes</td><td><a href="https://neuralnomadsai.org/migrate/from-codex/">Migrate from Codex</a></td></tr>
+        <tr><td>OpenCode Desktop or TUI</td><td>Everything: same local OpenCode <code>v2.6.7+</code> service, sessions, <code>opencode.json</code>, <code>AGENTS.md</code>, providers, and MCP servers</td><td>Under 2 minutes (zero conversion)</td><td><a href="https://neuralnomadsai.org/migrate/from-opencode-desktop/">Switch from OpenCode Desktop or TUI</a></td></tr>
+        </tbody></table>
+        <h3 id="install-codenomad-v2-1-2-stable-mit">Install CodeNomad <code>v2.1.2</code> (Stable, MIT)</h3>
+        <p>Desktop builds bundle the <code>codenomad-rs</code> server and WebAssembly browser interface with no Node.js or npm requirement. OpenCode <code>v2.6.7+</code> and Git are installed on the host that holds your repositories (CodeNomad can install or update OpenCode from <strong>Settings -&gt; OpenCode</strong> on first launch).</p>
+        <ul>
+        <li><strong>Windows (WinGet):</strong> <code>winget install NeuralNomadsAI.CodeNomad</code></li>
+        <li><strong>Windows (Chocolatey):</strong> <code>choco install codenomad</code></li>
+        <li><strong>Windows (Installer):</strong> Download the x64 per-user <code>setup.exe</code> from <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a></li>
+        <li><strong>Arch Linux (AUR):</strong> <code>codenomad-bin</code> (<code>2.1.2-1</code>)</li>
+        <li><strong>Linux (AppImage):</strong> Download the <code>x64</code> or <code>arm64</code> AppImage from <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> (run with <code>chmod +x</code>, or <code>--appimage-extract-and-run</code> without FUSE)</li>
+        <li><strong>macOS (macOS 14+):</strong> Download the Apple Silicon (<code>arm64</code>) or Intel (<code>x64</code>) archive extracting <code>CodeNomad.app</code> from <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a></li>
+        <li><strong>Android (<code>arm64</code> APK) and iOS (unsigned IPA):</strong> Download the mobile client from <a href="https://github.com/NeuralNomadsAI/CodeNomad/releases">GitHub Releases</a> and pair it over encrypted HTTPS with a computer running CodeNomad</li>
+        </ul>
+        <h3 id="related-documentation-and-hub-links">Related Documentation and Hub Links</h3>
+        <ul>
+        <li><a href="https://neuralnomadsai.org/tools/harness-cost-calculator/">Harness Cost Calculator (Subscription vs BYOK and Local)</a></li>
+        <li><a href="https://neuralnomadsai.org/compare/">CodeNomad Client Comparisons</a></li>
+        <li><a href="https://neuralnomadsai.org/providers/">Model Providers Hub (BYOK, Local, and Cloud)</a></li>
+        <li><a href="https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/">Coding Agents on Intel Mac (<code>macos-x64</code>)</a></li>
+        <li><a href="https://codenomad.neuralnomadsai.org/en/install">Official Install Guide</a></li>
+        <li><a href="https://codenomad.neuralnomadsai.org/en/opencode">OpenCode Setup Documentation</a></li>
+        <li><a href="https://codenomad.neuralnomadsai.org/en/providers">Providers and Accounts Documentation</a></li>
+        <li><a href="https://codenomad.neuralnomadsai.org/en/remote-control">Remote Control and HTTPS Pairing Documentation</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../assets/codenomad-license.txt">CodeNomad (MIT)</a> &middot; <a href="../assets/newsreader-license.txt">Newsreader (OFL)</a> &middot; <a href="../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top &#8593;</a>
+  </footer>
+</body>
+</html>
