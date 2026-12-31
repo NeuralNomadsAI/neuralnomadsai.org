@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Draft Preview: How CodeNomad Began (Interview with Shantur Rathore) | NeuralNomadsAI</title>
+  <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <header id="top" class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/nn.svg" alt="" width="39" height="39">NeuralNomadsAI</a>
+    <nav>
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../#association">About</a>
+      <a class="contact-link" href="../../#contact">Contact</a>
+    </nav>
+    <div class="languages">
+      <a href="../../" aria-label="English" lang="en">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../fr/" aria-label="Français" lang="fr">FR</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="blog-head">
+        <p class="label">Origin Story · Interview (Unlisted Preview)</p>
+        <h1>How CodeNomad Began:<br><i>An interview with Shantur Rathore.</i></h1>
+        <p class="blog-lead">In October 2025, Shantur Rathore pushed the first commit of CodeNomad because a terminal UI could not show a tree of OpenCode subagents. Here is the origin story, in his own words.</p>
+        <div class="blog-meta">
+          <span>Unlisted draft preview (noindex)</span>
+          <span>6 min read</span>
+          <span>First commit: <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/fa77b4e82ef0dac24eee9f5e6ca1177a37b1406e">fa77b4e8 (2025-10-22)</a></span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="prose">
+          <div class="diagram">
+            <p><strong>Draft preview for review.</strong> This page is unlisted and marked <code>noindex</code> until approved for publication.</p>
+          </div>
+
+          <p>On October 22, 2025, Shantur Rathore pushed <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/fa77b4e82ef0dac24eee9f5e6ca1177a37b1406e">the first commit of CodeNomad</a> with a three-word message: <em>Working messages display</em>. What started as a personal tool to survive multi-subagent workflows in OpenCode grew into a full open-source desktop and mobile workspace with thousands of stars and contributors around the world.</p>
+
+          <p>I asked Shantur to look back on those first days, the early bets that held up, the engineering surprises along the way, and how he sees CodeNomad today.</p>
+
+          <h2>1. The spark in October 2025</h2>
+
+          <p><strong>What pushed you to start building a dedicated graphical workspace for OpenCode?</strong></p>
+
+          <p>Back in October 2025, OpenCode didn't have an official desktop app yet, so I was living in the TUI every day. At the time I was building a workflow where a parent agent orchestrates many subagents, and I was also contributing subagent session-resume and recovery features into OpenCode itself for those workflows.</p>
+
+          <p>That's where the friction hit hard: when a parent spawns multiple subagents, and subagents spawn other subagents, the TUI made it really painful to navigate. You couldn't clearly see which agent spawned which subagent, or what the whole tree of agents was doing underneath.</p>
+
+          <p>Using it made me realise two things at once: OpenCode's engine is genuinely powerful, but the TUI wasn't doing justice to what that engine could do. A terminal UI has hard limits on how much structure and hierarchy you can surface. To harness that power, especially for people who don't just vibe-code and want visibility and control, you need a proper graphical cockpit.</p>
+
+          <blockquote>
+            <p>"OpenCode's engine was so powerful that the TUI just wasn't doing it justice. It deserved a cockpit, not just a terminal."</p>
+          </blockquote>
+
+          <p>I knew the OpenCode team was working on web and desktop, and I was hopeful they'd build that. When they went in a more simplified direction, I decided to build the workspace I needed myself, and that's what became CodeNomad.</p>
+
+          <h2>2. The name and the day-one vision</h2>
+
+          <p><strong>Where did the names NeuralNomadsAI and CodeNomad come from, and what did you picture on day one?</strong></p>
+
+          <p>NeuralNomadsAI came from a point where I was restructuring my work under an AI-focused organisation and building workflows for developing enterprise-ready software with AI agents. "Nomads" meant explorers to me: people exploring what AI can do and harnessing its power in the right direction, in a controlled manner.</p>
+
+          <p>Under that umbrella, each project got its own "Nomad" identity. CodeNomad is the nomad for coding, its own entity that belongs to the NeuralNomads family, and my other project, NomadWorks, handles workflows and the organisation of AI agents. The names tie those pieces together.</p>
+
+          <p>As for day one: honestly, I didn't picture anything like today. I pictured an app I'd use personally until a good replacement came along. My plan was to find an alternative I liked, stop maintaining CodeNomad, and focus on my workflows. The community liked it far more than I ever expected.</p>
+
+          <blockquote>
+            <p>"I originally built CodeNomad for myself, hoping I'd soon find an alternative so I could stop maintaining it."</p>
+          </blockquote>
+
+          <h2>3. Early product and technical bets</h2>
+
+          <p><strong>Looking back at your earliest decisions, what held up best, and what turned out harder than expected?</strong></p>
+
+          <p>What held up best: keyboard-first, and subagent plus tool-call visibility. Both came from personal conviction. I'm a developer who likes keyboard shortcuts and wants to do as much as possible without lifting my hands off the keyboard. I never wanted to build a mouse-first app.</p>
+
+          <p>Subagent support and structured tool-call rendering came from liking to see things under the hood. To be honest, I wasn't targeting CodeNomad at vibe coders. I was targeting developers who understand development, want to see what's going underneath, and want to understand how AI coding actually works, so they can keep an eye on it and have better control and finer tuning over it.</p>
+
+          <blockquote>
+            <p>"I wasn't building CodeNomad for vibe coders. I built it for developers who want to see what's underneath and have real control."</p>
+          </blockquote>
+
+          <p>What turned out harder than expected: Markdown rendering and streaming. So much data arrives so quickly from the AI that keeping Markdown and code styling clean at that pace, while handling sessions with thousands of messages, was a real challenge. I was shocked to find that some of my OpenCode sessions on disk were JSON files of 500 MB and more. Rendering that kind of data quickly in a web-based rendering interface pushed us to find many ways to optimise rendering and performance.</p>
+
+          <h2>4. Dogfooding from the first working window</h2>
+
+          <p><strong>How soon did you start building CodeNomad inside CodeNomad itself?</strong></p>
+
+          <p>Almost immediately. I started building CodeNomad using CodeNomad itself the very day I had a window that could show a session and a chat box.</p>
+
+          <p>The tipping point was the ability to switch cleanly from one session to another, and to select a session and immediately see its subagents. After struggling with that in the TUI, that simple visibility was more than enough. I've been using it as my daily driver since then, and I still do today.</p>
+
+          <h2>5. Open source, first pull request, and handing over the wheel</h2>
+
+          <p><strong>What happened when you shared CodeNomad with the OpenCode community?</strong></p>
+
+          <p>Sharing it publicly felt natural. I always liked being part of open-source communities, and I've always thought open source has more power than personal projects: you get more people, more ideas, and more ways to make things better. It was very well received, and it felt like everyone was missing what I was missing. I'd just brought my years of experience in the software industry and shaped it into CodeNomad.</p>
+
+          <p>I got my first pull request the day I announced it in the OpenCode community. People who tried it early really liked it, wanted to help make it better, and brought so many nice UX ideas and suggestions I hadn't thought of myself. The UX today is so much nicer than in those early days thanks to that feedback.</p>
+
+          <p>Among the contributors, Pascal and Voodoo got especially involved. They had great ideas, implemented a lot of features, and put in huge amounts of work. Pascal started doing a lot of work with Tauri and implementing many features early on. For me, one learning curve was letting go of tight control: with my software engineering background, I was hesitant to accept changes without reviewing them personally. The community pushed me on that.</p>
+
+          <p>At one point Pascal took charge of CodeNomad and completely transformed it, making it, I'd say, "a thousand times better" with lots and lots of new features and polish. Now he's rewritten it in super-fast Rust and is still going strong. I genuinely don't think CodeNomad would be where it is right now if Pascal hadn't started working on it.</p>
+
+          <h2>6. Looking at CodeNomad today</h2>
+
+          <p><strong>When you open CodeNomad now, what still feels like your original vision, and what surprised you most?</strong></p>
+
+          <p>Even today, the core of CodeNomad is still there: keyboard shortcuts, seeing under the hood, and being able to tweak the level of detail you want to see. For people like me who want to look at everything underneath, it's all there.</p>
+
+          <p>What I never imagined at the start is how good the user experience would become: the finesse, the remote capabilities, the worktrees, and how many features it has now. I didn't think of most of those when I started. Like I said, initially it was just a tool I was writing and maintaining until someone built a better one, and it seems like that tool ended up being CodeNomad built by Pascal!</p>
+
+          <blockquote>
+            <p>"I said I'd maintain CodeNomad until someone built a better one. Turns out that tool ended up being CodeNomad itself, built by Pascal."</p>
+          </blockquote>
+
+          <div class="diagram">
+            <h2>About Shantur Rathore</h2>
+            <p>Shantur Rathore is a tech tinkerer: a DevOps and AI engineer by day, tinkering with tech by night, and always looking under the hood to see how things work. He is the creator of CodeNomad.</p>
+            <ul>
+              <li>GitHub: <a href="https://github.com/shantur">github.com/shantur</a></li>
+              <li>CodeNomad website: <a href="https://codenomad.neuralnomadsai.org/">codenomad.neuralnomadsai.org</a></li>
+              <li>CodeNomad on GitHub: <a href="https://github.com/NeuralNomadsAI/CodeNomad">github.com/NeuralNomadsAI/CodeNomad</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="article-foot" role="navigation" aria-label="Article links">
+          <a href="../">← All articles</a>
+          <a href="https://github.com/NeuralNomadsAI/CodeNomad">CodeNomad on GitHub ↗</a>
+          <a href="https://codenomad.neuralnomadsai.org/">Read CodeNomad docs ↗</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <details>
+      <summary>Legal information</summary>
+      <p>Site publisher: NEURALNOMADSAI, nonprofit association. Contact: contact@neuralnomadsai.org.</p>
+      <p>Hosting: <a href="https://pages.github.com/">GitHub, Inc.</a>, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States.</p>
+      <p>Licenses: <a href="../../assets/codenomad-license.txt">CodeNomad (MIT)</a> · <a href="../../assets/newsreader-license.txt">Newsreader (OFL)</a> · <a href="../../assets/manrope-license.txt">Manrope (OFL)</a></p>
+    </details>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
