@@ -21,6 +21,7 @@
 
 ## Engineering Blog
 
+- [How CodeNomad Began: An Interview with Shantur Rathore](https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/): Origin-story interview with CodeNomad creator Shantur Rathore covering the October 2025 first commit, subagent hierarchy and tool-call visibility, keyboard-first ergonomics, 500 MB+ OpenCode session rendering, and the community transition to Rust.
 - [Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2](https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/): Factual Intel Mac (x86_64) migration guide with verified v2.1.2 macos-x64 and OpenCode v2.6.7 x64 artifacts, Gatekeeper steps, option comparison, and macOS limits.
 - [CodeNomad v2.1.2 macOS Intel Desktop & Server Releases](https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2): Official macos-x64 desktop app (CodeNomad-macos-x64-2.1.2.app.tar.gz, 79.35 MiB) and standalone Rust server (CodeNomad-Server-macos-x64-2.1.2.tar.gz, 35.06 MiB) requiring OpenCode v2.6.7+.
 - [NeuralNomadsAI Engineering Blog](https://neuralnomadsai.org/blog/): Technical articles on Rust server architecture, remote access, and building CodeNomad for OpenCode V2.

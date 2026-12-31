@@ -3,11 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <title>Draft Preview: How CodeNomad Began (Interview with Shantur Rathore) | NeuralNomadsAI</title>
+  <title>How CodeNomad Began: An Interview with Shantur Rathore | NeuralNomadsAI</title>
+  <meta name="description" content="In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.">
+  <link rel="canonical" href="https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/">
+  <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How CodeNomad Began: An Interview with Shantur Rathore">
+  <meta property="og:description" content="In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.">
+  <meta property="og:url" content="https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/">
+  <meta property="og:image" content="https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/codenomad-today-cockpit.png">
+  <meta property="article:published_time" content="2026-12-31T13:30:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How CodeNomad Began: An Interview with Shantur Rathore">
+  <meta name="twitter:description" content="In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.">
+  <meta name="twitter:image" content="https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/codenomad-today-cockpit.png">
   <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How CodeNomad Began: An Interview with Shantur Rathore",
+    "description": "In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.",
+    "image": "https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/codenomad-today-cockpit.png",
+    "author": {
+      "@type": "Person",
+      "name": "Marc",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "NeuralNomadsAI",
+        "url": "https://neuralnomadsai.org/"
+      }
+    },
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "mainEntityOfPage": "https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NeuralNomadsAI",
+      "url": "https://neuralnomadsai.org/"
+    },
+    "about": [
+      "CodeNomad",
+      "OpenCode",
+      "Shantur Rathore",
+      "Rust",
+      "Origin Story"
+    ]
+  }
+  </script>
 </head>
 <body>
   <header id="top" class="wrap">
@@ -28,12 +73,12 @@
   <main class="wrap">
     <article>
       <header class="blog-head">
-        <p class="label">Origin Story · Interview (Unlisted Preview)</p>
+        <p class="label">Origin Story · Interview</p>
         <h1>How CodeNomad Began:<br><i>An interview with Shantur Rathore.</i></h1>
         <p class="blog-lead">In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.</p>
         <div class="blog-meta">
           <span>By Marc, NeuralNomadsAI</span>
-          <span>Unlisted draft preview (noindex)</span>
+          <time datetime="2026-12-31">2026-12-31</time>
           <span>6 min read</span>
           <span>First commit: <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/fa77b4e82ef0dac24eee9f5e6ca1177a37b1406e">fa77b4e8 (2025-10-22)</a></span>
         </div>
@@ -41,10 +86,6 @@
 
       <div class="article-body">
         <div class="prose">
-          <div class="diagram">
-            <p><strong>Draft preview for review.</strong> This page is unlisted and marked <code>noindex</code> until approved for publication.</p>
-          </div>
-
           <p>On October 22, 2025, Shantur Rathore pushed <a href="https://github.com/NeuralNomadsAI/CodeNomad/commit/fa77b4e82ef0dac24eee9f5e6ca1177a37b1406e">the first commit of CodeNomad</a> with a three-word message: <em>Working messages display</em>. What started as a personal tool to survive multi-subagent workflows in OpenCode grew into a full open-source desktop and mobile workspace with more than 2,700 GitHub stars and contributors around the world.</p>
 
           <p>In this interview, Shantur looks back on those first days, the early bets that held up, the engineering surprises along the way, and how he sees CodeNomad today.</p>

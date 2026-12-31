@@ -5,8 +5,15 @@
     <link>https://neuralnomadsai.org/blog/</link>
     <description>Technical notes on Rust architecture, Rune UI engineering, and building CodeNomad for OpenCode V2.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:30:00 +0000</lastBuildDate>
     <atom:link href="https://neuralnomadsai.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How CodeNomad Began: An Interview with Shantur Rathore</title>
+      <link>https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/</link>
+      <guid isPermaLink="true">https://neuralnomadsai.org/blog/how-codenomad-began-interview-with-shantur-rathore/</guid>
+      <pubDate>Thu, 31 Dec 2026 13:30:00 +0000</pubDate>
+      <description>In October 2025, Shantur Rathore pushed the first commit of CodeNomad because navigating a tree of OpenCode subagents in a terminal had become painful. Here is the origin story, in his own words.</description>
+    </item>
     <item>
       <title>Coding Agents on Intel Mac (macos-x64) After January 15, 2027: OpenCode v2.6.7 and CodeNomad v2.1.2</title>
       <link>https://neuralnomadsai.org/blog/intel-mac-coding-agent-opencode-codenomad/</link>
