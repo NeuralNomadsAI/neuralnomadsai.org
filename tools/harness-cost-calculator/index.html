@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Coding Agent Harness Cost Calculator: BYOK, Local GPU, and Flat-Rate Plans | NeuralNomadsAI</title>
-  <meta name="description" content="Estimate monthly and annual AI coding agent costs with editable token rates, prompt caching, harness context overhead, local GPU electricity, and flat-rate plan break-even. 100% client-side, built for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
+  <meta name="description" content="Estimate monthly and annual AI coding agent costs with editable token rates, prompt caching, cache hit break-even percentage, harness context overhead, local GPU electricity, and flat-rate plan break-even. 100% client-side, built for CodeNomad v2.1.2 and OpenCode v2.6.7+.">
   <link rel="canonical" href="https://neuralnomadsai.org/tools/harness-cost-calculator/">
   <link rel="alternate" type="application/rss+xml" title="NeuralNomadsAI Engineering Blog" href="https://neuralnomadsai.org/blog/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Coding Agent Harness Cost Calculator: BYOK, Local GPU, and Flat-Rate Plans">
-  <meta property="og:description" content="Client-side token cost estimator comparing direct BYOK APIs, local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with prompt caching and context overhead.">
+  <meta property="og:description" content="Client-side token cost estimator comparing direct BYOK APIs, local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with prompt caching, cache hit break-even percentage, and context overhead.">
   <meta property="og:url" content="https://neuralnomadsai.org/tools/harness-cost-calculator/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI Coding Agent Harness Cost Calculator: BYOK, Local GPU, and Flat-Rate Plans">
-  <meta name="twitter:description" content="Compare direct BYOK, local GPU ($0 API), and flat-rate subscriptions with editable presets, prompt cache hits, and harness context multipliers.">
+  <meta name="twitter:description" content="Compare direct BYOK, local GPU ($0 API), and flat-rate subscriptions with editable presets, prompt cache hit break-even percentage, and harness context multipliers.">
   <link rel="icon" href="../../assets/nn.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../blog/blog.css">
@@ -23,12 +23,19 @@
     "@type": "WebApplication",
     "name": "AI Coding Agent Harness Cost Calculator",
     "url": "https://neuralnomadsai.org/tools/harness-cost-calculator/",
-    "description": "Client-side calculator to estimate monthly and annual AI coding agent spend across direct BYOK APIs, local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with editable token rates, prompt caching, and harness context overhead.",
+    "description": "Client-side calculator to estimate monthly and annual AI coding agent spend across direct BYOK APIs, local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with editable token rates, prompt caching, cache hit break-even percentage, and harness context overhead.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript",
     "isAccessibleForFree": true,
-    "softwareVersion": "1.0",
+    "softwareVersion": "1.1",
+    "featureList": [
+      "Direct BYOK monthly, annual, and per-session token cost estimation",
+      "Prompt caching savings and cache hit break-even percentage versus flat-rate plans",
+      "Harness context overhead factor (1.0x to 2.5x) modeling",
+      "Local GPU ($0 API) optional electricity cost estimation for Ollama, LM Studio, and vLLM",
+      "12 indicative editable provider presets with shareable URL parameters"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -91,6 +98,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. Model prices change frequently, so every preset in this calculator is an indicative editable baseline that you should verify against your provider's current pricing page. Similarly, the Usage panel in CodeNomad reports provider quota windows and token figures for visibility, and token costs shown under messages are estimates rather than your vendor invoice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Cache Hit Break-Even percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Cache Hit Break-Even percentage is the minimum prompt cache hit rate needed at your modeled monthly volume for direct BYOK API spend to drop to or below the compared flat-rate monthly subscription. It depends on the spread between the uncached input rate and the cached input rate: a wider cache discount lowers the hit rate required to match the plan. If uncached BYOK already costs less than the plan, the threshold is 0%; if the plan stays cheaper even at 100% cache hit, it reports > 100%. Local GPU models incur $0 in API token fees and do not depend on cache hit rate, so they display N/A."
         }
       }
     ]
@@ -242,7 +257,7 @@
     }
     .calc-kpis {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 16px;
     }
     .calc-card {
@@ -560,6 +575,11 @@
                   <div class="calc-card-value" id="kpi-breakeven">0 sessions / mo</div>
                   <div class="calc-card-sub" id="kpi-breakeven-sub">Modeled workload: 0 sessions / mo</div>
                 </div>
+                <div class="calc-card">
+                  <div class="calc-card-label">Cache Hit Break-Even</div>
+                  <div class="calc-card-value" id="kpi-cache-breakeven">0.0%</div>
+                  <div class="calc-card-sub" id="kpi-cache-breakeven-sub">Minimum cache hit to match flat-rate plan</div>
+                </div>
               </div>
             </section>
 
@@ -614,6 +634,10 @@
             <details>
               <summary>Are these presets or CodeNomad's Usage panel my exact provider invoice?</summary>
               <p>No. Provider pricing changes often, so every preset here is an indicative editable baseline. Inside CodeNomad, the Usage panel displays provider quota windows and token figures for visibility, and token costs shown under messages are estimates rather than your vendor invoice.</p>
+            </details>
+            <details>
+              <summary>What is the Cache Hit Break-Even percentage?</summary>
+              <p>The Cache Hit Break-Even percentage is the minimum prompt cache hit rate needed at your modeled monthly volume for direct BYOK API spend to drop to or below the compared flat-rate monthly subscription. It depends on the spread between the uncached input rate and the cached input rate: a wider cache discount lowers the hit rate required to match the plan. If uncached BYOK already costs less than the plan, the threshold is 0%; if the plan stays cheaper even at 100% cache hit, it reports &gt; 100%. Local GPU models incur $0 in API token fees and do not depend on cache hit rate, so they display N/A.</p>
             </details>
           </div>
         </section>
@@ -860,6 +884,13 @@
         };
       }
 
+      function findPreset(id) {
+        for (var i = 0; i < PRESETS.length; i += 1) {
+          if (PRESETS[i].id === id) return PRESETS[i];
+        }
+        return null;
+      }
+
       function computeTokenCostForRates(tokens, rates) {
         var uncachedCost = (tokens.uncachedInputTokens / 1e6) * rates.inputRate;
         var cachedCost = (tokens.cachedInputTokens / 1e6) * rates.cachedInputRate;
@@ -867,8 +898,56 @@
         return uncachedCost + cachedCost + outputCost;
       }
 
+      function computeCacheHitBreakEven(monthlySessions, effectiveInputTokens, outputTokens, rates, planMonthlyUsd, isLocal) {
+        if (isLocal || (rates.inputRate === 0 && rates.cachedInputRate === 0 && rates.outputRate === 0)) {
+          return {
+            byokAtZeroCacheUsd: 0,
+            byokAtFullCacheUsd: 0,
+            cacheHitBreakEvenPct: null,
+            cacheHitBreakEvenState: "na_local"
+          };
+        }
+        var effectiveInputM = effectiveInputTokens / 1e6;
+        var outputM = outputTokens / 1e6;
+        var byokAtZeroCacheUsd = monthlySessions * (effectiveInputM * rates.inputRate + outputM * rates.outputRate);
+        var byokAtFullCacheUsd = monthlySessions * (effectiveInputM * rates.cachedInputRate + outputM * rates.outputRate);
+
+        if (rates.inputRate <= rates.cachedInputRate || effectiveInputM <= 0 || monthlySessions <= 0) {
+          return {
+            byokAtZeroCacheUsd: byokAtZeroCacheUsd,
+            byokAtFullCacheUsd: byokAtFullCacheUsd,
+            cacheHitBreakEvenPct: null,
+            cacheHitBreakEvenState: "na_flat"
+          };
+        }
+        if (byokAtZeroCacheUsd <= planMonthlyUsd) {
+          return {
+            byokAtZeroCacheUsd: byokAtZeroCacheUsd,
+            byokAtFullCacheUsd: byokAtFullCacheUsd,
+            cacheHitBreakEvenPct: 0,
+            cacheHitBreakEvenState: "always_cheaper"
+          };
+        }
+        if (byokAtFullCacheUsd > planMonthlyUsd) {
+          return {
+            byokAtZeroCacheUsd: byokAtZeroCacheUsd,
+            byokAtFullCacheUsd: byokAtFullCacheUsd,
+            cacheHitBreakEvenPct: null,
+            cacheHitBreakEvenState: "never_cheaper"
+          };
+        }
+        return {
+          byokAtZeroCacheUsd: byokAtZeroCacheUsd,
+          byokAtFullCacheUsd: byokAtFullCacheUsd,
+          cacheHitBreakEvenPct: ((byokAtZeroCacheUsd - planMonthlyUsd) / (byokAtZeroCacheUsd - byokAtFullCacheUsd)) * 100,
+          cacheHitBreakEvenState: "threshold"
+        };
+      }
+
       function calculateHarnessCosts(rawState) {
         var state = normalizeState(rawState);
+        var matchedPreset = findPreset(state.presetId);
+        var isLocalPreset = Boolean(matchedPreset && matchedPreset.isLocal);
         var monthlySessions = state.sessionsPerDay * state.daysPerMonth;
         var baseInputTokens = state.inputK * 1000;
         var effectiveInputTokens = baseInputTokens * state.contextFactor;
@@ -901,11 +980,27 @@
         var monthlyPlanDeltaUsd = planMonthlyTotalUsd - byokMonthlyUsd;
 
         var breakEvenSessions = byokSessionUsd > 0 ? state.planMonthlyUsd / byokSessionUsd : null;
+        var cacheBreakEven = computeCacheHitBreakEven(
+          monthlySessions,
+          effectiveInputTokens,
+          outputTokens,
+          state,
+          state.planMonthlyUsd,
+          isLocalPreset
+        );
 
         var comparisons = PRESETS.map(function (preset) {
           var rowMonthly = preset.isLocal
             ? localTotalMonthlyUsd
             : computeTokenCostForRates(sessionTokens, preset) * monthlySessions;
+          var rowCacheBreakEven = computeCacheHitBreakEven(
+            monthlySessions,
+            effectiveInputTokens,
+            outputTokens,
+            preset,
+            state.planMonthlyUsd,
+            preset.isLocal
+          );
           return {
             id: preset.id,
             name: preset.name,
@@ -918,6 +1013,8 @@
             outputRate: preset.outputRate,
             monthlyUsd: rowMonthly,
             annualUsd: rowMonthly * 12,
+            cacheHitBreakEvenPct: rowCacheBreakEven.cacheHitBreakEvenPct,
+            cacheHitBreakEvenState: rowCacheBreakEven.cacheHitBreakEvenState,
             isActive: state.presetId === preset.id
           };
         });
@@ -935,6 +1032,8 @@
             outputRate: state.outputRate,
             monthlyUsd: byokMonthlyUsd,
             annualUsd: byokAnnualUsd,
+            cacheHitBreakEvenPct: cacheBreakEven.cacheHitBreakEvenPct,
+            cacheHitBreakEvenState: cacheBreakEven.cacheHitBreakEvenState,
             isActive: true
           });
         }
@@ -951,6 +1050,8 @@
           byokSessionUsd: byokSessionUsd,
           byokMonthlyUsd: byokMonthlyUsd,
           byokAnnualUsd: byokAnnualUsd,
+          byokAtZeroCacheUsd: cacheBreakEven.byokAtZeroCacheUsd,
+          byokAtFullCacheUsd: cacheBreakEven.byokAtFullCacheUsd,
           monthlyInferenceHours: monthlyInferenceHours,
           localApiMonthlyUsd: localApiMonthlyUsd,
           localPowerMonthlyUsd: localPowerMonthlyUsd,
@@ -962,6 +1063,8 @@
           planAnnualTotalUsd: planAnnualTotalUsd,
           monthlyPlanDeltaUsd: monthlyPlanDeltaUsd,
           breakEvenSessions: breakEvenSessions,
+          cacheHitBreakEvenPct: cacheBreakEven.cacheHitBreakEvenPct,
+          cacheHitBreakEvenState: cacheBreakEven.cacheHitBreakEvenState,
           comparisons: comparisons
         };
       }
@@ -971,6 +1074,7 @@
           PRESETS: PRESETS,
           DEFAULTS: DEFAULTS,
           normalizeState: normalizeState,
+          computeCacheHitBreakEven: computeCacheHitBreakEven,
           calculateHarnessCosts: calculateHarnessCosts
         };
       }
@@ -1015,6 +1119,8 @@
         kpiPlanSub: document.getElementById("kpi-plan-sub"),
         kpiBreakeven: document.getElementById("kpi-breakeven"),
         kpiBreakevenSub: document.getElementById("kpi-breakeven-sub"),
+        kpiCacheBreakeven: document.getElementById("kpi-cache-breakeven"),
+        kpiCacheBreakevenSub: document.getElementById("kpi-cache-breakeven-sub"),
         formula: document.getElementById("formula-breakdown"),
         tbody: document.getElementById("comparison-tbody")
       };
@@ -1050,13 +1156,6 @@
         customOpt.value = "custom";
         customOpt.textContent = "Custom rates (manual edit)";
         els.preset.appendChild(customOpt);
-      }
-
-      function findPreset(id) {
-        for (var i = 0; i < PRESETS.length; i += 1) {
-          if (PRESETS[i].id === id) return PRESETS[i];
-        }
-        return null;
       }
 
       function readStateFromQuery() {
@@ -1249,6 +1348,38 @@
             "Modeled: " + formatInt(result.monthlySessions) + " sessions / mo (below break-even, BYOK beats base fee)";
         }
 
+        var cacheBreakEvenFormulaText = "";
+        if (result.cacheHitBreakEvenState === "na_local") {
+          els.kpiCacheBreakeven.textContent = "N/A (local)";
+          els.kpiCacheBreakevenSub.textContent = "Local preset has $0 API spend and does not depend on prompt caching.";
+          cacheBreakEvenFormulaText = "N/A (local $0 API)";
+        } else if (result.cacheHitBreakEvenState === "na_flat") {
+          els.kpiCacheBreakeven.textContent = "N/A (flat input rate)";
+          els.kpiCacheBreakevenSub.textContent = "Uncached input rate is not higher than cached input rate.";
+          cacheBreakEvenFormulaText = "N/A (flat input rate)";
+        } else if (result.cacheHitBreakEvenState === "always_cheaper") {
+          els.kpiCacheBreakeven.textContent = "0%";
+          els.kpiCacheBreakevenSub.textContent =
+            "0% (cheaper even uncached): " + formatUsd(result.byokAtZeroCacheUsd) + "/mo at 0% cache vs " + formatUsd(s.planMonthlyUsd) + "/mo plan.";
+          cacheBreakEvenFormulaText = "0% (cheaper even uncached: " + formatUsd(result.byokAtZeroCacheUsd) + " <= " + formatUsd(s.planMonthlyUsd) + ")";
+        } else if (result.cacheHitBreakEvenState === "never_cheaper") {
+          els.kpiCacheBreakeven.textContent = "> 100%";
+          els.kpiCacheBreakevenSub.textContent =
+            "> 100% (plan stays cheaper): " + formatUsd(result.byokAtFullCacheUsd) + "/mo even at 100% cache vs " + formatUsd(s.planMonthlyUsd) + "/mo plan.";
+          cacheBreakEvenFormulaText = "> 100% (plan stays cheaper: " + formatUsd(result.byokAtFullCacheUsd) + " > " + formatUsd(s.planMonthlyUsd) + ")";
+        } else {
+          var pctLabel = result.cacheHitBreakEvenPct.toFixed(1) + "%";
+          els.kpiCacheBreakeven.textContent = pctLabel;
+          els.kpiCacheBreakevenSub.textContent =
+            (s.cacheHitPct >= result.cacheHitBreakEvenPct
+              ? "Your " + s.cacheHitPct + "% cache input clears this threshold"
+              : "Your " + s.cacheHitPct + "% cache input is below this threshold") +
+            " (vs " + formatUsd(s.planMonthlyUsd) + "/mo plan).";
+          cacheBreakEvenFormulaText =
+            "(" + formatUsd(result.byokAtZeroCacheUsd) + " - " + formatUsd(s.planMonthlyUsd) + ") / (" +
+            formatUsd(result.byokAtZeroCacheUsd) + " - " + formatUsd(result.byokAtFullCacheUsd) + ") = " + pctLabel;
+        }
+
         els.formula.textContent = [
           "Sessions / month       = " + s.sessionsPerDay + " x " + s.daysPerMonth + " = " + formatInt(result.monthlySessions),
           "Effective input / sess = " + formatInt(result.sessionTokens.baseInputTokens) + " x " + s.contextFactor.toFixed(2) + " = " + formatInt(result.sessionTokens.effectiveInputTokens) + " tokens",
@@ -1256,6 +1387,7 @@
           "  Cached input (" + s.cacheHitPct + "%)   = " + formatInt(result.sessionTokens.cachedInputTokens) + " tokens @ $" + s.cachedInputRate.toFixed(2) + "/1M",
           "  Output               = " + formatInt(result.sessionTokens.outputTokens) + " tokens @ $" + s.outputRate.toFixed(2) + "/1M",
           "BYOK monthly           = " + formatSessionUsd(result.byokSessionUsd) + " x " + formatInt(result.monthlySessions) + " = " + formatUsd(result.byokMonthlyUsd),
+          "Cache hit break-even   = " + cacheBreakEvenFormulaText,
           "Local GPU monthly      = $0.00 API + (" + s.gpuWatts + "W / 1000) x " + result.monthlyInferenceHours.toFixed(2) + "h x $" + s.kwhPriceUsd.toFixed(2) + " = " + formatUsd(result.localTotalMonthlyUsd),
           "Plan + overage         = " + formatUsd(s.planMonthlyUsd) + " + max(0, " + formatUsd(result.byokMonthlyUsd) + " - " + formatUsd(s.planIncludedUsd) + ") x " + (1 + s.planMarkupPct / 100).toFixed(2) + " = " + formatUsd(result.planMonthlyTotalUsd)
         ].join("\n");

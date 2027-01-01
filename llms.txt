@@ -65,4 +65,4 @@
 
 ## Interactive Tools
 
-- [AI Coding Agent Harness Cost Calculator](https://neuralnomadsai.org/tools/harness-cost-calculator/): 100% client-side estimator comparing monthly and annual AI coding agent costs across direct BYOK APIs (CodeNomad v2.1.2 + OpenCode v2.6.7+, $0 client fee, 0% markup), local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with editable token rates, prompt caching, harness context overhead, and break-even analysis.
+- [AI Coding Agent Harness Cost Calculator](https://neuralnomadsai.org/tools/harness-cost-calculator/): 100% client-side estimator comparing monthly and annual AI coding agent costs across direct BYOK APIs (CodeNomad v2.1.2 + OpenCode v2.6.7+, $0 client fee, 0% markup), local GPU runtimes (Ollama, LM Studio, vLLM), and flat-rate subscriptions with editable token rates, prompt caching, cache hit break-even percentage, harness context overhead, and break-even analysis.
